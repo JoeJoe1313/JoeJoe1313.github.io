@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" role="img" aria-labelledby="t d">
+  <title id="t">Handling an interruption with one folder or with two worktrees</title>
+  <desc id="d">A timeline. With one folder, my-app/ goes from feature-login to hotfix-bug and back, with a stash and a stash pop around the fix. With two folders, my-app/ stays on feature-login throughout while my-app-hotfix/ exists only during the fix.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .h { font-size: 17px; font-weight: 600; fill: #2c2c2a; }
+    .event { font-size: 14px; fill: #5f5e5a; text-anchor: middle; }
+    .folder { font-size: 14px; font-weight: 600; fill: #2c2c2a; }
+    .cmd { font-size: 13px; fill: #444441; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 6px; }
+    .branch { font-size: 15px; font-weight: 600; text-anchor: middle; }
+    .note { font-size: 13px; text-anchor: middle; }
+    .login { fill: #e1f5ee; stroke: #0f6e56; }
+    .login-t { fill: #085041; }
+    .fix { fill: #faeeda; stroke: #854f0b; }
+    .fix-t { fill: #633806; }
+    .guide { stroke: #b4b2a9; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="760" height="440" fill="#fff"/>
+
+  <!-- events -->
+  <path class="guide" d="M330 34V400M560 34V400"/>
+  <text class="event" x="330" y="24">feed bug reported</text>
+  <text class="event" x="560" y="24">fix committed</text>
+
+  <!-- one folder -->
+  <text class="h" x="16" y="62">One folder: switch branches</text>
+  <text class="folder m" x="16" y="113">my-app/</text>
+  <g stroke-width="1.5">
+    <rect class="login" x="160" y="78" width="168" height="60" rx="6"/>
+    <rect class="fix" x="332" y="78" width="226" height="60" rx="6"/>
+    <rect class="login" x="562" y="78" width="168" height="60" rx="6"/>
+  </g>
+  <text class="branch m login-t" x="244" y="103">feature-login</text>
+  <text class="note login-t" x="244" y="124">login.py staged</text>
+  <text class="branch m fix-t" x="445" y="103">hotfix-bug</text>
+  <text class="note fix-t" x="445" y="124">login.py in the stash</text>
+  <text class="branch m login-t" x="646" y="103">feature-login</text>
+  <text class="note login-t" x="646" y="124">login.py restored</text>
+  <text class="cmd m" x="330" y="160">git stash</text>
+  <text class="cmd m" x="330" y="180">git switch -c hotfix-bug main</text>
+  <text class="cmd m" x="560" y="160">git switch feature-login</text>
+  <text class="cmd m" x="560" y="180">git stash pop</text>
+
+  <!-- two folders -->
+  <text class="h" x="16" y="230">Two folders: add a worktree</text>
+  <text class="folder m" x="16" y="281">my-app/</text>
+  <text class="folder m" x="16" y="351">my-app-hotfix/</text>
+  <g stroke-width="1.5">
+    <rect class="login" x="160" y="246" width="570" height="60" rx="6"/>
+    <rect class="fix" x="332" y="316" width="226" height="60" rx="6"/>
+  </g>
+  <text class="branch m login-t" x="445" y="271">feature-login</text>
+  <text class="note login-t" x="445" y="292">login.py stays staged</text>
+  <text class="branch m fix-t" x="445" y="341">hotfix-bug</text>
+  <text class="note fix-t" x="445" y="362">only the feed fix</text>
+  <text class="cmd m" x="330" y="398">git worktree add …</text>
+  <text class="cmd m" x="560" y="398">git worktree remove …</text>
+
+  <!-- time axis -->
+  <path d="M160 424H728" stroke="#5f5e5a" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="16" y="428" font-size="14" fill="#5f5e5a">time</text>
+</svg>

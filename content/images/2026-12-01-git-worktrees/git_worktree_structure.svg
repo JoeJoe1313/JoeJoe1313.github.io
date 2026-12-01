@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="370" viewBox="0 0 760 370" role="img" aria-labelledby="t d">
+  <title id="t">What two worktrees share and what each keeps to itself</title>
+  <desc id="d">my-app/ holds the .git folder with the commits, branches, stashes, remotes, and config. In my-app-hotfix/, .git is a small file that points back to it. Each folder has its own files, staged changes, and HEAD.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .name { font-size: 18px; font-weight: 600; fill: #2c2c2a; }
+    .kind { font-size: 14px; fill: #5f5e5a; }
+    .box-h { font-size: 15px; font-weight: 600; }
+    .row { font-size: 14px; }
+    .tag { font-size: 14px; text-anchor: end; }
+    .shared { fill: #eeedfe; stroke: #534ab7; }
+    .shared-t { fill: #3c3489; }
+    .login { fill: #e1f5ee; stroke: #0f6e56; }
+    .login-t { fill: #085041; }
+    .fix { fill: #faeeda; stroke: #854f0b; }
+    .fix-t { fill: #633806; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#534ab7" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="760" height="370" fill="#fff"/>
+
+  <g fill="#f7f6f2" stroke="#888780" stroke-width="1.5">
+    <rect x="12" y="12" width="350" height="346" rx="10"/>
+    <rect x="398" y="12" width="350" height="346" rx="10"/>
+  </g>
+
+  <!-- my-app/ -->
+  <text class="name m" x="32" y="44">my-app/</text>
+  <text class="kind" x="32" y="66">main worktree, your original clone</text>
+  <rect class="shared" x="28" y="84" width="318" height="106" rx="6" stroke-width="1.5"/>
+  <text class="box-h shared-t m" x="44" y="112">.git/</text>
+  <text class="tag shared-t" x="330" y="112">shared by both folders</text>
+  <text class="row shared-t" x="44" y="144">commits, branches, tags</text>
+  <text class="row shared-t" x="44" y="168">stashes, remotes, config</text>
+
+  <rect class="login" x="28" y="206" width="318" height="136" rx="6" stroke-width="1.5"/>
+  <text class="box-h login-t" x="44" y="234">This folder’s own</text>
+  <text class="row login-t" x="44" y="266">files</text>
+  <text class="row login-t m" x="146" y="266">feed.py, login.py</text>
+  <text class="row login-t" x="44" y="294">staged</text>
+  <text class="row login-t m" x="146" y="294">login.py</text>
+  <text class="row login-t" x="44" y="322">HEAD</text>
+  <text class="row login-t m" x="146" y="322">feature-login</text>
+
+  <!-- my-app-hotfix/ -->
+  <text class="name m" x="418" y="44">my-app-hotfix/</text>
+  <text class="kind" x="418" y="66">linked worktree</text>
+  <rect class="shared" x="414" y="84" width="318" height="106" rx="6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text class="box-h shared-t m" x="430" y="112">.git</text>
+  <text class="tag shared-t" x="716" y="112">a file, not a folder</text>
+  <text class="row shared-t" x="430" y="150">points back to <tspan class="m">my-app/.git</tspan></text>
+  <path d="M414 137H350" stroke="#534ab7" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <rect class="fix" x="414" y="206" width="318" height="136" rx="6" stroke-width="1.5"/>
+  <text class="box-h fix-t" x="430" y="234">This folder’s own</text>
+  <text class="row fix-t" x="430" y="266">files</text>
+  <text class="row fix-t m" x="532" y="266">feed.py</text>
+  <text class="row fix-t" x="430" y="294">staged</text>
+  <text class="row fix-t" x="532" y="294">nothing</text>
+  <text class="row fix-t" x="430" y="322">HEAD</text>
+  <text class="row fix-t m" x="532" y="322">hotfix-bug</text>
+</svg>
