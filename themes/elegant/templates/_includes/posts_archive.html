@@ -1,10 +1,10 @@
-<div class="blog-archives"{% if posts_view == 'notes' %} id="tech-notes-list"{% endif %}>
+<div class="blog-archives">
     {% set years = archive_entries|groupby('date.year') %}
     {% for year, entries in (years|reverse if NEWEST_FIRST_ARCHIVES else years) %}
     <section>
         <h2 id="{{ year }}"><a href="#{{ year }}">{{ year }}</a></h2>
         {% for article in entries %}
-        <div itemscope{% if posts_view == 'notes' %} id="{{ article.slug }}-ref" data-summary="{{ article.summary|striptags|truncate(180)|e }}"{% endif %}>
+        <div itemscope{% if posts_view == 'notes' %} id="{{ article.slug }}-ref"{% endif %}>
             <a href="{{ SITEURL }}/{{ article.url }}">
                 {{ article.title }}
                 {% if article.subtitle %}

@@ -38,28 +38,9 @@ Short technical definitions with practical context from {{ SITENAME|striptags|e 
         {% include '_includes/posts_navigation.html' %}
         <p class="posts-intro">Quick definitions and practical takeaways, one concept at a time.</p>
 
-        {% if posts.notes %}
-        <div class="tech-notes-search" hidden>
-            <label class="visually-hidden" for="tech-notes-search">Find a Tech Note</label>
-            <input
-                id="tech-notes-search"
-                type="search"
-                class="search-query"
-                placeholder="Find a Tech Note…"
-                aria-controls="tech-notes-list">
-            <span class="tech-notes-count" role="status" aria-live="polite"></span>
-        </div>
-
-        {% endif %}
         {% set archive_entries = dates|select('in', posts.notes) %}
         {% set archive_empty_message = 'No Tech Notes have been published yet.' %}
         {% include '_includes/posts_archive.html' %}
-        <p class="tech-notes-empty" hidden>No notes match your search. Try another term.</p>
     </div>
 </div>
 {% endblock content %}
-
-{% block script %}
-{{ super() }}
-<script src="{{ SITEURL }}/theme/js/tech-notes.js"></script>
-{% endblock script %}
