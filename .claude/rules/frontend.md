@@ -15,13 +15,13 @@ paths:
 
 Astro 6 · MDX (`@astrojs/mdx`) · React 19 islands (`@astrojs/react`) · TypeScript ·
 build-time MathJax (`remark-math` + `rehype-mathjax`) · Shiki (built-in highlighting) ·
-Pagefind (search) · Supabase (comments). **Static output (SSG), no SSR/adapter.**
+Pagefind (search). **Static output (SSG), no SSR/adapter.**
 Rationale: [web/docs/stack-decisions.md](../../web/docs/stack-decisions.md).
 
 ## Core principle: static-first, React only for islands
 
 - Pages render to **static HTML at build**. Default to `.astro` components (zero JS).
-- Reach for a React island **only** for genuine client interactivity (search box, comments).
+- Reach for a React island **only** for genuine client interactivity (e.g. a search box).
   Add a `client:*` directive (`client:visible` / `client:idle`) only on those islands.
 - Never make the whole page a SPA. No client-side router. No global client data store.
 
@@ -31,7 +31,7 @@ Rationale: [web/docs/stack-decisions.md](../../web/docs/stack-decisions.md).
   pages in `src/content/pages/`. Frontmatter is validated by the Zod schema in
   `src/content.config.ts` — add a field to the schema before using it.
 - **Frontmatter is lowercase** (`title`, `pubDate`, `category`, `tags`, `slug`, `status`,
-  `series?`, `comments?`). Don't reintroduce Pelican's capitalized keys.
+  `series?`). Don't reintroduce Pelican's capitalized keys.
 - **Math:** only `$…$` (inline) and `$$…$$` (display) reach the renderer. Do **not** use
   `\[ \]`, `\( \)`, or bare `\begin{equation}` — the migration normalizes these to `$`/`$$`.
 - **Assets:** static files (images, embedded `*_animation.html`, notebooks, PDFs) live under

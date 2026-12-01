@@ -1,6 +1,7 @@
 ---
 Title: Edge Functions vs. Serverless Functions
 Date: 2025-12-20 07:00
+Modified: 2026-12-01 11:13
 Category: Computer Science
 Tags: cs
 Slug: edge-functions
@@ -72,16 +73,9 @@ When you connect to a standard database (Postgres/MySQL) via TCP, two things kil
 - **Connection Exhaustion:** Edge functions scale infinitely. If 10,000 users visit your site, 10,000 functions spin up. They will instantly exhaust the connection limit of a standard database (often limited to ~100 connections).
 - **Handshake Latency:** Setting up a secure TCP connection requires a "handshake." If your function is in Tokyo and your DB is in Virginia, the handshake requires multiple round-trips across the ocean *before* the query is even sent.
 
-**The Solution (e.g., Supabase, Neon):**
-Modern "Serverless Databases" solve this by abandoning raw TCP connections in favor of HTTP/REST and Connection Pooling.
+**HTTP APIs and connection pooling**
 
-- **HTTP over TCP:** Instead of a persistent connection, the Edge function makes a lightweight HTTP request (like a REST API call).
-- **Connection Pooling:** A middleware (like Supabase's Supavisor, see **Figure 1** below) sits in front of the database. It manages the heavy TCP connections and serves the lightweight Edge requests, preventing the database from crashing.
-
-<figure>
-  <img src="../images/2025-12-20-edge-functions/tcp_http.png" alt="tcp-http" class="zoomable" style="display: block; margin: 0 auto; width: 100%">
-  <figcaption style="text-align: center">Figure 2. The edge database problem and Supabase's connection pool solution </figcaption>
-</figure> 
+An edge function can send a query to a database service over HTTPS. The service can then reuse an existing Postgres connection from a pool. This limits the number of open database connections and saves the cost of opening a new one for each request. The query still has to travel to the database region.
 
 # When to use which?
 

@@ -42,9 +42,6 @@
             {% endif %}
 
             {{ page.content }}
-
-            {% from '_includes/comments.html' import comments_section with context %}
-            {{ comments_section(page) }}
         </div>
     </div>
     </article>
@@ -53,7 +50,5 @@
 
 {% block script %}
     {{ super() }}
-    {% from '_includes/comments.html' import comments_script with context %}
-    {{ comments_script() }}
     {% include '_includes/mermaid_diagrams.html' %}
 {% endblock script %}

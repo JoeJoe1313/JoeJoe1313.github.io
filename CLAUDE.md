@@ -50,16 +50,11 @@ they are not wired into a project-wide runner.
 
 ## Deployment & CI (`.github/workflows/main.yml`)
 
-Deployment is fully automated via GitHub Actions on **push to `master`** (the active dev
-branch) — not a manual branch push. The pipeline is a conditional DAG:
+A push to `master` or a manual dispatch starts the GitHub Pages workflow.
 
-1. **`changes`** — diffs the pushed range to detect edits under `supabase/migrations/` and
-   `supabase/functions/`.
-2. **`migrations`** (only if migrations changed) — `supabase db push`.
-3. **`edge-functions`** (only if functions changed) — `supabase functions deploy`.
-4. **`build`** — installs Python deps + Rust + Stork, then runs `make html` (output → `output/`)
-   with the Supabase env vars injected, and uploads `output/` as the Pages artifact.
-5. **`deploy`** — `actions/deploy-pages` publishes the artifact to GitHub Pages.
+1. **`build`** installs the build tools, refreshes the Goodreads reading list, runs
+   `make html`, and uploads `output/` as the Pages artifact.
+2. **`deploy`** publishes the artifact to GitHub Pages after the build succeeds.
 
 A second workflow, `update-game.yml`, regenerates `game.gif` (a GitHub-activity space-shooter)
 on a daily cron and commits it.
@@ -106,16 +101,6 @@ All plugins live in `plugins/` and are activated by the `PLUGINS` list in `pelic
 the local JSON configured by `READING_LIST_DATA`). Goodreads RSS feeds are retired;
 the Pages build refreshes both shelves and quotes once per deployment from public Goodreads
 pages. See `READING_LIST.md` for the data sources and failure behavior.
-
-## Comments (Supabase)
-
-Optional, env-gated comment widget — see `SUPABASE_COMMENTS.md` for the full setup. Config
-is read in `pelicanconf.py` from `SUPABASE_URL` / `SUPABASE_ANON_KEY` /
-`SUPABASE_COMMENTS_*` env vars; `pelicanconf.py` auto-loads a local `.env` file (via its
-`load_local_env` helper) so values can live there for local builds, and come from repo
-Secrets in CI. The SQL schema lives in `supabase/migrations/`; changes there are auto-applied
-by the CI `migrations` job. Disable comments on a single page with `Comments: False` in front
-matter.
 
 ## Theme
 

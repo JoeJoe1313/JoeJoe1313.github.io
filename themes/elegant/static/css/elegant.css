@@ -51,23 +51,12 @@ hr {
 .top-menu li a {
   font-weight: bold;
 }
-/* comment */
-#comment-message,
 #post-share-links:not(a) {
   color: #6f6f6f;
   text-shadow: 1px 1px 3px rgba(50, 50, 50, 0.15);
 }
 #post-share-links a {
   text-shadow: 0 0;
-}
-.comment-count {
-  font-family: "Trebuchet MS", Trebuchet, "Lucida Sans Unicode", "Lucida Grande",
-    "Lucida Sans", Arial, Sans-Serif;
-  font-size: 0.9em;
-}
-#comment_thread {
-  padding-left: 10px;
-  padding-right: 10px;
 }
 /* Tags */
 ul.list-projects,
