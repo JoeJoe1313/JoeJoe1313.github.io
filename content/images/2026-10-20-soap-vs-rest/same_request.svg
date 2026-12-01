@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="452" viewBox="0 0 760 452" role="img" aria-labelledby="t d">
+  <title id="t">The same order lookup in SOAP and in REST over HTTP</title>
+  <desc id="d">In SOAP, the operation, the order ID, and the result are all in XML envelopes sent to one URL, and an unknown order returns HTTP 400 with a Fault. In REST, the HTTP method is the operation, the URL holds the order ID, the body holds the result, and an unknown order returns HTTP 404.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #2c2c2a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .h { font-size: 16px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .c { text-anchor: middle; }
+    .mute { fill: #5f5e5a; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="760" height="452" fill="#fff"/>
+  <text x="16" y="30" class="mute">Look for:</text>
+  <text x="90" y="30" class="b" style="fill:#3c3489">operation</text>
+  <text x="176" y="30" class="b" style="fill:#085041">order ID</text>
+  <text x="256" y="30" class="b" style="fill:#633806">result</text>
+  <rect x="12" y="46" width="358" height="394" rx="10" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+  <text x="30" y="76" class="h">SOAP</text>
+  <rect x="26" y="90" width="330" height="146" rx="6" fill="#fff" stroke="#888780" stroke-width="1.5"/>
+  <text x="40" y="114" class="mute">Request</text>
+  <rect x="26" y="248" width="330" height="104" rx="6" fill="#fff" stroke="#888780" stroke-width="1.5"/>
+  <text x="40" y="272" class="mute">Response</text>
+  <rect x="26" y="364" width="330" height="62" rx="6" fill="#fff" stroke="#888780" stroke-width="1.5"/>
+  <text x="40" y="388" class="mute">Unknown order</text>
+  <rect x="390" y="46" width="358" height="394" rx="10" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+  <text x="408" y="76" class="h">REST over HTTP</text>
+  <rect x="404" y="90" width="330" height="146" rx="6" fill="#fff" stroke="#888780" stroke-width="1.5"/>
+  <text x="418" y="114" class="mute">Request</text>
+  <rect x="404" y="248" width="330" height="104" rx="6" fill="#fff" stroke="#888780" stroke-width="1.5"/>
+  <text x="418" y="272" class="mute">Response</text>
+  <rect x="404" y="364" width="330" height="62" rx="6" fill="#fff" stroke="#888780" stroke-width="1.5"/>
+  <text x="418" y="388" class="mute">Unknown order</text>
+  <text x="40" y="140" class="m">POST /OrderService</text>
+  <rect x="36" y="150" width="310" height="74" rx="6" fill="#fff" stroke="#888780" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="48" y="172" class="m">&lt;Body&gt;</text>
+  <text x="64" y="192" class="m">&lt;<tspan style="fill:#3c3489;font-weight:700">GetOrder</tspan>&gt; &lt;Id&gt;<tspan style="fill:#085041;font-weight:700">123</tspan>&lt;/Id&gt;</text>
+  <text x="48" y="212" class="m">&lt;/Body&gt;</text>
+  <text x="338" y="172" class="mute" text-anchor="end">envelope</text>
+  <text x="40" y="296" class="m">200 OK</text>
+  <text x="40" y="318" class="m">&lt;GetOrderResponse&gt;</text>
+  <text x="56" y="338" class="m">&lt;Status&gt;<tspan style="fill:#633806;font-weight:700">shipped</tspan>&lt;/Status&gt;</text>
+  <text x="40" y="412" class="m">400 Bad Request, Fault in the envelope</text>
+  <text x="418" y="140" class="m"><tspan style="fill:#3c3489;font-weight:700">GET</tspan> /orders/<tspan style="fill:#085041;font-weight:700">123</tspan></text>
+  <text x="418" y="164" class="m">Accept: application/json</text>
+  <text x="418" y="204" class="mute">no body</text>
+  <text x="418" y="296" class="m">200 OK</text>
+  <text x="418" y="318" class="m">{ "id": 123,</text>
+  <text x="434" y="338" class="m">"status": "<tspan style="fill:#633806;font-weight:700">shipped</tspan>" }</text>
+  <text x="418" y="412" class="m">404 Not Found</text>
+</svg>

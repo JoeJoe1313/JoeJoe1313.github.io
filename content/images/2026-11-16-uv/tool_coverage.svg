@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="352" viewBox="0 0 760 352" role="img" aria-labelledby="t d">
+  <title id="t">Which part of the job each tool covers</title>
+  <desc id="d">pyenv covers installing Python, venv covers the environment, and pip covers installing packages. uv covers all three, plus the project's dependencies and lockfile.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #2c2c2a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .h { font-size: 16px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .c { text-anchor: middle; }
+    .mute { fill: #5f5e5a; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="760" height="352" fill="#fff"/>
+  <text x="314" y="28" class="m c b">pyenv</text>
+  <text x="436" y="28" class="m c b">venv</text>
+  <text x="558" y="28" class="m c b">pip</text>
+  <text x="680" y="28" class="m c b">uv</text>
+  <rect x="622" y="40" width="124" height="300" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+  <text x="12" y="74" class="b">Python interpreter</text>
+  <text x="12" y="95" class="mute">which Python you have</text>
+  <rect x="260" y="52" width="108" height="56" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+  <text x="314" y="76" class="m c" style="fill:#085041">pyenv</text>
+  <text x="314" y="94" class="m c" style="fill:#085041">install</text>
+  <text x="684" y="76" class="m c b" style="fill:#3c3489">uv python</text>
+  <text x="684" y="94" class="m c b" style="fill:#3c3489">install</text>
+  <text x="12" y="148" class="b">Environment</text>
+  <text x="12" y="169" class="mute">where packages go</text>
+  <path d="M12 118H612" fill="none" stroke="#dddcd5" stroke-width="1.5"/>
+  <rect x="382" y="126" width="108" height="56" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+  <text x="436" y="150" class="m c" style="fill:#085041">python -m</text>
+  <text x="436" y="168" class="m c" style="fill:#085041">venv</text>
+  <text x="684" y="158" class="m c b" style="fill:#3c3489">uv venv</text>
+  <text x="12" y="222" class="b">Packages</text>
+  <text x="12" y="243" class="mute">what is installed</text>
+  <path d="M12 192H612" fill="none" stroke="#dddcd5" stroke-width="1.5"/>
+  <rect x="504" y="200" width="108" height="56" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+  <text x="558" y="232" class="m c" style="fill:#085041">pip install</text>
+  <text x="684" y="224" class="m c b" style="fill:#3c3489">uv pip</text>
+  <text x="684" y="242" class="m c b" style="fill:#3c3489">install</text>
+  <text x="12" y="296" class="b">Project dependencies</text>
+  <text x="12" y="317" class="mute">what it needs, locked</text>
+  <path d="M12 266H612" fill="none" stroke="#dddcd5" stroke-width="1.5"/>
+  <text x="684" y="298" class="m c b" style="fill:#3c3489">uv add</text>
+  <text x="684" y="316" class="m c b" style="fill:#3c3489">uv lock</text>
+</svg>

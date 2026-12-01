@@ -1,36 +1,63 @@
 ---
 Title: Manifest Digest
 Date: 2026-08-01 07:00
+Modified: 2026-12-01 17:20
 Category: Computer Science
 Tags: cs, docker, containers, oci, tech-notes
 Slug: manifest-digest
 Status: published
 ---
 
-A **manifest digest** is a content-based identifier for a container image manifest. The manifest is the JSON document that points to an image's configuration and filesystem layers; its digest is calculated from the manifest's exact bytes and usually looks like `sha256:…`.
+**A manifest digest identifies one exact container image by its content.** A *manifest* is the JSON document that lists an image's configuration and filesystem layers. Its digest is a hash of that document's bytes, usually written as `sha256:` followed by 64 hexadecimal characters. See the [OCI descriptor specification](https://github.com/opencontainers/image-spec/blob/main/descriptor.md).
 
-## Tag vs. digest
+## How is a digest different from a tag?
 
-A tag such as:
+A tag such as `nginx:latest` is a name that the registry can move. Pull it again tomorrow and you may get a different image.
 
-```text
-nginx:latest
+A digest reference such as `nginx@sha256:6a3d…` names the content itself. Changing a single byte of the manifest changes its digest, so the same reference always means the same image.
+
+<figure style="margin: 1.5rem 0">
+<img src="{static}/images/2026-08-01-manifest-digest/image_digests.svg" width="760" height="376" class="zoomable" alt="A tag and a digest both lead to the nginx image index. The index lists a manifest digest for each platform, and the manifest lists the digests of its configuration and layers. After a new release the tag leads to a newer index, while the digest still leads to the old one.">
+<figcaption>Digests link each document to the next, from the index down to the layers. The values are shortened from <code>nginx:latest</code> on 1 December 2026.</figcaption>
+</figure>
+
+| | Tag | Digest |
+| --- | --- | --- |
+| Names | Whatever the registry points it at | Exact bytes |
+| Same image next time? | Not guaranteed | Yes |
+| How you get updates | Pull again after the tag moves | Change the digest you reference |
+
+## What does the digest cover?
+
+The manifest contains the digest of the configuration and of every layer. Changing any of them changes the manifest, and therefore the manifest's digest. A client can check the size and recompute the digest of what it downloads, and refuse content that doesn't match.
+
+You can do the same check yourself. `--raw` prints the document exactly as the registry stores it:
+
+```bash
+docker buildx imagetools inspect --raw nginx:latest | shasum -a 256
 ```
 
-is a convenient, human-readable pointer. Tags are mutable: the registry can make `latest` point to a newer manifest tomorrow.
+The result matches the `Digest:` line that `docker buildx imagetools inspect nginx:latest` prints. On 1 December 2026 both gave `6a3df739b631…`. The value changes whenever the tag moves.
 
-A digest-pinned reference looks like:
+## Which digest should I pin?
 
-```text
-nginx@sha256:<digest>
+`nginx:latest` supports several platforms, so the tag leads to an **image index**. The index lists a separate manifest for `linux/amd64`, `linux/arm64`, and so on. The index and the manifests are different documents, so their digests differ.
+
+- **Pin the index digest** when different machines should each get the manifest for their own platform.
+- **Pin a manifest digest** when you want one platform only.
+
+```dockerfile
+FROM nginx@sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3
 ```
 
-It identifies one exact manifest. If any byte in that manifest changes—including a referenced configuration or layer digest—the manifest digest changes too. A container client can recalculate the digest after downloading the manifest and verify that it received the expected content.
+You can also write `nginx:latest@sha256:…`. The tag then helps readers, and the digest decides which image is pulled.
 
-## Why it matters
+## What should I watch out for?
 
-Pulling by digest makes builds and deployments reproducible: development, CI, and production all resolve the same manifest instead of whatever a tag happens to reference at that moment. It also provides an integrity check. The trade-off is that updates become intentional—you must replace the pinned digest to adopt a newer image.
+- **Pinning stops updates, including security fixes.** Nothing changes until you edit the digest. Plan how you will update it, for example with a bot such as Renovate or Dependabot. [Pulling by digest](https://docs.docker.com/reference/cli/docker/image/pull/)
+- **A pinned base image doesn't make a build reproducible.** A step such as `RUN apt-get update` still downloads whatever is current when it runs.
+- **Not every entry in an index is an image.** In `nginx:latest`, the `unknown/unknown` entries are attestations, such as a list of the software in the image (SBOM) and how it was built.
 
-For a multi-platform image, there can be two relevant digests: one for the top-level **image index** and another for the platform-specific manifest selected for `linux/amd64`, `linux/arm64`, or another platform. They identify different JSON objects, so they should not be expected to match.
+## When is it worth it?
 
-For the formal definition, see the [OCI content descriptor specification](https://github.com/opencontainers/image-spec/blob/main/descriptor.md). Docker's [image digest documentation](https://docs.docker.com/dhi/core-concepts/digests/) shows how digests are used to pin image pulls.
+Use digests in deployments and CI, where every environment should run the same image. A tag is enough while you're trying something locally. Docker's [image digest documentation](https://docs.docker.com/dhi/explore/security-concepts/digests/) has more on pinning.

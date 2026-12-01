@@ -1,17 +1,18 @@
 ---
 Title: Python's functools.partial
 Date: 2026-10-21 07:00
+Modified: 2026-12-01 17:20
 Category: Computer Science
 Tags: cs, python, functools, functional-programming, tech-notes
 Slug: functools-partial
 Status: published
 ---
 
-**`functools.partial` creates a callable with some arguments already supplied.** This is called *partial application*: specialize an existing function, then provide the remaining arguments later. Creating the partial does not execute the original function. [Python's functional programming HOWTO](https://docs.python.org/3/howto/functional.html#the-functools-module)
+**`functools.partial` makes a new callable from a function with some arguments already filled in.** This is called *partial application*. Creating the partial doesn't run the function; you call it later with the remaining arguments. See the [partial documentation](https://docs.python.org/3/library/functools.html#functools.partial).
 
-## Pre-fill an argument
+## How do I use it?
 
-Suppose a function raises a number to a power. We can make a reusable version that defaults to squaring:
+Suppose a function raises a number to a power, and you often want to square:
 
 ```python
 from functools import partial
@@ -26,32 +27,25 @@ print(square(3))              # 9
 print(square(5, exponent=3))  # 125
 ```
 
-`square(5)` calls `power(5, exponent=2)`. Stored keyword arguments can be overridden when calling the partial, so the last call uses exponent `3`. The original `power` function remains unchanged. [partial documentation](https://docs.python.org/3/library/functools.html#functools.partial)
+`square(5)` calls `power(5, exponent=2)`. A stored keyword can be overridden in the call, so the last line uses exponent `3`. `power` itself is unchanged.
 
-## Argument order matters
+## Which argument gets filled?
 
-Without placeholders, stored positional arguments come first; new positional arguments follow them:
+Stored positional arguments come first, and the ones you pass in the call are added after them:
 
 ```python
 two_to_power = partial(power, 2)
 print(two_to_power(5))  # 32: power(2, 5)
 ```
 
-This fixes the **base**, whereas `partial(power, exponent=2)` supplies the **exponent**. Also, `square(5, 3)` raises `TypeError`: it supplies `exponent` both positionally and through the stored keyword. Override it by name instead.
+`partial(power, 2)` stores the **base**. `partial(power, exponent=2)` stores the **exponent**.
 
-## Where it helps
+<figure style="margin: 1.5rem 0">
+<img src="{static}/images/2026-10-21-functools-partial/argument_slots.svg" width="760" height="318" class="zoomable" alt="How partial fills power(base, exponent). square stores exponent 2 and the call supplies base 5, giving 25. two_to_power stores base 2 and the call supplies exponent 5, giving 32. cube uses Placeholder for base and stores exponent 3, and the call supplies base 4, giving 64.">
+<figcaption>Purple values are stored when the partial is created. Green values come from the call. <code>cube</code> uses <code>Placeholder</code>, covered below.</figcaption>
+</figure>
 
-Use `partial` when an API expects a callable but you want to configure some inputs beforehand: callbacks, reusable settings, or functions passed to `map`. Here, `map` supplies each base while `square` supplies the exponent:
-
-```python
-print(list(map(square, [2, 3, 4])))  # [4, 9, 16]
-```
-
-A lambda such as `lambda base: power(base, 2)` expresses the same calculation. As a practical rule, use `partial` for argument binding and a regular `def` when the wrapper needs validation or additional logic. See the [HOWTO's discussion of small functions](https://docs.python.org/3/howto/functional.html#small-functions-and-the-lambda-expression).
-
-## Leaving positional gaps: Python 3.14+
-
-[`Placeholder`](https://docs.python.org/3/library/functools.html#functools.Placeholder) reserves a positional slot for a later argument. This lets us bind the second position while leaving the first open:
+To store a *later* positional argument and leave an earlier one open, use [`Placeholder`](https://docs.python.org/3/library/functools.html#functools.Placeholder), added in Python 3.14:
 
 ```python
 from functools import Placeholder
@@ -60,4 +54,31 @@ cube = partial(power, Placeholder, 3)
 print(cube(4))  # 64: power(4, 3)
 ```
 
-Every placeholder must receive a positional argument when the partial is called. The earlier examples also work on Python versions before 3.14.
+## When is it useful?
+
+Use it when something expects a callable and you want to set some of its inputs beforehand: callbacks, reusable settings, or a function passed to `map`:
+
+```python
+print(list(map(square, [2, 3, 4])))  # [4, 9, 16]
+```
+
+It also avoids a common trap with functions created in a loop. A lambda looks up `n` when you call it, after the loop has ended. `partial` stores the value when you create it:
+
+```python
+lambdas = [lambda base: power(base, n) for n in (2, 3, 4)]
+partials = [partial(power, exponent=n) for n in (2, 3, 4)]
+
+print([f(2) for f in lambdas])   # [16, 16, 16]
+print([f(2) for f in partials])  # [4, 8, 16]
+```
+
+If the wrapper needs validation or other logic, write a `def`. The [Functional Programming HOWTO](https://docs.python.org/3/howto/functional.html#the-functools-module) has more on both.
+
+## What should I watch out for?
+
+- **Passing the same argument twice fails.** `square(5, 3)` raises `TypeError` because `exponent` is both stored and passed. Override it by name: `square(5, exponent=3)`.
+- **Arguments are evaluated once.** If you store a list, every call uses that same list, including any changes made to it later.
+- **A partial has no `__name__` or `__doc__` of its own.** `square.__name__` raises `AttributeError`, which can break code that logs or registers functions by name. Inspect `square.func`, `square.args`, and `square.keywords` instead.
+- **Every `Placeholder` must be filled by a positional argument.** Calling `cube()` or `cube(base=4)` raises `TypeError`. A placeholder can't be last either, so `partial(power, 3, Placeholder)` is an error.
+
+Everything except `Placeholder` works on Python versions before 3.14.

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="376" viewBox="0 0 760 376" role="img" aria-labelledby="t d">
+  <title id="t">How a tag and a digest lead to an image</title>
+  <desc id="d">A tag and a digest both lead to the nginx image index. The index lists a manifest digest for each platform, and the manifest lists the digests of its configuration and layers. After the next release the tag leads to a newer index, while the digest still leads to the old one.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #2c2c2a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .h { font-size: 16px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .c { text-anchor: middle; }
+    .mute { fill: #5f5e5a; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="760" height="376" fill="#fff"/>
+  <rect x="12" y="36" width="200" height="64" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+  <text x="112" y="62" class="m c b" style="fill:#085041">nginx@sha256:6a3d…</text>
+  <text x="112" y="84" class="c" style="fill:#085041">digest: never changes</text>
+  <rect x="12" y="150" width="200" height="64" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+  <text x="112" y="176" class="m c b" style="fill:#633806">nginx:latest</text>
+  <text x="112" y="198" class="c" style="fill:#633806">tag: can move</text>
+  <rect x="264" y="24" width="222" height="200" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+  <text x="280" y="52" class="b" style="fill:#3c3489">image index</text>
+  <text x="280" y="74" class="m" style="fill:#3c3489">sha256:6a3d…</text>
+  <path d="M280 90H470" fill="none" stroke="#534ab7" stroke-width="1.5"/>
+  <text x="280" y="116" class="m">linux/amd64</text>
+  <text x="426" y="116" class="m" style="fill:#3c3489">9aa9…</text>
+  <text x="280" y="143" class="m">linux/arm64</text>
+  <text x="426" y="143" class="m" style="fill:#3c3489">fc7f…</text>
+  <text x="280" y="170" class="m">linux/s390x</text>
+  <text x="426" y="170" class="m" style="fill:#3c3489">bb91…</text>
+  <text x="280" y="197" class="mute">more platforms</text>
+  <text x="426" y="197" class="m" style="fill:#3c3489"></text>
+  <rect x="546" y="24" width="202" height="200" rx="6" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+  <text x="562" y="52" class="b">manifest, linux/amd64</text>
+  <text x="562" y="74" class="m">sha256:9aa9…</text>
+  <path d="M562 90H732" fill="none" stroke="#888780" stroke-width="1.5"/>
+  <text x="562" y="116">config</text>
+  <text x="680" y="116" class="m">f603…</text>
+  <text x="562" y="143">layer 1</text>
+  <text x="680" y="143" class="m">4074…</text>
+  <text x="562" y="170">layer 2</text>
+  <text x="680" y="170" class="m">7863…</text>
+  <text x="562" y="197" class="mute">5 more layers</text>
+  <path d="M212 68H260" fill="none" stroke="#5f5e5a" stroke-width="1.75" marker-end="url(#a)"/>
+  <path d="M212 182H260" fill="none" stroke="#5f5e5a" stroke-width="1.75" marker-end="url(#a)"/>
+  <text x="236" y="172" class="c mute">now</text>
+  <path d="M486 111H542" fill="none" stroke="#5f5e5a" stroke-width="1.75" marker-end="url(#a)"/>
+  <rect x="546" y="286" width="94" height="62" rx="6" fill="#fff" stroke="#888780" stroke-width="1.5"/>
+  <text x="593" y="322" class="c b">config</text>
+  <rect x="654" y="286" width="94" height="62" rx="6" fill="#fff" stroke="#888780" stroke-width="1.5"/>
+  <text x="701" y="322" class="c b">7 layers</text>
+  <path d="M593 224V282" fill="none" stroke="#5f5e5a" stroke-width="1.75" marker-end="url(#a)"/>
+  <path d="M701 224V282" fill="none" stroke="#5f5e5a" stroke-width="1.75" marker-end="url(#a)"/>
+  <rect x="264" y="286" width="222" height="62" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="375" y="312" class="c b" style="fill:#3c3489">newer image index</text>
+  <text x="375" y="334" class="c" style="fill:#3c3489">a different digest</text>
+  <path d="M112 214V317H260" fill="none" stroke="#633806" stroke-width="1.75" marker-end="url(#a)" stroke-dasharray="6 4"/>
+  <text x="124" y="306" class="mute">after a new release</text>
+</svg>

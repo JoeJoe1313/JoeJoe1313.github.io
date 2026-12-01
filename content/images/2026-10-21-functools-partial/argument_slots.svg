@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="318" viewBox="0 0 760 318" role="img" aria-labelledby="t d">
+  <title id="t">How partial fills the arguments of power(base, exponent)</title>
+  <desc id="d">square stores exponent 2 as a keyword and the call supplies base 5, giving 25. two_to_power stores base 2 and the call supplies exponent 5, giving 32. cube uses a placeholder for base and stores exponent 3, and the call supplies base 4, giving 64.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #2c2c2a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .h { font-size: 16px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .c { text-anchor: middle; }
+    .mute { fill: #5f5e5a; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="760" height="318" fill="#fff"/>
+  <text x="420" y="34" class="c b">base</text>
+  <text x="556" y="34" class="c b">exponent</text>
+  <text x="692" y="34" class="c b">result</text>
+  <text x="16" y="76" class="m b">square = partial(power, exponent=2)</text>
+  <text x="16" y="96" class="m" style="fill:#085041">square(5)</text>
+  <rect x="364" y="50" width="112" height="56" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="420" y="84" class="h c" style="fill:#085041">5</text>
+  <rect x="500" y="50" width="112" height="56" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+  <text x="556" y="84" class="h c" style="fill:#3c3489">2</text>
+  <text x="692" y="84" class="h c">25</text>
+  <path d="M16 115H744" fill="none" stroke="#dddcd5" stroke-width="1.5"/>
+  <text x="16" y="150" class="m b">two_to_power = partial(power, 2)</text>
+  <text x="16" y="170" class="m" style="fill:#085041">two_to_power(5)</text>
+  <rect x="364" y="124" width="112" height="56" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+  <text x="420" y="158" class="h c" style="fill:#3c3489">2</text>
+  <rect x="500" y="124" width="112" height="56" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="556" y="158" class="h c" style="fill:#085041">5</text>
+  <text x="692" y="158" class="h c">32</text>
+  <path d="M16 189H744" fill="none" stroke="#dddcd5" stroke-width="1.5"/>
+  <text x="16" y="224" class="m b">cube = partial(power, Placeholder, 3)</text>
+  <text x="16" y="244" class="m" style="fill:#085041">cube(4)</text>
+  <rect x="364" y="198" width="112" height="56" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="420" y="232" class="h c" style="fill:#085041">4</text>
+  <rect x="500" y="198" width="112" height="56" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+  <text x="556" y="232" class="h c" style="fill:#3c3489">3</text>
+  <text x="692" y="232" class="h c">64</text>
+  <rect x="16" y="282" width="18" height="18" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+  <text x="42" y="296">stored by partial</text>
+  <rect x="196" y="282" width="18" height="18" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="222" y="296">supplied when you call it</text>
+</svg>

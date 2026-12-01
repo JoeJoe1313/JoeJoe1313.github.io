@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-labelledby="t d">
+  <title id="t">A direct API request compared with MCP</title>
+  <desc id="d">With a direct request, your application calls the Orders API itself. With MCP, an AI application called the host contains a model and one MCP client per server. Each client sends tools/list and tools/call to its own MCP server, and the server calls the API or queries the database.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #2c2c2a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .h { font-size: 16px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .c { text-anchor: middle; }
+    .mute { fill: #5f5e5a; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="760" height="430" fill="#fff"/>
+  <text x="16" y="28" class="h">Direct API request</text>
+  <rect x="12" y="42" width="238" height="58" rx="6" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+  <text x="131" y="76" class="c b">your application</text>
+  <rect x="614" y="42" width="134" height="58" rx="6" fill="#fff" stroke="#888780" stroke-width="1.5"/>
+  <text x="681" y="76" class="c b">Orders API</text>
+  <path d="M250 71H610" fill="none" stroke="#5f5e5a" stroke-width="1.75" marker-end="url(#a)"/>
+  <text x="430" y="60" class="m c">GET /orders/123</text>
+  <text x="16" y="144" class="h">MCP</text>
+  <rect x="12" y="158" width="256" height="260" rx="10" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+  <text x="28" y="184" class="b">AI application (the host)</text>
+  <rect x="28" y="198" width="224" height="58" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+  <text x="140" y="222" class="c b" style="fill:#3c3489">language model</text>
+  <text x="140" y="243" class="c" style="fill:#3c3489">proposes tool calls</text>
+  <rect x="28" y="270" width="224" height="58" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+  <text x="140" y="304" class="c b" style="fill:#085041">MCP client</text>
+  <rect x="384" y="270" width="158" height="58" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+  <text x="463" y="294" class="c b" style="fill:#633806">MCP server</text>
+  <text x="463" y="315" class="c" style="fill:#633806">orders server</text>
+  <rect x="614" y="270" width="134" height="58" rx="6" fill="#fff" stroke="#888780" stroke-width="1.5"/>
+  <text x="681" y="304" class="c b">Orders API</text>
+  <path d="M252 299H380" fill="none" stroke="#5f5e5a" stroke-width="1.75" marker-end="url(#a)"/>
+  <path d="M542 299H610" fill="none" stroke="#5f5e5a" stroke-width="1.75" marker-end="url(#a)"/>
+  <text x="576" y="290" class="m c">GET</text>
+  <rect x="28" y="344" width="224" height="58" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+  <text x="140" y="378" class="c b" style="fill:#085041">MCP client</text>
+  <rect x="384" y="344" width="158" height="58" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+  <text x="463" y="368" class="c b" style="fill:#633806">MCP server</text>
+  <text x="463" y="389" class="c" style="fill:#633806">notes server</text>
+  <rect x="614" y="344" width="134" height="58" rx="6" fill="#fff" stroke="#888780" stroke-width="1.5"/>
+  <text x="681" y="378" class="c b">Database</text>
+  <path d="M252 373H380" fill="none" stroke="#5f5e5a" stroke-width="1.75" marker-end="url(#a)"/>
+  <path d="M542 373H610" fill="none" stroke="#5f5e5a" stroke-width="1.75" marker-end="url(#a)"/>
+  <text x="576" y="364" class="m c">SQL</text>
+  <text x="324" y="290" class="m c">tools/list</text>
+  <text x="324" y="318" class="m c">tools/call</text>
+  <text x="324" y="364" class="m c">tools/list</text>
+  <text x="324" y="392" class="m c">tools/call</text>
+  <text x="384" y="196" class="mute">One client for each server.</text>
+  <text x="384" y="218" class="mute">The server does the actual lookup.</text>
+</svg>
