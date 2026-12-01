@@ -127,7 +127,8 @@ PROJECTS = [
         "name": "PaliGemma Image Segmentation",
         "url": "https://github.com/JoeJoe1313/PaliGemma-Image-Segmentation",
         "description": "An API service for performing image segmentation based on"
-        " text prompts using Google's PaliGemma 2 mix model, built with FastAPI, JAX/Flax, and Transformers.",
+        " text prompts using Google's PaliGemma 2 mix model, built with "
+        "FastAPI, JAX/Flax, and Transformers.",
     },
 ]
 USE_SHORTCUT_ICONS = True

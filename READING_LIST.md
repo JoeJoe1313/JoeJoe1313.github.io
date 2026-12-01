@@ -6,4 +6,4 @@ The refresh reads the public “Currently Reading” and “Favourite” bookshe
 
 GitHub Actions caches the reading list between builds. If Goodreads is unavailable or returns incomplete data, the build logs a warning and uses the cached list, or the copy in `content/data/reading-list.json` if the cache is unavailable. The **Refresh Goodreads shelves and quotes** step in the deployment log shows what happened.
 
-For a local preview, run `.venv/bin/python scripts/sync_goodreads.py` to refresh the list, then `make html PELICAN=.venv/bin/pelican` to render `output/interests.html`.
+For a local preview, run `uv run python scripts/sync_goodreads.py` to refresh the list, then `make html` to render `output/interests.html`.

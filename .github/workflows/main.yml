@@ -15,7 +15,26 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  UV_LOCKED: '1' # fail if uv.lock doesn't match pyproject.toml
+
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: '3.13'
+
+      - name: Check isort, black, and flake8
+        run: make lint RUN="uv run --only-group lint"
+
   test:
     runs-on: ubuntu-latest
     permissions:
@@ -24,36 +43,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v10.4.0
         with:
-          python-version: '3.x'
-          cache: 'pip'
-          cache-dependency-path: 'requirements*.txt'
-
-      - name: Install dependencies
-        run: python -m pip install -r requirements-test.txt
+          python-version: '3.13'
 
       - name: Run tests
-        run: make test
+        run: make test RUN="uv run --no-default-groups --group test"
 
   build:
-    needs: test
+    needs: [lint, test]
     runs-on: ubuntu-latest
+    env:
+      UV_NO_DEV: '1'
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v10.4.0
         with:
-          python-version: '3.x'
-          cache: 'pip'
+          python-version: '3.13'
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        run: uv sync
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -75,10 +88,10 @@ jobs:
 
       - name: Refresh Goodreads shelves and quotes
         run: |
-          python scripts/sync_goodreads.py || echo "::warning::Goodreads refresh failed. Building with the saved reading list."
+          uv run python scripts/sync_goodreads.py || echo "::warning::Goodreads refresh failed. Building with the saved reading list."
 
       - name: Build site (warnings are errors)
-        run: make html PELICANOPTS="--fatal warnings"
+        run: make strict
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

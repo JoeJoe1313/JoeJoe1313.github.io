@@ -14,7 +14,9 @@ def validate_reading_list(data):
     if not isinstance(data, dict):
         raise ValueError("Reading list must be a JSON object")
     date.fromisoformat(data["updated"])
-    if not isinstance(data.get("shelves"), list) or not isinstance(data.get("quotes"), list):
+    if not isinstance(data.get("shelves"), list) or not isinstance(
+        data.get("quotes"), list
+    ):
         raise ValueError("Reading list requires shelves and quotes arrays")
 
     def text(item, key):
@@ -46,17 +48,23 @@ def validate_reading_list(data):
                 text(book, "description")
             link(book)
             if not book["id"].isdigit() or book["id"] in ids:
-                raise ValueError("Reading list book IDs must be numeric and unique within a shelf")
+                raise ValueError(
+                    "Reading list book IDs must be numeric and unique within a shelf"
+                )
             ids.add(book["id"])
             cover = book.get("cover", "")
             if not isinstance(cover, str) or (
-                cover and not re.fullmatch(r"images/books/[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp)", cover)
+                cover
+                and not re.fullmatch(
+                    r"images/books/[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp)", cover
+                )
             ):
                 raise ValueError("Book covers must be local files under images/books/")
             if book.get("cover_url"):
                 remote = urlsplit(book["cover_url"])
                 if remote.scheme != "https" or remote.netloc not in {
-                    "i.gr-assets.com", "images-na.ssl-images-amazon.com"
+                    "i.gr-assets.com",
+                    "images-na.ssl-images-amazon.com",
                 }:
                     raise ValueError("Invalid Goodreads cover URL")
         book_count += len(shelf["books"])
@@ -65,15 +73,21 @@ def validate_reading_list(data):
         text(quote, "author")
         link(quote)
     if not book_count and not data["quotes"]:
-        raise ValueError("Reading list has no books or quotes; refusing to publish an empty page")
+        raise ValueError(
+            "Reading list has no books or quotes; refusing to publish an empty page"
+        )
     return data
 
 
 def load_reading_list(filename):
     try:
-        return validate_reading_list(json.loads(Path(filename).read_text(encoding="utf-8")))
+        return validate_reading_list(
+            json.loads(Path(filename).read_text(encoding="utf-8"))
+        )
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
-        raise ValueError(f"Cannot load reading list from {filename}: {error}") from error
+        raise ValueError(
+            f"Cannot load reading list from {filename}: {error}"
+        ) from error
 
 
 def add_to_jinja_globals(pelican_obj):

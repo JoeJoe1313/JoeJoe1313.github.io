@@ -14,7 +14,10 @@ from bs4 import BeautifulSoup, NavigableString
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from plugins.reading_list import load_reading_list, validate_reading_list
+from plugins.reading_list import (  # noqa: E402
+    load_reading_list,
+    validate_reading_list,
+)
 
 BASE = "https://www.goodreads.com"
 USER = "109326321"
@@ -23,7 +26,9 @@ SNAPSHOT = ROOT / "content/data/reading-list.json"
 
 
 def fetch(url):
-    request = Request(url, headers={"User-Agent": "JoJosBlog/1.0 (+https://joejoe1313.github.io)"})
+    request = Request(
+        url, headers={"User-Agent": "JoJosBlog/1.0 (+https://joejoe1313.github.io)"}
+    )
     with urlopen(request, timeout=25) as response:
         body = response.read(5_000_001)
     if len(body) > 5_000_000:
@@ -43,12 +48,25 @@ def widget_books(shelf, read=fetch):
     widget_id = name.replace("-", "_")
     # Give each shelf its own widget path as well as a shelf parameter.
     label = quote(f"Joana's {name} books", safe="")
-    query = urlencode(dict(shelf=name, num_books=100, widget_id=widget_id,
-                           cover_size="medium", title="yes", author="yes",
-                           show_cover="true", shelf_link="yes", sort="date_added", order="d"))
+    query = urlencode(
+        dict(
+            shelf=name,
+            num_books=100,
+            widget_id=widget_id,
+            cover_size="medium",
+            title="yes",
+            author="yes",
+            show_cover="true",
+            shelf_link="yes",
+            sort="date_added",
+            order="d",
+        )
+    )
     script = read(f"{BASE}/review/custom_widget/{USER}.{label}?{query}")
     # Extract the widget's string literal as data. Never execute the JavaScript.
-    match = re.search(r"(?m)^\s*var widget_code\s*=\s*'((?:\\.|[^'\\\n])*)';?\s*$", script)
+    match = re.search(
+        r"(?m)^\s*var widget_code\s*=\s*'((?:\\.|[^'\\\n])*)';?\s*$", script
+    )
     if not match:
         raise ValueError(f"{name}: unrecognized widget response")
     fragment = json.loads('"' + match[1].replace(r"\'", "'") + '"')
@@ -56,15 +74,22 @@ def widget_books(shelf, read=fetch):
     container = dom.select_one(f".gr_custom_container_{widget_id}")
     header = container.select_one("h2 a[href]") if container else None
     link = urlsplit(header["href"]) if header else None
-    if (not link or not re.fullmatch(rf"/review/list/{USER}(?:-[^/]+)?", link.path)
-            or parse_qs(link.query).get("shelf") != [name]):
+    if (
+        not link
+        or not re.fullmatch(rf"/review/list/{USER}(?:-[^/]+)?", link.path)
+        or parse_qs(link.query).get("shelf") != [name]
+    ):
         raise ValueError(f"{name}: Goodreads returned the wrong shelf")
     entries = container.select(f".gr_custom_each_container_{widget_id}")
-    if not entries and (not container.select_one('img[alt="goodreads.com"]')
-                        or container.select_one('a[href*="/review/show/"], a[href*="/book/show/"]')):
+    if not entries and (
+        not container.select_one('img[alt="goodreads.com"]')
+        or container.select_one('a[href*="/review/show/"], a[href*="/book/show/"]')
+    ):
         raise ValueError(f"{name}: incomplete bookshelf markup")
     if len(entries) >= 100:
-        raise ValueError(f"{name}: reached widget limit, cannot confirm a complete shelf")
+        raise ValueError(
+            f"{name}: reached widget limit, cannot confirm a complete shelf"
+        )
 
     books = []
     for entry in entries:
@@ -79,14 +104,25 @@ def widget_books(shelf, read=fetch):
         if not book_id and not review:
             raise ValueError(f"{name}: unrecognized book link")
         if not book_id:
-            cover_id = re.search(r"/(\d+)(?:\.[^/]*)?\.(?:jpg|png)$", urlsplit(cover_url).path)
+            cover_id = re.search(
+                r"/(\d+)(?:\.[^/]*)?\.(?:jpg|png)$", urlsplit(cover_url).path
+            )
             book_id = cover_id[1] if cover_id else None
         # Some editions have placeholder covers. Their review permalink still works.
         identifier = book_id or review[1]
-        url = f"{BASE}/book/show/{identifier}" if book_id else f"{BASE}/review/show/{identifier}"
+        url = (
+            f"{BASE}/book/show/{identifier}"
+            if book_id
+            else f"{BASE}/review/show/{identifier}"
+        )
         local = f"images/books/{identifier}.jpg"
-        book = dict(id=identifier, url=url, title=title.get_text(" ", strip=True),
-                    author=" ".join(author.stripped_strings), cover="")
+        book = dict(
+            id=identifier,
+            url=url,
+            title=title.get_text(" ", strip=True),
+            author=" ".join(author.stripped_strings),
+            cover="",
+        )
         book["author"] = " ".join(book["author"].split())
         if cover and cover.parent.get("title"):
             book["title"] = cover.parent["title"]
@@ -95,7 +131,10 @@ def widget_books(shelf, read=fetch):
         elif cover_url:
             # Accept only Goodreads' known image hosts in the saved snapshot.
             remote = urlsplit(cover_url)
-            if remote.scheme == "https" and remote.netloc in {"i.gr-assets.com", "images-na.ssl-images-amazon.com"}:
+            if remote.scheme == "https" and remote.netloc in {
+                "i.gr-assets.com",
+                "images-na.ssl-images-amazon.com",
+            }:
                 book["cover_url"] = cover_url
         books.append(book)
     return books
@@ -105,7 +144,9 @@ def book_preview(url, read):
     try:
         page = BeautifulSoup(read(url), "html.parser")
         if urlsplit(url).path.startswith("/review/show/"):
-            link = page.select_one('a.bookTitle[href], [itemprop="itemReviewed"] a[href*="/book/show/"]')
+            link = page.select_one(
+                'a.bookTitle[href], [itemprop="itemReviewed"] a[href*="/book/show/"]'
+            )
             edition = book_page_id(link["href"]) if link else None
             if not edition:
                 return url, ""
@@ -123,8 +164,12 @@ def book_preview(url, read):
 
 
 def add_book_previews(shelves, previous_shelves, read):
-    previews = {(book["id"], book["title"]): (book["url"], book["description"])
-                for shelf in previous_shelves for book in shelf["books"] if book.get("description")}
+    previews = {
+        (book["id"], book["title"]): (book["url"], book["description"])
+        for shelf in previous_shelves
+        for book in shelf["books"]
+        if book.get("description")
+    }
     for shelf in shelves:
         for book in shelf["books"]:
             key = (book["id"], book["title"])
@@ -163,8 +208,14 @@ def public_quotes(read=fetch):
             if permalink in seen:
                 raise ValueError("Duplicate quote during pagination")
             seen.add(permalink)
-            quotes.append(dict(text=text, author=author.get_text(" ", strip=True).rstrip(","),
-                               book=source.get_text(" ", strip=True) if source else "", url=permalink))
+            quotes.append(
+                dict(
+                    text=text,
+                    author=author.get_text(" ", strip=True).rstrip(","),
+                    book=source.get_text(" ", strip=True) if source else "",
+                    url=permalink,
+                )
+            )
         if len(quotes) != int(result[2]):
             raise ValueError("Incomplete Goodreads quotes page")
         if len(quotes) == int(result[3]):
@@ -175,7 +226,9 @@ def public_quotes(read=fetch):
 
 def refresh(path=SNAPSHOT, read=fetch):
     previous = load_reading_list(path)
-    shelves = [{**shelf, "books": widget_books(shelf, read)} for shelf in previous["shelves"]]
+    shelves = [
+        {**shelf, "books": widget_books(shelf, read)} for shelf in previous["shelves"]
+    ]
     data = {**previous, "shelves": shelves, "quotes": public_quotes(read)}
     add_book_previews(shelves, previous["shelves"], read)
     validate_reading_list(data)
@@ -186,7 +239,9 @@ def refresh(path=SNAPSHOT, read=fetch):
         print("Reading list is current.")
         return
     data["updated"] = date.today().isoformat()
-    with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as tmp:
+    with NamedTemporaryFile(
+        "w", encoding="utf-8", dir=path.parent, delete=False
+    ) as tmp:
         json.dump(data, tmp, ensure_ascii=False, indent=2)
         tmp.write("\n")
     Path(tmp.name).replace(path)

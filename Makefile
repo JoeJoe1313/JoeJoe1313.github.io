@@ -1,5 +1,6 @@
 PY?=
-PYTHON?=python
+# Runs a command in the project environment. `make RUN= ...` uses the active one.
+RUN?=uv run
 PELICAN?=pelican
 PELICANOPTS=
 
@@ -8,9 +9,6 @@ INPUTDIR=$(BASEDIR)/content
 OUTPUTDIR=$(BASEDIR)/output
 CONFFILE=$(BASEDIR)/pelicanconf.py
 PUBLISHCONF=$(BASEDIR)/publishconf.py
-
-# tests/ plus every content/code/<date-slug>/ that has a test_*.py
-TESTDIRS=tests $(sort $(dir $(wildcard content/code/*/test_*.py)))
 
 GITHUB_PAGES_BRANCH=main
 GITHUB_PAGES_COMMIT_MESSAGE=Generate Pelican site
@@ -39,7 +37,12 @@ help:
 	@echo '                                                                          '
 	@echo 'Usage:                                                                    '
 	@echo '   make html                           (re)generate the web site          '
-	@echo '   make test                           run the Python tests               '
+	@echo '   make check                          run lint, test, and a strict build '
+	@echo '   make lint                           check formatting and style         '
+	@echo '   make format                         format the code                    '
+	@echo '   make test                           run the tests                      '
+	@echo '   make test-local                     run the local integration tests    '
+	@echo '   make strict                         build, treating warnings as errors '
 	@echo '   make clean                          remove the generated files         '
 	@echo '   make regenerate                     regenerate files upon modification '
 	@echo '   make publish                        generate using production settings '
@@ -54,38 +57,54 @@ help:
 	@echo '                                                                          '
 
 html:
-	"$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
+	$(RUN) "$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
+
+strict:
+	$(RUN) "$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS) --fatal warnings
+
+lint:
+	@status=0; \
+	$(RUN) isort --check-only --diff . || status=1; \
+	$(RUN) black --check --diff --quiet . || status=1; \
+	$(RUN) flake8 || status=1; \
+	exit $$status
+
+format:
+	$(RUN) isort .
+	$(RUN) black .
 
 test:
-	@status=0; for dir in $(TESTDIRS); do \
-		echo "== $$dir"; \
-		PYTHONDONTWRITEBYTECODE=1 "$(PYTHON)" -m unittest discover -b -s "$$dir" || status=1; \
-	done; exit $$status
+	$(RUN) pytest
+
+test-local:
+	$(RUN) pytest -m local_integration
+
+check: lint test strict
 
 clean:
 	[ ! -d "$(OUTPUTDIR)" ] || rm -rf "$(OUTPUTDIR)"
 
 regenerate:
-	"$(PELICAN)" -r "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
+	$(RUN) "$(PELICAN)" -r "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
 
 serve:
-	"$(PELICAN)" -l "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
+	$(RUN) "$(PELICAN)" -l "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
 
 serve-global:
-	"$(PELICAN)" -l "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS) -b $(SERVER)
+	$(RUN) "$(PELICAN)" -l "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS) -b $(SERVER)
 
 devserver:
-	"$(PELICAN)" -lr "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
+	$(RUN) "$(PELICAN)" -lr "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
 
 devserver-global:
-	"$(PELICAN)" -lr "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS) -b 0.0.0.0
+	$(RUN) "$(PELICAN)" -lr "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS) -b 0.0.0.0
 
 publish:
-	"$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(PUBLISHCONF)" $(PELICANOPTS)
+	$(RUN) "$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(PUBLISHCONF)" $(PELICANOPTS)
 
 github: publish
 	ghp-import -m "$(GITHUB_PAGES_COMMIT_MESSAGE)" -b $(GITHUB_PAGES_BRANCH) "$(OUTPUTDIR)" --no-jekyll
 	git push origin $(GITHUB_PAGES_BRANCH)
 
 
-.PHONY: html help test clean regenerate serve serve-global devserver devserver-global publish github
+.PHONY: html help strict lint format test test-local check clean regenerate serve serve-global devserver devserver-global publish github

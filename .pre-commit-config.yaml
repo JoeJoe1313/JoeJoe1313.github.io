@@ -1,0 +1,87 @@
+# Runs on the files in a commit, after `uv run pre-commit install`.
+# The tools come from uv.lock and their settings from pyproject.toml, so the
+# versions are the same here, in `make lint`, and in CI.
+# `--frozen` stops `uv run` from updating uv.lock before the last hook checks it.
+minimum_pre_commit_version: "4.0.0"
+
+repos:
+  - repo: local
+    hooks:
+      # The two fixers skip what is published word for word, generated, or
+      # third-party. In Markdown, two spaces at the end of a line are a line break.
+      - id: trailing-whitespace
+        name: trim trailing whitespace
+        language: system
+        entry: uv run --frozen trailing-whitespace-fixer --markdown-linebreak-ext=md
+        types: [text]
+        exclude: &not-ours |
+          (?x)^(
+            content/(code|data|images|theme)/.*|
+            plugins/render_math/test_data/.*|
+            themes/notmyidea/.*|
+            themes/elegant/static/.*/elegant\.prod\..*|
+            uv\.lock
+          )$
+
+      - id: end-of-file-fixer
+        name: fix end of files
+        language: system
+        entry: uv run --frozen end-of-file-fixer
+        types: [text]
+        exclude: *not-ours
+
+      - id: check-yaml
+        name: check yaml
+        language: system
+        entry: uv run --frozen check-yaml
+        types: [yaml]
+
+      - id: check-toml
+        name: check toml
+        language: system
+        entry: uv run --frozen check-toml
+        types: [toml]
+
+      - id: check-merge-conflict
+        name: check for merge conflicts
+        language: system
+        entry: uv run --frozen check-merge-conflict
+        types: [text]
+
+      # Only files that are new in the commit. For a large figure that is meant
+      # to be there: SKIP=check-added-large-files git commit ...
+      - id: check-added-large-files
+        name: check for added large files
+        language: system
+        entry: uv run --frozen check-added-large-files --maxkb=1000
+
+      - id: isort
+        name: isort
+        language: system
+        entry: uv run --frozen isort --filter-files
+        types: [python]
+        exclude: ^content/code/ # published word for word
+
+      - id: black
+        name: black
+        language: system
+        entry: uv run --frozen black
+        types: [python]
+        exclude: ^content/code/
+        require_serial: true
+
+      - id: flake8
+        name: flake8
+        language: system
+        entry: uv run --frozen flake8
+        types: [python]
+        exclude: ^content/code/
+        require_serial: true
+
+      # CI installs from uv.lock, so a lock that doesn't match fails there.
+      - id: uv-lock-check
+        name: uv.lock matches pyproject.toml
+        language: system
+        entry: uv lock --check
+        files: ^(pyproject\.toml|uv\.lock)$
+        pass_filenames: false

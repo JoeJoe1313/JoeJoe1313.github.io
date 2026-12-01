@@ -1,0 +1,77 @@
+[project]
+name = "jojos-blog"
+version = "0.1.0"
+description = "JoJo's Blog, a static site built with Pelican"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4==4.12.3",
+    "feedparser==6.0.11",
+    "markdown==3.7",
+    "pelican==4.10.2",
+    "rtoml>=0.9",
+]
+
+[dependency-groups]
+test = ["numpy>=2,<3", "pytest>=9"]
+lint = [
+    "black>=26",
+    "flake8>=7.3",
+    "flake8-pyproject>=1.2",
+    "isort>=9",
+    "pre-commit>=4",
+    "pre-commit-hooks>=6",
+]
+dev = [{ include-group = "test" }, { include-group = "lint" }]
+
+[tool.uv]
+package = false # a site, not a library: nothing to install
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = [
+    "-ra",
+    "--import-mode=importlib",
+    "--strict-config",
+    "--strict-markers",
+    "-m not local_integration",
+]
+xfail_strict = true
+markers = [
+    "unit: one function or class, with fakes for everything outside it",
+    "integration: several real parts together, with nothing that CI lacks",
+    "claim: a number or property that a post states",
+    "local_integration: needs something CI's test job lacks, so it is run by hand",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+# Code in content/code/ is published word for word. Notebooks are not formatted.
+extend-exclude = '^/content/code/|\.ipynb$'
+
+[tool.isort]
+profile = "black"
+known_first_party = ["plugins", "scripts"]
+extend_skip_glob = ["content/code/*"]
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "E701"] # conflict with black
+extend-exclude = [
+    ".venv",
+    "./content/*",
+    "./output/*",
+    # Third-party plugins. The /* also excludes files that are passed by name.
+    "plugins/extract_toc/*",
+    "plugins/goodreads_activity/*",
+    "plugins/goodreads_quotes/*",
+    "plugins/jinja2content/*",
+    "plugins/liquid_tags/*",
+    "plugins/render_math/*",
+    "plugins/search/*",
+    "plugins/series/*",
+    "plugins/statistics/*",
+    "plugins/summary/*",
+]
