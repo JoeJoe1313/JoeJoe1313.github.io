@@ -36,46 +36,9 @@ Articles, tutorials, and longer reads from {{ SITENAME|striptags|e }}.
         {% set posts_view = 'articles' %}
         {% include '_includes/posts_navigation.html' %}
         <p class="posts-intro">Articles, tutorials, and longer reads.</p>
-        <div class="blog-archives">
-            {% for article in dates|reject('in', posts.notes) %}
-                {% set year = article.date.strftime('%Y') %}
-                {% if loop.first %}
-                    <h2 id="{{ year }}"><a href="#{{ year }}">{{ year }}</a></h2>
-                {% else %}
-                    {% set prevyear = loop.previtem.date.strftime('%Y') %}
-                    {% if prevyear != year %}
-                        <h2 id="{{ year }}"><a href="#{{ year }}">{{ year }}</a></h2>
-                    {% endif %}
-                {% endif %}
-
-                {% if loop.last %}
-                    <div itemscope class="last-entry-of-year">
-                {% else %}
-                {% set next_year = loop.nextitem.date.strftime('%Y') %}
-
-                    {% if next_year != year %}
-                        <div itemscope class="last-entry-of-year">
-                    {% else %}
-                        <div itemscope>
-                    {% endif %}
-                {% endif %}
-
-                <a href="{{ SITEURL }}/{{ article.url }}">
-                    {{ article.title }}
-                    {% if article.subtitle %}
-                    <small class="subtitle">
-                        {{ article.subtitle }}
-                    </small>
-                    {% endif %}
-                </a>
-                <time itemprop="dateCreated" datetime="{{ article.date.isoformat() }}">
-                    {{ article.locale_date }}
-                </time>
-                </div>
-            {% else %}
-                <p>No articles have been published yet.</p>
-            {% endfor %}
-        </div>
+        {% set archive_entries = dates|reject('in', posts.notes) %}
+        {% set archive_empty_message = 'No articles have been published yet.' %}
+        {% include '_includes/posts_archive.html' %}
     </div>
 </div>
 

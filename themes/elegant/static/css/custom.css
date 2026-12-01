@@ -698,31 +698,8 @@ header.page-header h1,
     color: #666;
 }
 
-.tech-notes-list {
-    list-style: none;
-    margin: 0 0 2rem;
-    padding: 0;
-}
-
-.tech-note-preview {
-    padding: 1rem 0;
-    border-bottom: 1px solid #e5e5e5;
-}
-
-.tech-note-preview h2,
-.tech-note-preview h3 {
-    margin: 0 0 0.4rem;
-    border-bottom: none;
-    font-size: 1.25rem;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-}
-
-.tech-note-preview p {
-    margin: 0;
-    color: #666;
-    font-size: 1rem;
-    line-height: 1.5;
+.blog-archives > section {
+    margin-bottom: 1em;
 }
 
 .post-breadcrumb {
@@ -734,7 +711,7 @@ header.page-header h1,
 }
 
 .tech-notes-search[hidden],
-.tech-note-preview[hidden],
+#tech-notes-list [hidden],
 .tech-notes-empty[hidden] {
     display: none;
 }

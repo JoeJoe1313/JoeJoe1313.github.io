@@ -50,18 +50,11 @@ Short technical definitions with practical context from {{ SITENAME|striptags|e 
             <span class="tech-notes-count" role="status" aria-live="polite"></span>
         </div>
 
-        <ul id="tech-notes-list" class="tech-notes-list">
-            {% for article in posts.notes|sort(attribute='title') %}
-            <li id="{{ article.slug }}-ref" class="tech-note-preview">
-                <h2><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
-                <p>{{ article.summary|striptags|truncate(180)|e }}</p>
-            </li>
-            {% endfor %}
-        </ul>
-        <p class="tech-notes-empty" hidden>No notes match your search. Try another term.</p>
-        {% else %}
-        <p>No Tech Notes have been published yet.</p>
         {% endif %}
+        {% set archive_entries = dates|select('in', posts.notes) %}
+        {% set archive_empty_message = 'No Tech Notes have been published yet.' %}
+        {% include '_includes/posts_archive.html' %}
+        <p class="tech-notes-empty" hidden>No notes match your search. Try another term.</p>
     </div>
 </div>
 {% endblock content %}
