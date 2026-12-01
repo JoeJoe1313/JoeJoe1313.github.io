@@ -42,6 +42,8 @@ def validate_reading_list(data):
         for book in shelf["books"]:
             for key in ("id", "title", "author"):
                 text(book, key)
+            if "description" in book:
+                text(book, "description")
             link(book)
             if not book["id"].isdigit() or book["id"] in ids:
                 raise ValueError("Reading list book IDs must be numeric and unique within a shelf")

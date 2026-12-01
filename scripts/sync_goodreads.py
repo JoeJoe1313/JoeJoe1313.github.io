@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from datetime import date
+from http.client import HTTPException
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import parse_qs, quote, urlencode, urljoin, urlsplit
@@ -28,6 +29,13 @@ def fetch(url):
     if len(body) > 5_000_000:
         raise ValueError("Unexpectedly large Goodreads response")
     return body.decode("utf-8")
+
+
+def book_page_id(href):
+    link = urlsplit(urljoin(BASE, href))
+    match = re.fullmatch(r"/(?:en/)?book/show/(\d+)(?:[.-][^/]*)?/?", link.path)
+    if link.scheme == "https" and link.netloc == "www.goodreads.com" and match:
+        return match[1]
 
 
 def widget_books(shelf, read=fetch):
@@ -67,11 +75,14 @@ def widget_books(shelf, read=fetch):
         cover = entry.select_one(f".gr_custom_book_container_{widget_id} img")
         cover_url = cover.get("src", "") if cover else ""
         review = re.fullmatch(r"/review/show/(\d+)", urlsplit(title["href"]).path)
-        if not review:
+        book_id = book_page_id(title["href"])
+        if not book_id and not review:
             raise ValueError(f"{name}: unrecognized book link")
-        book_id = re.search(r"/(\d+)(?:\.[^/]*)?\.(?:jpg|png)$", urlsplit(cover_url).path)
+        if not book_id:
+            cover_id = re.search(r"/(\d+)(?:\.[^/]*)?\.(?:jpg|png)$", urlsplit(cover_url).path)
+            book_id = cover_id[1] if cover_id else None
         # Some editions have placeholder covers. Their review permalink still works.
-        identifier = book_id[1] if book_id else review[1]
+        identifier = book_id or review[1]
         url = f"{BASE}/book/show/{identifier}" if book_id else f"{BASE}/review/show/{identifier}"
         local = f"images/books/{identifier}.jpg"
         book = dict(id=identifier, url=url, title=title.get_text(" ", strip=True),
@@ -88,6 +99,40 @@ def widget_books(shelf, read=fetch):
                 book["cover_url"] = cover_url
         books.append(book)
     return books
+
+
+def book_preview(url, read):
+    try:
+        page = BeautifulSoup(read(url), "html.parser")
+        if urlsplit(url).path.startswith("/review/show/"):
+            link = page.select_one('a.bookTitle[href], [itemprop="itemReviewed"] a[href*="/book/show/"]')
+            edition = book_page_id(link["href"]) if link else None
+            if not edition:
+                return url, ""
+            url = f"{BASE}/book/show/{edition}"
+            page = BeautifulSoup(read(url), "html.parser")
+    except (OSError, HTTPException, ValueError) as error:
+        print(f"Could not read {url}: {error}", file=sys.stderr)
+        return url, ""
+    description = page.select_one('[data-testid="description"] .Formatted')
+    if not description:
+        return url, ""
+    words = description.get_text(" ", strip=True).split()
+    excerpt = " ".join(words[:25])
+    return url, excerpt + ("…" if len(words) > 25 else "")
+
+
+def add_book_previews(shelves, previous_shelves, read):
+    previews = {(book["id"], book["title"]): (book["url"], book["description"])
+                for shelf in previous_shelves for book in shelf["books"] if book.get("description")}
+    for shelf in shelves:
+        for book in shelf["books"]:
+            key = (book["id"], book["title"])
+            if key not in previews:
+                previews[key] = book_preview(book["url"], read)
+            book["url"], description = previews[key]
+            if description:
+                book["description"] = description
 
 
 def public_quotes(read=fetch):
@@ -132,6 +177,7 @@ def refresh(path=SNAPSHOT, read=fetch):
     previous = load_reading_list(path)
     shelves = [{**shelf, "books": widget_books(shelf, read)} for shelf in previous["shelves"]]
     data = {**previous, "shelves": shelves, "quotes": public_quotes(read)}
+    add_book_previews(shelves, previous["shelves"], read)
     validate_reading_list(data)
     for shelf in shelves:
         print(f"{shelf['title']}: {len(shelf['books'])} books")

@@ -11,6 +11,7 @@
 <div class="book-details">
 <header><a href="{{ book.url|e }}" target="_blank" rel="noopener noreferrer">{{ book.title|e }}</a></header>
 <p>by {{ book.author|e }}</p>
+<p>{% if book.description %}{{ book.description|e }} {% endif %}<a href="{{ book.url|e }}" target="_blank" rel="noopener noreferrer" aria-label="Read more about {{ book.title|e }} on Goodreads">Read more on Goodreads</a></p>
 </div>
 </div>
 {% else %}
