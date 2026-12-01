@@ -50,23 +50,27 @@ There are two kinds of posts, plus standalone pages:
 └── output/                 Build output, git-ignored
 ```
 
-`.venv/` is the local virtual environment. Generated files are never edited by hand: `output/`,
-`game.gif`, and `content/data/reading-list.json`.
+Generated files are never edited by hand: `output/`, `game.gif`, and
+`content/data/reading-list.json`.
 
 ## Build and local development
 
+The local environment is a pyenv virtualenv named `ml` (Python 3.11). There is no `.venv`.
+
 ```sh
+pyenv activate ml
 pip install -r requirements.txt
 make devserver PORT=8000   # build, rebuild on change, serve at localhost:8000
 make html                  # one-off build; this is what CI runs
 make clean                 # delete output/
 ```
 
-To use the local environment without activating it: `make html PELICAN=.venv/bin/pelican`.
+`pyenv activate` needs an interactive shell. In a script or a tool call, set the version instead:
+`PYENV_VERSION=ml make html`.
 
 **Validation is `make html` with no warnings.** To leave `output/` alone, build elsewhere with
 `make html OUTPUTDIR=<dir>`. Reading-list checks:
-`.venv/bin/python -m unittest discover -s tests -p 'test_reading_list.py'`. Plugins may ship their
+`PYENV_VERSION=ml python -m unittest discover -s tests -p 'test_reading_list.py'`. Plugins may ship their
 own tests (`plugins/render_math/test_render_math.py`), which nothing runs automatically.
 
 ### Gotchas
@@ -118,17 +122,19 @@ Status: published
 
 ### Figures
 
-Posts center figures with inline styles and number them from 1. No site-wide CSS does it.
+Posts center figures with inline styles and number them from 1. No site-wide CSS does it. Tech notes
+use this markup:
 
 ```html
-<figure style="margin: 1.5rem 0">
+<figure style="margin: 1.5rem auto; max-width: 760px">
 <img src="{static}/images/<date-slug>/<name>.svg" width="760" height="H" class="zoomable" style="display: block; margin: 0 auto" alt="...">
-<figcaption style="text-align: center"><strong>Figure 1.</strong> Caption.</figcaption>
+<figcaption style="text-align: center; font-size: 0.9em; color: #5f5e5a"><strong>Figure 1.</strong> Caption.</figcaption>
 </figure>
 ```
 
-- Captions start with `Figure N.`, and the text refers to them as **Figure N**. Articles so far leave
-  the label plain in the caption; new work and tech notes make it bold.
+- Captions start with `Figure N.`, and the text refers to them as **Figure N**. Tech notes make the
+  label bold. Existing articles use a plain label and body-size caption text; leave them as they are.
+- The figure's `max-width` matches the image's `width`, so the caption is never wider than the image.
 - Without `margin: 0 auto`, an image narrower than the column sits at the left. Without
   `text-align: center`, the caption is left-aligned.
 - `class="zoomable"` opens the shared image viewer, which shows the caption. Add

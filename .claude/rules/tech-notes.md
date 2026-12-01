@@ -73,14 +73,15 @@ where things live. Don't add one that only restates a table. One per note is usu
   - amber `#faeeda` / `#854f0b` / `#633806`: the other, temporary, or changeable thing
   - grey `#f7f6f2` / `#888780` / `#2c2c2a`: containers and neutral boxes
 - Color is never the only signal. Label things, or add a legend.
-- Embed it like this, centered and numbered as in the articles. **Every part is required:**
-  `margin: 0 auto` centers the image on wide screens, `text-align: center` centers the caption, and
-  no site-wide CSS does either.
+- Embed it like this. **Every part is required**, because no site-wide CSS does any of it. The
+  figure's `max-width` keeps the caption no wider than the image, so it must match the image's
+  `width`. `margin: 0 auto` centers the image, and `text-align: center` the caption. The smaller grey
+  text sets the caption apart from the body. Don't use italics: captions often contain code.
 
 ```html
-<figure style="margin: 1.5rem 0">
+<figure style="margin: 1.5rem auto; max-width: 760px">
 <img src="{static}/images/<date-slug>/<name>.svg" width="760" height="H" class="zoomable" style="display: block; margin: 0 auto" alt="...">
-<figcaption style="text-align: center"><strong>Figure 1.</strong> ...</figcaption>
+<figcaption style="text-align: center; font-size: 0.9em; color: #5f5e5a"><strong>Figure 1.</strong> ...</figcaption>
 </figure>
 ```
 
@@ -94,9 +95,10 @@ where things live. Don't add one that only restates a table. One per note is usu
 ## Before you finish
 
 1. `xmllint --noout content/images/<date-slug>/*.svg`
-2. `make html OUTPUTDIR=<scratchpad>/site </dev/null` with no warnings. Building elsewhere leaves
+2. `PYENV_VERSION=ml make html OUTPUTDIR=<scratchpad>/site </dev/null` with no warnings. Building elsewhere leaves
    `output/` alone. Redirect stdin because `stork` can hang without it.
 3. Look at the rendered page at phone (about 500px), desktop, and wide (1920px) width, including each
-   figure. A figure that looks centered at 1300px can sit left at 1920px.
+   figure. At 1300px the figure fills the column, which hides an off-center image or a caption that
+   is wider than it.
 4. Report what you changed, what you verified and how, and anything you couldn't check. Don't commit
    or push unless asked.

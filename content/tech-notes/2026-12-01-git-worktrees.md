@@ -17,9 +17,9 @@ With one folder, you have to put the login form away first. If you run `git swit
 
 A worktree lets you leave the login form as it is and fix the feed in another folder.
 
-<figure style="margin: 1.5rem 0">
+<figure style="margin: 1.5rem auto; max-width: 760px">
 <img src="{static}/images/2026-12-01-git-worktrees/branches_vs_worktrees_comparison.svg" width="760" height="440" class="zoomable" style="display: block; margin: 0 auto" alt="Timeline comparing two ways to handle the feed bug. With one folder, my-app/ switches from feature-login to hotfix-bug and back, stashing login.py in between. With two folders, my-app/ stays on feature-login with login.py staged, and my-app-hotfix/ exists only during the fix.">
-<figcaption style="text-align: center"><strong>Figure 1.</strong> Switching branches replaces the files in <code>my-app/</code> twice. Adding a worktree leaves them alone.</figcaption>
+<figcaption style="text-align: center; font-size: 0.9em; color: #5f5e5a"><strong>Figure 1.</strong> Switching branches replaces the files in <code>my-app/</code> twice. Adding a worktree leaves them alone.</figcaption>
 </figure>
 
 ## How do I use one?
@@ -58,9 +58,9 @@ This deletes the folder and keeps the `hotfix-bug` branch, ready to push or merg
 
 Worktrees share one repository. A commit made in `my-app-hotfix/` is visible from `my-app/` immediately, with no push or pull. Each worktree has its own files, its own staging area (the changes selected for the next commit), and its own `HEAD` (the branch or commit it has checked out).
 
-<figure style="margin: 1.5rem 0">
+<figure style="margin: 1.5rem auto; max-width: 760px">
 <img src="{static}/images/2026-12-01-git-worktrees/git_worktree_structure.svg" width="760" height="370" class="zoomable" style="display: block; margin: 0 auto" alt="my-app/ contains the .git folder, which holds the commits, branches, tags, stashes, remotes, and config shared by both folders. In my-app-hotfix/, .git is a file pointing back to my-app/.git. Each folder has its own files, staged changes, and HEAD.">
-<figcaption style="text-align: center"><strong>Figure 2.</strong> The two folders before the fix is made. The repository is stored in <code>my-app/.git</code>, and <code>my-app-hotfix/</code> contains a small file that points to it.</figcaption>
+<figcaption style="text-align: center; font-size: 0.9em; color: #5f5e5a"><strong>Figure 2.</strong> The two folders before the fix is made. The repository is stored in <code>my-app/.git</code>, and <code>my-app-hotfix/</code> contains a small file that points to it.</figcaption>
 </figure>
 
 ## What should I watch out for?
