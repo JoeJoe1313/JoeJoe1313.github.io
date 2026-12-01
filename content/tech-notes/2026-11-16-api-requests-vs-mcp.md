@@ -15,8 +15,8 @@ Here, *API request* means a direct call to an HTTP API. This note describes MCP'
 ## How are they different?
 
 <figure style="margin: 1.5rem 0">
-<img src="{static}/images/2026-11-16-api-requests-vs-mcp/direct_vs_mcp.svg" width="760" height="430" class="zoomable" alt="With a direct request, your application calls the Orders API itself. With MCP, an AI application called the host contains a model and one MCP client per server. Each client sends tools/list and tools/call to its own MCP server, and the server calls the API or queries the database.">
-<figcaption>With MCP, the host talks to every server in the same way. Each server knows how to reach its own service.</figcaption>
+<img src="{static}/images/2026-11-16-api-requests-vs-mcp/direct_vs_mcp.svg" width="760" height="430" class="zoomable" style="display: block; margin: 0 auto" alt="With a direct request, your application calls the Orders API itself. With MCP, an AI application called the host contains a model and one MCP client per server. Each client sends tools/list and tools/call to its own MCP server, and the server calls the API or queries the database.">
+<figcaption style="text-align: center"><strong>Figure 1.</strong> With MCP, the host talks to every server in the same way. Each server knows how to reach its own service.</figcaption>
 </figure>
 
 MCP has three roles. The **host** is the AI application, such as a chat app or coding agent. It creates one **client** for each **server** it connects to. The server exposes tools and does the work, for example by calling an API.

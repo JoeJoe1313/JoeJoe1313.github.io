@@ -15,8 +15,8 @@ Status: published
 A shopping app asks for order `123`. SOAP puts the operation and the order ID inside an XML envelope. REST over HTTP uses the method and the URL.
 
 <figure style="margin: 1.5rem 0">
-<img src="{static}/images/2026-10-20-soap-vs-rest/same_request.svg" width="760" height="452" class="zoomable" alt="The same order lookup in SOAP and in REST over HTTP. In SOAP, the operation, order ID, and result are in XML envelopes sent to one URL, and an unknown order returns HTTP 400 with a Fault. In REST, the method is the operation, the URL holds the order ID, the body holds the result, and an unknown order returns HTTP 404.">
-<figcaption>Simplified messages. The full versions are below.</figcaption>
+<img src="{static}/images/2026-10-20-soap-vs-rest/same_request.svg" width="760" height="452" class="zoomable" style="display: block; margin: 0 auto" alt="The same order lookup in SOAP and in REST over HTTP. In SOAP, the operation, order ID, and result are in XML envelopes sent to one URL, and an unknown order returns HTTP 400 with a Fault. In REST, the method is the operation, the URL holds the order ID, the body holds the result, and an unknown order returns HTTP 404.">
+<figcaption style="text-align: center"><strong>Figure 1.</strong> Simplified messages. The full versions are below.</figcaption>
 </figure>
 
 ### SOAP: send a message

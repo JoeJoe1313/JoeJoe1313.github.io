@@ -17,8 +17,8 @@ A tag such as `nginx:latest` is a name that the registry can move. Pull it again
 A digest reference such as `nginx@sha256:6a3d…` names the content itself. Changing a single byte of the manifest changes its digest, so the same reference always means the same image.
 
 <figure style="margin: 1.5rem 0">
-<img src="{static}/images/2026-08-01-manifest-digest/image_digests.svg" width="760" height="376" class="zoomable" alt="A tag and a digest both lead to the nginx image index. The index lists a manifest digest for each platform, and the manifest lists the digests of its configuration and layers. After a new release the tag leads to a newer index, while the digest still leads to the old one.">
-<figcaption>Digests link each document to the next, from the index down to the layers. The values are shortened from <code>nginx:latest</code> on 1 December 2026.</figcaption>
+<img src="{static}/images/2026-08-01-manifest-digest/image_digests.svg" width="760" height="376" class="zoomable" style="display: block; margin: 0 auto" alt="A tag and a digest both lead to the nginx image index. The index lists a manifest digest for each platform, and the manifest lists the digests of its configuration and layers. After a new release the tag leads to a newer index, while the digest still leads to the old one.">
+<figcaption style="text-align: center"><strong>Figure 1.</strong> Digests link each document to the next, from the index down to the layers. The values are shortened from <code>nginx:latest</code> on 1 December 2026.</figcaption>
 </figure>
 
 | | Tag | Digest |

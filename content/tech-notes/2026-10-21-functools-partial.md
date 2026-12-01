@@ -41,8 +41,8 @@ print(two_to_power(5))  # 32: power(2, 5)
 `partial(power, 2)` stores the **base**. `partial(power, exponent=2)` stores the **exponent**.
 
 <figure style="margin: 1.5rem 0">
-<img src="{static}/images/2026-10-21-functools-partial/argument_slots.svg" width="760" height="318" class="zoomable" alt="How partial fills power(base, exponent). square stores exponent 2 and the call supplies base 5, giving 25. two_to_power stores base 2 and the call supplies exponent 5, giving 32. cube uses Placeholder for base and stores exponent 3, and the call supplies base 4, giving 64.">
-<figcaption>Purple values are stored when the partial is created. Green values come from the call. <code>cube</code> uses <code>Placeholder</code>, covered below.</figcaption>
+<img src="{static}/images/2026-10-21-functools-partial/argument_slots.svg" width="760" height="318" class="zoomable" style="display: block; margin: 0 auto" alt="How partial fills power(base, exponent). square stores exponent 2 and the call supplies base 5, giving 25. two_to_power stores base 2 and the call supplies exponent 5, giving 32. cube uses Placeholder for base and stores exponent 3, and the call supplies base 4, giving 64.">
+<figcaption style="text-align: center"><strong>Figure 1.</strong> Purple values are stored when the partial is created. Green values come from the call. <code>cube</code> uses <code>Placeholder</code>, covered below.</figcaption>
 </figure>
 
 To store a *later* positional argument and leave an earlier one open, use [`Placeholder`](https://docs.python.org/3/library/functools.html#functools.Placeholder), added in Python 3.14:

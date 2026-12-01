@@ -5,8 +5,8 @@ paths:
 
 # Tech note rules
 
-> Rules for `content/tech-notes/` (the root Pelican site). They add to `CLAUDE.md`, which covers
-> builds, front matter, and the `tech-notes` tag. They don't apply to `content/articles/` or `web/`.
+> Rules for `content/tech-notes/`. They add to `CLAUDE.md`, which covers builds, front matter, the
+> `tech-notes` tag, and figure markup. They don't apply to `content/articles/`.
 > `2026-12-01-git-worktrees.md` is the reference note for structure and figures.
 
 ## What a tech note is
@@ -73,16 +73,21 @@ where things live. Don't add one that only restates a table. One per note is usu
   - amber `#faeeda` / `#854f0b` / `#633806`: the other, temporary, or changeable thing
   - grey `#f7f6f2` / `#888780` / `#2c2c2a`: containers and neutral boxes
 - Color is never the only signal. Label things, or add a legend.
-- Embed it like this. The alt text describes what the figure shows; the caption adds something the
-  figure doesn't say. Shorten real values and give the date.
+- Embed it like this, centered and numbered as in the articles. **Every part is required:**
+  `margin: 0 auto` centers the image on wide screens, `text-align: center` centers the caption, and
+  no site-wide CSS does either.
 
 ```html
 <figure style="margin: 1.5rem 0">
-<img src="{static}/images/<date-slug>/<name>.svg" width="760" height="H" class="zoomable" alt="...">
-<figcaption>...</figcaption>
+<img src="{static}/images/<date-slug>/<name>.svg" width="760" height="H" class="zoomable" style="display: block; margin: 0 auto" alt="...">
+<figcaption style="text-align: center"><strong>Figure 1.</strong> ...</figcaption>
 </figure>
 ```
 
+- Number figures from 1 in each note, with the label in bold: `<strong>Figure 1.</strong>`. If the
+  text mentions a figure, write **Figure 1**.
+- The alt text describes what the figure shows. The caption adds something the figure doesn't say.
+  Shorten real values and give the date.
 - When a figure replaces an old image, tell the user which files are no longer referenced. Don't
   delete them without asking.
 
@@ -91,6 +96,7 @@ where things live. Don't add one that only restates a table. One per note is usu
 1. `xmllint --noout content/images/<date-slug>/*.svg`
 2. `make html OUTPUTDIR=<scratchpad>/site </dev/null` with no warnings. Building elsewhere leaves
    `output/` alone. Redirect stdin because `stork` can hang without it.
-3. Look at the rendered page at desktop and phone width (about 500px), including each figure.
+3. Look at the rendered page at phone (about 500px), desktop, and wide (1920px) width, including each
+   figure. A figure that looks centered at 1300px can sit left at 1920px.
 4. Report what you changed, what you verified and how, and anything you couldn't check. Don't commit
    or push unless asked.
