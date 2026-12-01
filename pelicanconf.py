@@ -114,7 +114,7 @@ READING_LIST_DATA = os.path.join(
     os.path.dirname(__file__), "content", "data", "reading-list.json"
 )
 
-RECENT_ARTICLES_COUNT = 5
+RECENT_ARTICLES_COUNT = 3
 RECENT_ARTICLE_SUMMARY = True
 LANDING_PAGE_TITLE = "Welcome to JoJo's Blog"
 PROJECTS = [

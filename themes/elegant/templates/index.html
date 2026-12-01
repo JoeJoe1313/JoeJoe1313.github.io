@@ -86,7 +86,13 @@
 
     {% from '_includes/_defaults.html' import RECENT_ARTICLES_COUNT, ARCHIVES_URL with context %}
     {% from '_includes/recent_posts.html' import recent_posts with context %}
-    {{ recent_posts('recent-posts', 'Recent Articles', regular_articles[:RECENT_ARTICLES_COUNT], ARCHIVES_URL, 'All articles', 300) }}
-    {{ recent_posts('recent-tech-notes', 'Recent Tech Notes', (posts.notes|sort(attribute='date', reverse=true))[:3], TECH_NOTES_URL, 'All tech notes', 180) }}
+    <div class="row-fluid">
+        <div class="home-posts {% if PROJECTS and LANDING_PAGE_TITLE %}span12{% else %}span8 offset2{% endif %}">
+            <div class="home-post-columns">
+                {{ recent_posts('recent-posts', 'Recent Articles', regular_articles[:RECENT_ARTICLES_COUNT], ARCHIVES_URL, 'All articles') }}
+                {{ recent_posts('recent-tech-notes', 'Recent Tech Notes', (posts.notes|sort(attribute='date', reverse=true))[:RECENT_ARTICLES_COUNT], TECH_NOTES_URL, 'All tech notes') }}
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock content %}

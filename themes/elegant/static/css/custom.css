@@ -144,6 +144,7 @@ a.ampl::after {
     font-size: 1.05rem;
     line-height: 1.6;
     text-align: left;
+    overflow-wrap: anywhere;
 }
 
 /* Code Theme (pygments.css) */
@@ -617,16 +618,41 @@ header.page-header h1,
     border-bottom: none;
 }
 
+.home-posts {
+    container-type: inline-size;
+}
+
 .home-post-section {
+    min-width: 0;
     margin-top: 1.5rem;
+}
+
+@container (min-width: 46rem) {
+    .home-post-columns {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+        grid-template-rows: auto;
+        grid-auto-rows: 1fr;
+        column-gap: 2rem;
+    }
+
+    /* Each section shares the heading row and one row per card. */
+    .home-post-section {
+        display: grid;
+        grid-row: span var(--section-rows);
+        grid-template-rows: subgrid;
+    }
+
+    .home-post-section > .recent-posts {
+        display: contents;
+    }
 }
 
 .recent-posts-heading {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
     margin-bottom: 1rem;
 }
 
