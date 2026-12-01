@@ -6,10 +6,15 @@ paths:
 # Article rules
 
 > Only what is specific to articles. Front matter, math delimiters, figure markup, and checks are in
-> `posts.md`. **Follow the style of the published articles up to 2025.** Reference articles:
-> `2025-08-04-trigonometric-identities.md` (derivation), `2025-08-03-nanonets-ocr.md` (walkthrough),
-> and `2025-08-26-osenviron.md` (explainer). Don't take style from drafts or from the 2026-10
-> articles, which are structured differently.
+> `.claude/rules/posts.md`. Paths are from the repository root.
+>
+> **Follow the style of the published articles up to 2025.** Reference articles:
+>
+> - `content/articles/2025-08-04-trigonometric-identities.md` (derivation)
+> - `content/articles/2025-08-03-nanonets-ocr.md` (walkthrough)
+> - `content/articles/2025-08-26-osenviron.md` (explainer)
+>
+> Don't take style from drafts or from the 2026-10 articles, which are structured differently.
 
 ## What an article is
 
@@ -53,7 +58,7 @@ separate an overview from the start of the work.
 
 ## Mathematics
 
-Delimiters are in `posts.md`: `$...$` and `$$...$$` only.
+Delimiters are in `.claude/rules/posts.md`: `$...$` and `$$...$$` only.
 
 - Introduce each formula with a sentence, and say what its symbols mean right after it
   ("where $i$ is the imaginary unit").
@@ -89,7 +94,7 @@ $$
 
 ## Figures
 
-The markup, sizes, centering, and numbering in `posts.md` apply in full. In articles:
+The markup, sizes, centering, and numbering in `.claude/rules/posts.md` apply in full. In articles:
 
 - **Refer to every figure in the text** as **Figure N**, usually before it appears ("see **Figure 1**
   below"), and discuss there what it shows.

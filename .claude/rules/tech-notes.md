@@ -6,7 +6,8 @@ paths:
 # Tech note rules
 
 > Only what is specific to tech notes. Front matter, math, figures, writing, and checks are in
-> `posts.md`. `2026-12-01-git-worktrees.md` is the reference note.
+> `.claude/rules/posts.md`. The reference note is `content/tech-notes/2026-12-01-git-worktrees.md`.
+> Paths are from the repository root.
 
 ## What a tech note is
 
@@ -39,5 +40,6 @@ decision.
 
 ## Figures
 
-The figure rules in `posts.md` apply in full. One figure per note is usually enough, drawn as an SVG.
+The figure rules in `.claude/rules/posts.md` apply in full. One figure per note is usually enough,
+drawn as an SVG.
 Captions are full sentences that add something the figure doesn't say.

@@ -6,8 +6,9 @@ paths:
 
 # Rules for all posts
 
-> Shared by articles and tech notes. What differs is in `articles.md` and `tech-notes.md`. Builds,
-> deployment, plugins, and theme are in `CLAUDE.md`. Each rule lives in one file only.
+> Shared by articles and tech notes. What differs is in `.claude/rules/articles.md` and
+> `.claude/rules/tech-notes.md`. Builds, deployment, plugins, and theme are in `CLAUDE.md`. Each rule
+> lives in one file only. Paths are from the repository root.
 
 ## Front matter
 

@@ -96,9 +96,9 @@ file is opened. **Before creating a new post, read them yourself**, since there 
 
 | File | Covers | Applies to |
 | --- | --- | --- |
-| `posts.md` | Front matter, links, math, writing, figures, checks | Articles and tech notes |
-| `articles.md` | Kinds, structure, voice, mathematics, code, references | `content/articles/` |
-| `tech-notes.md` | Structure and voice of short notes | `content/tech-notes/` |
+| `.claude/rules/posts.md` | Front matter, links, math, writing, figures, checks | Articles and tech notes |
+| `.claude/rules/articles.md` | Kinds, structure, voice, mathematics, code, references | `content/articles/` |
+| `.claude/rules/tech-notes.md` | Structure and voice of short notes | `content/tech-notes/` |
 
 Add a rule to the most specific file it applies to, and only there. What belongs in this file is
 what every task needs: the structure, the build, deployment, plugins, and theme.
