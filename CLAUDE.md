@@ -22,7 +22,7 @@ There are two kinds of posts, plus standalone pages:
 ```text
 .
 ├── .claude/settings.json   Claude Code settings: runs the hook below
-├── .claude/hooks/          format-python.sh, after Claude edits a Python file
+├── .claude/hooks/          format_python.py, after Claude edits a Python file
 ├── .claude/rules/          Path-scoped rules, loaded when matching files are touched
 │   ├── posts.md              for all posts
 │   ├── articles.md           for content/articles/

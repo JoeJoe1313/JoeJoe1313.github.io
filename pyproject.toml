@@ -38,6 +38,7 @@ addopts = [
     "-m not local_integration",
 ]
 xfail_strict = true
+norecursedirs = ["__pycache__"] # the default skips tests/.claude/
 markers = [
     "unit: one function or class, with fakes for everything outside it",
     "integration: several real parts together, with nothing that CI lacks",

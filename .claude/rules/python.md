@@ -40,7 +40,7 @@ All settings are in `pyproject.toml`: 88 columns, isort's black profile.
 
 | Code | black and isort | flake8 |
 | --- | --- | --- |
-| `scripts/`, `tests/`, `plugins/reading_list/`, `pelicanconf.py`, `tasks.py` | Yes | Yes |
+| `scripts/`, `tests/`, `.claude/hooks/`, `plugins/reading_list/`, `pelicanconf.py`, `tasks.py` | Yes | Yes |
 | Third-party plugins | Yes | No |
 | `content/code/` | No | No |
 
@@ -59,13 +59,16 @@ settings from `pyproject.toml`, so change them there and not in the files below.
 
 | Where | When | What it does |
 | --- | --- | --- |
-| `.claude/hooks/format-python.sh` | After Claude edits a Python file with Edit or Write | Formats it, and reports what flake8 finds |
+| `.claude/hooks/format_python.py` | After Claude edits a Python file with Edit or Write | Formats it, and reports what flake8 finds |
 | `.pre-commit-config.yaml` | On `git commit`, for the files in it | Fixes or refuses the commit, and runs the checks below |
 | `make lint` | By hand | Checks everything, changes nothing |
 | `lint` job in `.github/workflows/main.yml` | On push | `make lint`. Blocks the deployment |
 
 - The Claude hook doesn't see files changed with shell commands. **Edit Python files with Edit or
   Write**, or run `make format` after changing them another way.
+- The Claude hook is started by `python3`, outside the project environment, so it uses only the
+  standard library and works on Python 3.9. black and isort format any file that is passed by name, so
+  the folders it must not touch are listed in the hook.
 - pre-commit is in the `lint` group. Each clone turns it on once with `uv run pre-commit install`.
 - If pre-commit changes a file, the commit stops: review the change, stage it, and commit again. Don't
   use `--no-verify`.

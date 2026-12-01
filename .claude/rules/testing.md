@@ -18,7 +18,7 @@ paths:
 
 | You change | Type |
 | --- | --- |
-| `scripts/` | `unit` |
+| `scripts/`, `.claude/hooks/` | `unit` |
 | A plugin written for this site (`plugins/reading_list/`) | `unit`, and `integration` if it depends on Pelican |
 | A third-party plugin, to change its behavior | `unit` for the change |
 | Code in `content/code/` that **supports a claim** in a post | `claim` |
@@ -61,10 +61,15 @@ around. Create the folder if it's missing:
 | Code | Test |
 | --- | --- |
 | `scripts/sync_goodreads.py` | `tests/scripts/test_sync_goodreads.py` |
+| `.claude/hooks/format_python.py` | `tests/.claude/hooks/test_format_python.py` |
 | `plugins/reading_list/__init__.py` | `tests/plugins/test_reading_list.py` |
 | `content/code/<date-slug>/<name>.py` | `tests/content/code/<date-slug>/test_<name>.py` |
 | The site as a whole | `tests/test_site_build.py` |
 
+- pytest skips folders that start with a dot by default. `norecursedirs` in `pyproject.toml` turns that
+  off, so don't remove it: the tests in `tests/.claude/` would stop running without any message.
+- A file has one type. If code needs two, add a second file with a suffix, such as
+  `test_format_python_tools.py` for `local_integration`.
 - No `__init__.py` in `tests/`. Fixtures used by one file stay in it. Shared ones go in the nearest
   `conftest.py`.
 - `content/code/2026-10-12-dual-contouring/test_dual_contouring.py` stays where it is and uses
