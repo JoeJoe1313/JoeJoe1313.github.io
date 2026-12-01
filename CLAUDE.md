@@ -22,6 +22,8 @@ There are two kinds of posts, plus standalone pages:
 ```text
 .
 ├── .claude/rules/          Path-scoped rules, loaded when matching files are touched
+│   ├── posts.md              for all posts
+│   ├── articles.md           for content/articles/
 │   └── tech-notes.md         for content/tech-notes/
 ├── .github/workflows/
 │   ├── main.yml              Build and deploy to GitHub Pages
@@ -87,58 +89,26 @@ own tests (`plugins/render_math/test_render_math.py`), which nothing runs automa
   Put style changes in `custom.css`. The other files in `themes/elegant/static/css/` aren't loaded,
   so editing `elegant.css` has no effect.
 
-## Content authoring
+## Writing and editing content
 
-Every post and page starts with fenced front matter. Posts look like this:
+The rules for posts are in `.claude/rules/`, so they aren't repeated here. They load when a matching
+file is opened. **Before creating a new post, read them yourself**, since there is no file to open yet:
 
-```text
----
-Title: Lissajous Curves
-Date: 2025-04-22 07:00
-Category: Mathematics
-Tags: mathematics, python
-Slug: lissajous-curves
-Status: published
----
-```
+| File | Covers | Applies to |
+| --- | --- | --- |
+| `posts.md` | Front matter, links, math, writing, figures, checks | Articles and tech notes |
+| `articles.md` | Kinds, structure, voice, mathematics, code, references | `content/articles/` |
+| `tech-notes.md` | Structure and voice of short notes | `content/tech-notes/` |
 
-- **URL:** flat `{slug}.html`, with no date. Never change the `Slug` of a published post.
-- **Status:** `published`, or `draft` to keep it out of listings. Posts dated in the future aren't
-  published until that date (`WITH_FUTURE_DATES = False`).
-- **Modified:** optional, `YYYY-MM-DD HH:MM`. Set it after a substantial edit; the page shows it as
-  "Last Updated".
-- **Category:** `Mathematics`, `Machine Learning`, `Computer Science`, or `Python`.
-- **Summary:** the first paragraph (`SUMMARY_USE_FIRST_PARAGRAPH`), so it should stand alone.
-- **Tech notes** need the `tech-notes` tag. The theme uses it to separate them from articles.
-- **Series:** `Series: <name>` in front matter links related posts.
-- **Math:** `$...$` inline and `$$...$$` for display.
-- **Table of contents:** a literal `[TOC]`.
-- **Assets:** keep them in `content/images/<date-slug>/` and `content/code/<date-slug>/`, where
-  `<date-slug>` is the post's filename without `.md`. Link them with `{static}/...`.
-  `STATIC_PATHS` controls what is copied: `images`, `code`, and `theme/images`.
-- **Embedded code files:** `include_code` and `include_code_collapsible` read from `content/code/`.
-- **Diagrams:** Mermaid works in `<pre class="mermaid">`.
-- **Jinja2** runs in content, so literal `{{ }}` and `{% %}` need escaping.
+Add a rule to the most specific file it applies to, and only there. What belongs in this file is
+what every task needs: the structure, the build, deployment, plugins, and theme.
 
-### Figures
+How content is processed:
 
-Posts center figures with inline styles and number them from 1. No site-wide CSS does it. Tech notes
-use this markup:
-
-```html
-<figure style="margin: 1.5rem auto; max-width: 760px">
-<img src="{static}/images/<date-slug>/<name>.svg" width="760" height="H" class="zoomable" style="display: block; margin: 0 auto" alt="...">
-<figcaption style="text-align: center; font-size: 0.9em; color: #5f5e5a"><strong>Figure 1.</strong> Caption.</figcaption>
-</figure>
-```
-
-- Captions start with `Figure N.`, and the text refers to them as **Figure N**. Tech notes make the
-  label bold. Existing articles use a plain label and body-size caption text; leave them as they are.
-- The figure's `max-width` matches the image's `width`, so the caption is never wider than the image.
-- Without `margin: 0 auto`, an image narrower than the column sits at the left. Without
-  `text-align: center`, the caption is left-aligned.
-- `class="zoomable"` opens the shared image viewer, which shows the caption. Add
-  `zoomable--transparent` for transparent PNGs, and `data-zoom-src` for a larger source.
+- Pelican reads posts from `content/articles/` and `content/tech-notes/` (`ARTICLE_PATHS`) and pages
+  from `content/pages/`. Everything is written to a flat `{slug}.html`.
+- `STATIC_PATHS` controls which folders are copied: `images`, `code`, and `theme/images`.
+- The theme lists tech notes separately, by their `tech-notes` tag.
 
 ## Plugins
 
@@ -183,7 +153,6 @@ output into posts.
 
 ## Working rules
 
-- More specific rules live in `.claude/rules/`. Follow them when they apply, and update them when a
-  convention changes.
+- Follow the rules in `.claude/rules/`, and update them when a convention changes.
 - Check changes by building, and look at the rendered page when layout or figures change.
 - Leave unrelated changes in the working tree alone.
