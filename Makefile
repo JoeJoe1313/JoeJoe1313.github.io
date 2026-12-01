@@ -1,4 +1,5 @@
 PY?=
+PYTHON?=python
 PELICAN?=pelican
 PELICANOPTS=
 
@@ -7,6 +8,9 @@ INPUTDIR=$(BASEDIR)/content
 OUTPUTDIR=$(BASEDIR)/output
 CONFFILE=$(BASEDIR)/pelicanconf.py
 PUBLISHCONF=$(BASEDIR)/publishconf.py
+
+# tests/ plus every content/code/<date-slug>/ that has a test_*.py
+TESTDIRS=tests $(sort $(dir $(wildcard content/code/*/test_*.py)))
 
 GITHUB_PAGES_BRANCH=main
 GITHUB_PAGES_COMMIT_MESSAGE=Generate Pelican site
@@ -35,6 +39,7 @@ help:
 	@echo '                                                                          '
 	@echo 'Usage:                                                                    '
 	@echo '   make html                           (re)generate the web site          '
+	@echo '   make test                           run the Python tests               '
 	@echo '   make clean                          remove the generated files         '
 	@echo '   make regenerate                     regenerate files upon modification '
 	@echo '   make publish                        generate using production settings '
@@ -50,6 +55,12 @@ help:
 
 html:
 	"$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(CONFFILE)" $(PELICANOPTS)
+
+test:
+	@status=0; for dir in $(TESTDIRS); do \
+		echo "== $$dir"; \
+		PYTHONDONTWRITEBYTECODE=1 "$(PYTHON)" -m unittest discover -b -s "$$dir" || status=1; \
+	done; exit $$status
 
 clean:
 	[ ! -d "$(OUTPUTDIR)" ] || rm -rf "$(OUTPUTDIR)"
@@ -77,4 +88,4 @@ github: publish
 	git push origin $(GITHUB_PAGES_BRANCH)
 
 
-.PHONY: html help clean regenerate serve serve-global devserver devserver-global publish github
+.PHONY: html help test clean regenerate serve serve-global devserver devserver-global publish github

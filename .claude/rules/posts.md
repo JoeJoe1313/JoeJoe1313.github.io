@@ -143,8 +143,9 @@ files are no longer referenced, and don't delete them without asking.
 ## Before you finish
 
 1. `xmllint --noout content/images/<date-slug>/*.svg`, if there are SVGs.
-2. `PYENV_VERSION=ml make html OUTPUTDIR=<scratchpad>/site </dev/null`, with no warnings. Building
-   elsewhere leaves `output/` alone. Redirect stdin because `stork` can hang without it.
+2. `PYENV_VERSION=ml make html PELICANOPTS="--fatal warnings" OUTPUTDIR=<scratchpad>/site </dev/null`.
+   It fails on any warning, as CI does. Building elsewhere leaves `output/` alone. Redirect stdin
+   because `stork` can hang without it.
 3. Look at the rendered page, including each figure, at phone (500px), desktop (1300px), and wide
    (1920px) width. At 1300px a 760px figure fills the column, which hides an off-center image or a
    caption that is too wide.
