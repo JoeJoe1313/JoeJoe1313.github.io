@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" role="img" aria-labelledby="t d">
+  <title id="t">What happens when you run git commit with pre-commit installed</title>
+  <desc id="d">Three steps run in order. You run git commit in my-app/, and Git runs .git/hooks/pre-commit. pre-commit stashes unstaged changes, if any, so the hooks check only what you staged. pre-commit runs each hook on the staged files that the hook matches, using .pre-commit-config.yaml, which is committed with the code, and the hook tools installed once in ~/.cache/pre-commit. Then there are two outcomes. If every hook passed, unstaged changes are put back and Git creates the commit. If a hook failed or changed a file, unstaged changes are put back and Git makes no commit. From there, an arrow loops back to git commit: review the fixes with git diff, then git add and commit again.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .head { font-size: 15px; font-weight: 600; }
+    .row { font-size: 14px; }
+    .leg { font-size: 14px; fill: #2c2c2a; }
+    .step { fill: #f7f6f2; stroke: #888780; }
+    .step-t { fill: #2c2c2a; }
+    .file { fill: #eeedfe; stroke: #534ab7; }
+    .file-t { fill: #3c3489; }
+    .ok { fill: #e1f5ee; stroke: #0f6e56; }
+    .ok-t { fill: #085041; }
+    .stop { fill: #faeeda; stroke: #854f0b; }
+    .stop-t { fill: #633806; }
+    .edge { stroke: #888780; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#888780" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="760" height="520" fill="#fff"/>
+
+  <!-- arrows between steps -->
+  <path class="edge" d="M240 84 V106" marker-end="url(#arrow)"/>
+  <path class="edge" d="M240 172 V194" marker-end="url(#arrow)"/>
+
+  <!-- arrows from the files pre-commit reads -->
+  <path class="edge" d="M498 168 L444 212" marker-end="url(#arrow)"/>
+  <path class="edge" d="M498 236 H444" marker-end="url(#arrow)"/>
+
+  <!-- fork to the two outcomes -->
+  <path class="edge" d="M240 260 V292"/>
+  <path class="edge" d="M210 292 H570"/>
+  <path class="edge" d="M210 292 V326" marker-end="url(#arrow)"/>
+  <path class="edge" d="M570 292 V326" marker-end="url(#arrow)"/>
+
+  <!-- loop back from a stopped commit to git commit -->
+  <path class="edge" d="M570 420 V446 H18 V52 H36" marker-end="url(#arrow)"/>
+
+  <!-- step 1 -->
+  <rect class="step" x="40" y="20" width="400" height="64" rx="6" stroke-width="1.5"/>
+  <text class="head step-t" x="56" y="46">You run <tspan class="m">git commit</tspan> in <tspan class="m">my-app/</tspan></text>
+  <text class="row step-t" x="56" y="70">Git runs <tspan class="m">.git/hooks/pre-commit</tspan></text>
+
+  <!-- step 2 -->
+  <rect class="step" x="40" y="108" width="400" height="64" rx="6" stroke-width="1.5"/>
+  <text class="head step-t" x="56" y="134">pre-commit stashes unstaged changes</text>
+  <text class="row step-t" x="56" y="158">if any, so the hooks check only what you staged</text>
+
+  <!-- step 3 -->
+  <rect class="step" x="40" y="196" width="400" height="64" rx="6" stroke-width="1.5"/>
+  <text class="head step-t" x="56" y="222">pre-commit runs each hook</text>
+  <text class="row step-t" x="56" y="246">on the staged files that the hook matches</text>
+
+  <!-- files pre-commit reads -->
+  <rect class="file" x="500" y="140" width="240" height="56" rx="6" stroke-width="1.5"/>
+  <text class="row file-t m" x="516" y="164" font-weight="600">.pre-commit-config.yaml</text>
+  <text class="row file-t" x="516" y="186">committed with the code</text>
+
+  <rect class="file" x="500" y="208" width="240" height="56" rx="6" stroke-width="1.5"/>
+  <text class="row file-t m" x="516" y="232" font-weight="600">~/.cache/pre-commit</text>
+  <text class="row file-t" x="516" y="254">hook tools, installed once</text>
+
+  <!-- outcome: commit created -->
+  <rect class="ok" x="40" y="328" width="340" height="92" rx="6" stroke-width="1.5"/>
+  <text class="head ok-t" x="56" y="354">Every hook passed</text>
+  <text class="row ok-t" x="56" y="378">Unstaged changes are put back,</text>
+  <text class="row ok-t" x="56" y="400">and Git creates the commit.</text>
+
+  <!-- outcome: commit stopped -->
+  <rect class="stop" x="400" y="328" width="340" height="92" rx="6" stroke-width="1.5"/>
+  <text class="head stop-t" x="416" y="354">A hook failed or changed a file</text>
+  <text class="row stop-t" x="416" y="378">Unstaged changes are put back,</text>
+  <text class="row stop-t" x="416" y="400">and Git makes no commit.</text>
+
+  <!-- loop label -->
+  <text class="row step-t" x="380" y="472" text-anchor="middle">Review the fixes with <tspan class="m">git diff</tspan>, then <tspan class="m">git add</tspan> and commit again</text>
+
+  <!-- legend -->
+  <rect class="step" x="40" y="494" width="18" height="14" rx="3" stroke-width="1.5"/>
+  <text class="leg" x="66" y="506">runs on every commit</text>
+  <rect class="file" x="233" y="494" width="18" height="14" rx="3" stroke-width="1.5"/>
+  <text class="leg" x="259" y="506">files pre-commit reads</text>
+  <rect class="ok" x="433" y="494" width="18" height="14" rx="3" stroke-width="1.5"/>
+  <text class="leg" x="459" y="506">commit created</text>
+  <rect class="stop" x="588" y="494" width="18" height="14" rx="3" stroke-width="1.5"/>
+  <text class="leg" x="614" y="506">commit stopped</text>
+</svg>
