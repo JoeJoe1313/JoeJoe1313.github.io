@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="580" viewBox="0 0 760 580" role="img" aria-labelledby="t d">
+  <title id="t">The commit history in my-app/ before fetching, after git fetch, and after git pull with a merge or a rebase</title>
+  <desc id="d">Four rows. Before fetching, main points to Add login form, origin/main points to Initial commit, and Fix RSS feed is only on the remote. After git fetch, Fix RSS feed is in the repository and origin/main points to it, while main and feed.py are unchanged. After git pull --no-rebase, a merge commit joins Add login form and Fix RSS feed, and main points to it. After git pull --rebase, the history is one line, Initial commit, Fix RSS feed, then Add login form with a new ID, and main points to it. After either pull, feed.py has the new version.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .title { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .cmd { font-size: 14px; font-weight: 600; fill: #2c2c2a; }
+    .sub { fill: #5f5e5a; }
+    .c { text-anchor: middle; }
+    .shared { fill: #eeedfe; stroke: #534ab7; }
+    .shared-t { fill: #3c3489; }
+    .mine { fill: #e1f5ee; stroke: #0f6e56; }
+    .mine-t { fill: #085041; }
+    .theirs { fill: #faeeda; stroke: #854f0b; }
+    .theirs-t { fill: #633806; }
+    .remote-only { fill: #fff; stroke: #854f0b; stroke-dasharray: 5 4; }
+    .tag-mine { fill: #fff; stroke: #0f6e56; }
+    .tag-theirs { fill: #fff; stroke: #854f0b; }
+    .edge { fill: none; stroke: #5f5e5a; stroke-width: 1.5; }
+    .edge-dashed { fill: none; stroke: #854f0b; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .sep { stroke: #d3d1c7; }
+  </style>
+  <rect width="760" height="580" fill="#fff"/>
+
+  <!-- Row 1: before fetching -->
+  <text class="title" x="16" y="40">Before fetching</text>
+  <text class="sub" x="16" y="62"><tspan class="m">origin/main</tspan> is out of date</text>
+  <text class="sub" x="16" y="84"><tspan class="m">feed.py</tspan>: old version</text>
+  <path class="edge" d="M328 43H356M474 43H488M269 62V74"/>
+  <path class="edge-dashed" d="M328 43C342 43 342 93 356 93"/>
+  <g stroke-width="1.5">
+    <rect class="shared" x="210" y="24" width="118" height="38" rx="6"/>
+    <rect class="mine" x="356" y="24" width="118" height="38" rx="6"/>
+    <rect class="remote-only" x="356" y="74" width="118" height="38" rx="6"/>
+    <rect class="tag-mine" x="488" y="31" width="56" height="24" rx="12"/>
+    <rect class="tag-theirs" x="216" y="74" width="106" height="24" rx="12"/>
+  </g>
+  <text class="m c shared-t" x="269" y="40">8622f26</text>
+  <text class="c shared-t" x="269" y="56">Initial commit</text>
+  <text class="m c mine-t" x="415" y="40">3b764e5</text>
+  <text class="c mine-t" x="415" y="56">Add login form</text>
+  <text class="m c theirs-t" x="415" y="90">c6aaa9e</text>
+  <text class="c theirs-t" x="415" y="106">Fix RSS feed</text>
+  <text class="m c mine-t" x="516" y="47.5">main</text>
+  <text class="m c theirs-t" x="269" y="90.5">origin/main</text>
+  <text class="sub" x="488" y="97">only on the remote, not fetched yet</text>
+
+  <line class="sep" x1="16" y1="124" x2="744" y2="124"/>
+
+  <!-- Row 2: after git fetch -->
+  <text class="cmd m" x="16" y="160">git fetch</text>
+  <text class="sub" x="16" y="182"><tspan class="m">origin/main</tspan> moves</text>
+  <text class="sub" x="16" y="204"><tspan class="m">feed.py</tspan>: old version</text>
+  <path class="edge" d="M328 163H356M474 163H488M328 163C342 163 342 213 356 213M415 232V244"/>
+  <g stroke-width="1.5">
+    <rect class="shared" x="210" y="144" width="118" height="38" rx="6"/>
+    <rect class="mine" x="356" y="144" width="118" height="38" rx="6"/>
+    <rect class="theirs" x="356" y="194" width="118" height="38" rx="6"/>
+    <rect class="tag-mine" x="488" y="151" width="56" height="24" rx="12"/>
+    <rect class="tag-theirs" x="362" y="244" width="106" height="24" rx="12"/>
+  </g>
+  <text class="m c shared-t" x="269" y="160">8622f26</text>
+  <text class="c shared-t" x="269" y="176">Initial commit</text>
+  <text class="m c mine-t" x="415" y="160">3b764e5</text>
+  <text class="c mine-t" x="415" y="176">Add login form</text>
+  <text class="m c theirs-t" x="415" y="210">c6aaa9e</text>
+  <text class="c theirs-t" x="415" y="226">Fix RSS feed</text>
+  <text class="m c mine-t" x="516" y="167.5">main</text>
+  <text class="m c theirs-t" x="415" y="260.5">origin/main</text>
+
+  <line class="sep" x1="16" y1="280" x2="744" y2="280"/>
+
+  <!-- Row 3: after git pull with a merge -->
+  <text class="cmd m" x="16" y="316">git pull --no-rebase</text>
+  <text class="sub" x="16" y="338">fetch, then merge</text>
+  <text class="sub" x="16" y="360"><tspan class="m">feed.py</tspan>: new version</text>
+  <path class="edge" d="M328 319H356M474 319H502M620 319H634M328 319C342 319 342 369 356 369M474 369C510 369 520 360 520 338M415 388V400"/>
+  <g stroke-width="1.5">
+    <rect class="shared" x="210" y="300" width="118" height="38" rx="6"/>
+    <rect class="mine" x="356" y="300" width="118" height="38" rx="6"/>
+    <rect class="mine" x="502" y="300" width="118" height="38" rx="6"/>
+    <rect class="theirs" x="356" y="350" width="118" height="38" rx="6"/>
+    <rect class="tag-mine" x="634" y="307" width="56" height="24" rx="12"/>
+    <rect class="tag-theirs" x="362" y="400" width="106" height="24" rx="12"/>
+  </g>
+  <text class="m c shared-t" x="269" y="316">8622f26</text>
+  <text class="c shared-t" x="269" y="332">Initial commit</text>
+  <text class="m c mine-t" x="415" y="316">3b764e5</text>
+  <text class="c mine-t" x="415" y="332">Add login form</text>
+  <text class="m c mine-t" x="561" y="316">ebaff9e</text>
+  <text class="c mine-t" x="561" y="332">Merge commit</text>
+  <text class="m c theirs-t" x="415" y="366">c6aaa9e</text>
+  <text class="c theirs-t" x="415" y="382">Fix RSS feed</text>
+  <text class="m c mine-t" x="662" y="323.5">main</text>
+  <text class="m c theirs-t" x="415" y="416.5">origin/main</text>
+
+  <line class="sep" x1="16" y1="436" x2="744" y2="436"/>
+
+  <!-- Row 4: after git pull with a rebase -->
+  <text class="cmd m" x="16" y="472">git pull --rebase</text>
+  <text class="sub" x="16" y="494">fetch, then rebase</text>
+  <text class="sub" x="16" y="516"><tspan class="m">feed.py</tspan>: new version</text>
+  <path class="edge" d="M328 475H356M474 475H502M620 475H634M415 494V506"/>
+  <g stroke-width="1.5">
+    <rect class="shared" x="210" y="456" width="118" height="38" rx="6"/>
+    <rect class="theirs" x="356" y="456" width="118" height="38" rx="6"/>
+    <rect class="mine" x="502" y="456" width="118" height="38" rx="6"/>
+    <rect class="tag-mine" x="634" y="463" width="56" height="24" rx="12"/>
+    <rect class="tag-theirs" x="362" y="506" width="106" height="24" rx="12"/>
+  </g>
+  <text class="m c shared-t" x="269" y="472">8622f26</text>
+  <text class="c shared-t" x="269" y="488">Initial commit</text>
+  <text class="m c theirs-t" x="415" y="472">c6aaa9e</text>
+  <text class="c theirs-t" x="415" y="488">Fix RSS feed</text>
+  <text class="m c mine-t" x="561" y="472">a03f04c</text>
+  <text class="c mine-t" x="561" y="488">Add login form</text>
+  <text class="m c mine-t" x="662" y="479.5">main</text>
+  <text class="m c theirs-t" x="415" y="522.5">origin/main</text>
+
+  <!-- Legend -->
+  <g stroke-width="1.5">
+    <rect class="shared" x="16" y="550" width="16" height="16" rx="3"/>
+    <rect class="mine" x="206" y="550" width="16" height="16" rx="3"/>
+    <rect class="theirs" x="396" y="550" width="16" height="16" rx="3"/>
+  </g>
+  <text class="sub" x="40" y="563">Shared starting point</text>
+  <text class="sub" x="230" y="563">Your commits and <tspan class="m">main</tspan></text>
+  <text class="sub" x="420" y="563">The colleague's commit and <tspan class="m">origin/main</tspan></text>
+</svg>
