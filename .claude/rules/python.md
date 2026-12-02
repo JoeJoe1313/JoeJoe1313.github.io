@@ -32,6 +32,9 @@ paths:
 - Upgrading: `uv lock --upgrade-package <package>`, then `make check`. `pelican` and `markdown` are
   pinned, because an upgrade can change every page. Compare the built site before and after.
 - What article code needs (Matplotlib, Plotly, MLX, ...) isn't listed here. The article says it.
+  Run such code in a throwaway environment, not by adding its packages to the project:
+  `env -u VIRTUAL_ENV uv run --no-project --with matplotlib --with plotly python <file>`. Without
+  `env -u VIRTUAL_ENV`, an active pyenv environment makes uv print a warning on every call.
 
 ## Formatting and style
 

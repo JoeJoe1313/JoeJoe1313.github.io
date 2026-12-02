@@ -4,6 +4,7 @@ Requires NumPy. Supports 2D segments and 3D quads, with one vertex per
 active cell. This teaching implementation assumes a closed surface inside
 the sampling box, at most one crossing per edge, and no grid-corner zeros.
 It does not resolve ambiguous topology or implement adaptive octrees.
+Running it prints the size of each example mesh in the post.
 """
 
 from dataclasses import dataclass
@@ -92,8 +93,12 @@ def incident_cells(axis, index, dimension):
     return cells
 
 
-def contour(field, gradient, grid, dimension=3):
-    """Extract a closed contour using f < 0 for the inside convention."""
+def contour(field, gradient, grid, dimension=3, bounded=True):
+    """Extract a closed contour using f < 0 for the inside convention.
+
+    With bounded=False, each vertex is the centered least-squares minimizer,
+    which may lie outside its cell. The connectivity is the same either way.
+    """
     grid = np.asarray(grid, dtype=float)
     if dimension not in (2, 3) or grid.ndim != 1 or len(grid) < 2:
         raise ValueError("Use dimension 2 or 3 and a one-dimensional grid")
@@ -149,10 +154,9 @@ def contour(field, gradient, grid, dimension=3):
     vertices, cell_vertices = [], {}
     for cell, keys in sorted(cell_samples.items()):
         points, normals = zip(*(samples[key] for key in keys))
-        lower = grid[list(cell)]
-        upper = grid[np.asarray(cell) + 1]
+        bounds = (grid[list(cell)], grid[np.asarray(cell) + 1]) if bounded else ()
         cell_vertices[cell] = len(vertices)
-        vertices.append(qef_vertex(points, normals, lower, upper))
+        vertices.append(qef_vertex(points, normals, *bounds))
 
     faces = []
     for cells, start_inside in neighbors.values():
@@ -172,9 +176,71 @@ def sphere_gradient(point):
     return 2 * np.asarray(point)
 
 
+def rotation(*angles):
+    """A 2D rotation for one angle; for three, rotate about x, then y, then z."""
+    if len(angles) == 1:
+        c, s = np.cos(angles[0]), np.sin(angles[0])
+        return np.array([[c, -s], [s, c]])
+    result = np.eye(3)
+    for axis, angle in enumerate(angles):
+        u, v = (axis + 1) % 3, (axis + 2) % 3
+        step = np.eye(3)
+        step[u, u] = step[v, v] = np.cos(angle)
+        step[u, v], step[v, u] = -np.sin(angle), np.sin(angle)
+        result = step @ result
+    return result
+
+
+def box_field(half_size, rotation, center):
+    """A rotated square or cube. Its sharp corners lie between grid samples."""
+
+    def field(point):
+        return np.max(np.abs(rotation.T @ (point - center))) - half_size
+
+    def gradient(point):
+        local = rotation.T @ (point - center)
+        axis = np.argmax(np.abs(local))
+        return np.sign(local[axis]) * rotation[:, axis]
+
+    return field, gradient
+
+
+def box_corners(half_size, rotation, center):
+    signs = np.array(list(product((-1, 1), repeat=len(center))))
+    return center + half_size * signs @ rotation.T
+
+
+def circles_field(centers, radius):
+    """The union of equal circles: the smallest of their fields."""
+
+    def field(point):
+        return np.min(np.sum((point - centers) ** 2, axis=1)) - radius**2
+
+    def gradient(point):
+        nearest = centers[np.argmin(np.sum((point - centers) ** 2, axis=1))]
+        return 2 * (point - nearest)
+
+    return field, gradient
+
+
+# The examples in the post, with f < 0 inside each shape.
+GRID = np.arange(-3.0, 4.0)
+SQUARE = (1.8, rotation(np.radians(20)), np.array([0.1, 0.05]))
+CUBE = (1.6, rotation(0.5, 0.6, 0.3), np.zeros(3))
+CIRCLES = (np.array([[-1.5, -1.5], [1.5, 1.5]]), 1.8)
+CIRCLES_GRID = np.arange(-3.5, 4.0)
+
+
 if __name__ == "__main__":
-    grid = np.arange(-3.0, 4.0)
-    for dimension in (2, 3):
-        mesh = contour(sphere_field, sphere_gradient, grid, dimension)
+    examples = [
+        ("Circle", sphere_field, sphere_gradient, GRID, 2, True),
+        ("Sphere", sphere_field, sphere_gradient, GRID, 3, True),
+        ("Square", *box_field(*SQUARE), GRID, 2, True),
+        ("Cube, bounded", *box_field(*CUBE), GRID, 3, True),
+        ("Cube, unbounded", *box_field(*CUBE), GRID, 3, False),
+        ("Two circles", *circles_field(*CIRCLES), CIRCLES_GRID, 2, True),
+    ]
+    for name, field, gradient, grid, dimension, bounded in examples:
+        mesh = contour(field, gradient, grid, dimension, bounded)
         element = "segments" if dimension == 2 else "quads"
-        print(f"{dimension}D: {len(mesh.vertices)} vertices, {len(mesh.faces)} {element}")
+        print(f"{name}: {len(mesh.vertices)} vertices, {len(mesh.faces)} {element}")

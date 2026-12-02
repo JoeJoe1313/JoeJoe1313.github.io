@@ -14,7 +14,8 @@ paths:
 > - `content/articles/2025-08-03-nanonets-ocr.md` (walkthrough)
 > - `content/articles/2025-08-26-osenviron.md` (explainer)
 >
-> Don't take style from drafts or from the 2026-10 articles, which are structured differently.
+> Don't take style from drafts or from `content/articles/2026-10-09-visual-calculus.md`, which is
+> structured differently.
 
 ## What an article is
 
@@ -41,7 +42,8 @@ five minutes is a tech note.
 5. **`# Conclusion` last**: one short paragraph, or a single sentence, with the main point and why it
    matters. It may end on a personal note. Early math articles end without one; new articles have it.
 6. No `# References` section by default. Link each source where it is first mentioned. Add the section
-   only when there are several sources to collect.
+   only when there are several sources to collect, and put it after `# Conclusion`. Cite a paper by
+   section ("Section 2.3 of the paper") when a claim comes from one part of it.
 
 Separate an aside, such as a reminder of a definition, with `---` before and after. `---` can also
 separate an overview from the start of the work.
@@ -89,6 +91,13 @@ $$
   test. Compare outputs side by side, under the same conditions.
 - Files for a post go in `content/code/<date-slug>/`. Show a whole file folded with
   `{% include_code_collapsible <date-slug>/<file>.py lang:python :hideall: %}`.
+- A snippet in the text runs as shown: give it a small concrete input, preferably one from a figure,
+  and show its real output.
+- When code supports numbers in the text, define each example's parameters once in that code. The
+  figure script and the `claim` tests import them, so the text, figures, and tests can't drift apart.
+- A failure is a result. When the article's own code shows a limit of the method (a cut corner, a
+  merged component), show it in a figure and explain why it happens, instead of picking an example
+  that hides it.
 - Explainers that compare two things end with a summary table and a "When to Use Which?" section:
   `Use **X** when:` followed by bullets.
 
@@ -103,6 +112,29 @@ The markup, sizes, centering, and numbering in `.claude/rules/posts.md` apply in
 - For images side by side: `Left: ... | Right: ...`.
 - Older articles have plain labels, percent widths, and `<center>`. Leave those alone unless asked,
   and use the current markup for new figures, with the numbering continuous.
+- **What to show** for a method or an algorithm: each stage on one small worked example, a side-by-side
+  comparison with the simpler alternative on the same input, and a case where it fails. Enlarge a
+  detail that a number in the text describes (a vertex just off a curve) with an inset, not a separate
+  figure.
+- **Give each color one meaning in every figure of the article** (for example, blue for the input,
+  orange for the method's output, purple for the alternative), and use the same name for a thing in
+  legends, captions, and text.
+
+**Figures drawn by code** (Matplotlib, Plotly). The rules for drawing SVGs by hand in
+`.claude/rules/posts.md` don't apply to them; these do:
+
+- The script lives in `content/code/<date-slug>/` and regenerates every figure of the post. Never edit
+  its output by hand.
+- Draw each figure at the width it is shown: 760 px is `figsize=(760 / 96, H / 96)` with
+  `layout="constrained"`, without `bbox_inches="tight"`, which changes the size. Then text set in
+  10–11 pt shows at 13 px or more, and the `<img>` `width` and `height` are the SVG's size in px
+  (pt × 4/3).
+- Make the output deterministic, so an unchanged figure gives no diff: `svg.hashsalt` in `rcParams`
+  and `metadata={"Date": None}` in `savefig`.
+- Put a legend in the image instead of labels that can collide, and no title that only repeats the
+  caption. For a 3D mesh, shade the faces by their normals; flat color hides the shape.
+- An interactive Plotly page is self-contained (`include_plotlyjs=True`). Combine related meshes in
+  one page with buttons rather than embedding several copies of plotly.js.
 
 ## Redirect posts
 
@@ -115,3 +147,6 @@ the post covers and can stand as the summary. Links in it still have to work.
   links or code, rather than restyling what works.
 - Don't change the mathematics or a claim without checking it, and list every correction you make.
 - Set `Modified` after a substantial edit.
+- After adding or moving a figure, renumber every figure and every **Figure N** in the text.
+- List the files in `content/images/<date-slug>/` and `content/code/<date-slug>/` that the article no
+  longer references. They are still published, so ask before deleting them.
