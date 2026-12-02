@@ -463,6 +463,16 @@ figure.code figcaption a:before {
   }
 }
 
+/* Portrait tablets: stack the page grid as on phones. Bootstrap keeps the
+   contents, text, and sidebar side by side here, so the text is ~450px wide. */
+@media (min-width: 768px) and (max-width: 979px) {
+  #content .span10 .row-fluid > [class*="span"] {
+    float: none;
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
 /* Native dialog keeps focus inside the viewer and makes the page behind it inert. */
 .zoom-overlay {
     position: fixed;
