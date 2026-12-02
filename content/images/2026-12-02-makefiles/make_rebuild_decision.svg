@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="t d">
+  <title id="t">What make rebuilds after plot.py is edited</title>
+  <desc id="d">Five files with their modification times. raw.csv and tidy.py, both 09:00, point to tidy.csv, 09:05, which is up to date and skipped. tidy.csv and plot.py point to figure.svg, 09:06. plot.py was edited at 10:30, so figure.svg is out of date and rebuilt.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .name { font-size: 16px; font-weight: 600; }
+    .row { font-size: 14px; }
+    .verdict { font-size: 14px; font-weight: 600; }
+    .col { font-size: 14px; fill: #5f5e5a; }
+    .leg { font-size: 14px; fill: #2c2c2a; }
+    .same { fill: #f7f6f2; stroke: #888780; }
+    .same-t { fill: #2c2c2a; }
+    .edit { fill: #faeeda; stroke: #854f0b; }
+    .edit-t { fill: #633806; }
+    .built { fill: #e1f5ee; stroke: #0f6e56; }
+    .built-t { fill: #085041; }
+    .edge { stroke: #888780; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#888780" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" fill="#fff"/>
+
+  <!-- column headings -->
+  <text class="col" x="20" y="24">inputs</text>
+  <text class="col" x="280" y="24">first rule</text>
+  <text class="col" x="540" y="24">second rule</text>
+
+  <!-- arrows: prerequisite to target -->
+  <path class="edge" d="M220 72 L276 100" marker-end="url(#arrow)"/>
+  <path class="edge" d="M220 166 L276 138" marker-end="url(#arrow)"/>
+  <path class="edge" d="M480 119 L536 170" marker-end="url(#arrow)"/>
+  <path class="edge" d="M480 242 L536 210" marker-end="url(#arrow)"/>
+
+  <!-- raw.csv -->
+  <rect class="same" x="20" y="40" width="200" height="64" rx="6" stroke-width="1.5"/>
+  <text class="name same-t m" x="36" y="66">raw.csv</text>
+  <text class="row same-t" x="36" y="90">modified 09:00</text>
+
+  <!-- tidy.py -->
+  <rect class="same" x="20" y="134" width="200" height="64" rx="6" stroke-width="1.5"/>
+  <text class="name same-t m" x="36" y="160">tidy.py</text>
+  <text class="row same-t" x="36" y="184">modified 09:00</text>
+
+  <!-- tidy.csv: target, up to date -->
+  <rect class="same" x="280" y="75" width="200" height="88" rx="6" stroke-width="1.5"/>
+  <text class="name same-t m" x="296" y="101">tidy.csv</text>
+  <text class="row same-t" x="296" y="125">modified 09:05</text>
+  <text class="verdict same-t" x="296" y="149">up to date: skipped</text>
+
+  <!-- plot.py: edited -->
+  <rect class="edit" x="280" y="210" width="200" height="64" rx="6" stroke-width="1.5"/>
+  <text class="name edit-t m" x="296" y="236">plot.py</text>
+  <text class="row edit-t" x="296" y="260">modified 10:30 (edited)</text>
+
+  <!-- figure.svg: target, rebuilt -->
+  <rect class="built" x="540" y="146" width="200" height="88" rx="6" stroke-width="1.5"/>
+  <text class="name built-t m" x="556" y="172">figure.svg</text>
+  <text class="row built-t" x="556" y="196">modified 09:06</text>
+  <text class="verdict built-t" x="556" y="220">out of date: rebuilt</text>
+
+  <!-- legend -->
+  <rect class="same" x="20" y="298" width="18" height="14" rx="3" stroke-width="1.5"/>
+  <text class="leg" x="46" y="310">unchanged</text>
+  <rect class="edit" x="150" y="298" width="18" height="14" rx="3" stroke-width="1.5"/>
+  <text class="leg" x="176" y="310">edited after the last build</text>
+  <rect class="built" x="400" y="298" width="18" height="14" rx="3" stroke-width="1.5"/>
+  <text class="leg" x="426" y="310">rebuilt by make</text>
+  <path class="edge" d="M560 305 H592" marker-end="url(#arrow)"/>
+  <text class="leg" x="604" y="310">input to a target</text>
+</svg>
