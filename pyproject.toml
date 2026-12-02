@@ -55,7 +55,7 @@ extend-exclude = '^/content/code/|\.ipynb$'
 [tool.isort]
 profile = "black"
 known_first_party = ["plugins", "scripts"]
-extend_skip_glob = ["content/code/*"]
+extend_skip_glob = ["content/code/*", "output/*"]
 
 [tool.flake8]
 max-line-length = 88
