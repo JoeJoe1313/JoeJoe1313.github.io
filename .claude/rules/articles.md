@@ -14,8 +14,7 @@ paths:
 > - `content/articles/2025-08-03-nanonets-ocr.md` (walkthrough)
 > - `content/articles/2025-08-26-osenviron.md` (explainer)
 >
-> Don't take style from drafts or from `content/articles/2026-10-09-visual-calculus.md`, which is
-> structured differently.
+> Don't take style from drafts.
 
 ## What an article is
 
@@ -78,7 +77,9 @@ $$
 - Split a long chain of equalities into consecutive `$$` blocks, with `=` at the end of one and at the
   start of the next, or use `align*`. Systems use `\left\{\begin{aligned} ... \end{aligned}\right.`.
 - Show the intermediate steps. Say which fact each one uses ("$\cos(x)$ is an even function").
-- **Check every derivation and number**, symbolically or numerically.
+- **Check every derivation and number**, symbolically or numerically. A numerical check measures the
+  quantity on its own terms (a polygon's area with the shoelace formula, a slope with a finite
+  difference), and never evaluates the formula it is checking.
 
 ## Code and Results
 
@@ -95,6 +96,8 @@ $$
   and show its real output.
 - When code supports numbers in the text, define each example's parameters once in that code. The
   figure script and the `claim` tests import them, so the text, figures, and tests can't drift apart.
+  CI's test job has only NumPy and pytest, so keep that code free of Matplotlib and Plotly: compute
+  in one module, and draw in the figure script, which imports it.
 - A failure is a result. When the article's own code shows a limit of the method (a cut corner, a
   merged component), show it in a figure and explain why it happens, instead of picking an example
   that hides it.
@@ -118,13 +121,18 @@ The markup, sizes, centering, and numbering in `.claude/rules/posts.md` apply in
   figure.
 - **Give each color one meaning in every figure of the article** (for example, blue for the input,
   orange for the method's output, purple for the alternative), and use the same name for a thing in
-  legends, captions, and text.
+  legends, captions, and text. Legends and captions name the thing ("Tangent sweep"), not its color
+  ("Blue: ...").
+- **When a figure maps one thing onto another** (a region and its image, before and after a
+  transformation), draw the two panels at the same scale, so sizes and areas compare by eye, and
+  mark one matching element in both, with the same letter primed ($P$ and $P'$). Check the scale in
+  the script after layout rather than trusting `width_ratios`.
 
 **Figures drawn by code** (Matplotlib, Plotly). The rules for drawing SVGs by hand in
 `.claude/rules/posts.md` don't apply to them; these do:
 
-- The script lives in `content/code/<date-slug>/` and regenerates every figure of the post. Never edit
-  its output by hand.
+- The script lives in `content/code/<date-slug>/` and regenerates every static figure of the post.
+  Never edit its output by hand.
 - Draw each figure at the width it is shown: 760 px is `figsize=(760 / 96, H / 96)` with
   `layout="constrained"`, without `bbox_inches="tight"`, which changes the size. Then text set in
   10–11 pt shows at 13 px or more, and the `<img>` `width` and `height` are the SVG's size in px
@@ -133,8 +141,20 @@ The markup, sizes, centering, and numbering in `.claude/rules/posts.md` apply in
   and `metadata={"Date": None}` in `savefig`.
 - Put a legend in the image instead of labels that can collide, and no title that only repeats the
   caption. For a 3D mesh, shade the faces by their normals; flat color hides the shape.
-- An interactive Plotly page is self-contained (`include_plotlyjs=True`). Combine related meshes in
-  one page with buttons rather than embedding several copies of plotly.js.
+- Draw curves with a few hundred points, so an SVG stays near 100 KB. Code that measures areas or
+  lengths can use more points than the figure that draws them.
+
+**Interactive figures** load nothing from other sites: no CDN, and no fonts or scripts from
+elsewhere.
+
+- For 3D meshes, a Plotly page with `include_plotlyjs=True`. Combine related meshes in one page with
+  buttons rather than embedding several copies of plotly.js.
+- For a few sliders over 2D geometry, one hand-written HTML file with plain JavaScript drawing SVG.
+  It is a few KB instead of megabytes, and it is its own source.
+- The page is only the figure: no heading or introduction that repeats the article. It uses the
+  article's colors and names, labels its controls, and starts in a state that already shows the
+  point. Values it displays are measured from what it draws.
+- Set the iframe's height to fit the page at desktop width, and check it at phone width too.
 
 ## Redirect posts
 

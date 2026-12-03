@@ -50,6 +50,8 @@ Status: published
 ## Writing
 
 - Use one name for each thing. Define a term at first use, in italics or bold.
+- Use one symbol for each quantity in the whole post. When a standard letter is taken (`s` for a
+  subtangent), give the second meaning another one (`\sigma` for arc length).
 - Don't overclaim. State assumptions and limits. If behavior depends on a version, say which one.
 
 ## Figures
@@ -136,7 +138,10 @@ files are no longer referenced, and don't delete them without asking.
 - **Run every command and code block** in a scratch folder, never in this repo. Paste real output,
   shortened if needed.
 - **Check facts against current primary sources**, and prefer a test you ran over a summary. If
-  something can't be verified, leave it out or say so.
+  something can't be verified, leave it out or say so. That includes page and section numbers in
+  citations.
+- A fetched PDF often comes back as raw data. Extract its text locally with `pdftotext -layout`
+  before concluding that it can't be read.
 - **Check every link**, following redirects, and link the final address.
 - For facts that go stale (versions, digests, spec revisions), name the version or date in the text.
 

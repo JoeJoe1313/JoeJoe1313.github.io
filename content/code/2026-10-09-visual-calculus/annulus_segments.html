@@ -1,368 +1,198 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mamikon's Theorem — Annulus Tangent Cluster</title>
-  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
-  <style>
-    body {
-      font-family: "Inter", Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background: #f4f6fb;
-      color: #1c1e21;
-    }
-
-    .wrapper {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 24px 20px 40px;
-    }
-
-    h1 {
-      text-align: center;
-      margin-bottom: 18px;
-      font-size: 1.8rem;
-      color: #12355b;
-    }
-
-    p.lead {
-      text-align: center;
-      color: #3f4b5a;
-      margin: 0 0 24px;
-    }
-
-    #annulus-plot {
-      width: 100%;
-      height: 540px;
-      border-radius: 12px;
-      background: #fff;
-      box-shadow: 0 8px 30px rgba(18, 53, 91, 0.08);
-    }
-
-    .control-panel {
-      margin-top: 22px;
-      padding: 18px;
-      border-radius: 12px;
-      background: #fff;
-      box-shadow: 0 8px 30px rgba(18, 53, 91, 0.06);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .slider-group {
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .slider-group label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #12355b;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      appearance: none;
-      height: 6px;
-      background: linear-gradient(90deg, #0b8bd3, #26c6da);
-      border-radius: 3px;
-      outline: none;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #0b8bd3;
-      cursor: pointer;
-      border: 2px solid white;
-      box-shadow: 0 2px 6px rgba(11, 139, 211, 0.4);
-    }
-
-    .stats {
-      flex: 1;
-      min-width: 220px;
-      background: #e6f4ff;
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-
-    .stats h4 {
-      margin: 0 0 6px;
-      color: #0b4c81;
-      font-size: 0.95rem;
-    }
-
-    .stats p {
-      margin: 4px 0;
-      font-size: 0.9rem;
-      color: #12355b;
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    button {
-      border: none;
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-weight: 600;
-      cursor: pointer;
-      color: white;
-      background: #0b8bd3;
-      box-shadow: 0 4px 14px rgba(11, 139, 211, 0.3);
-    }
-
-    button.secondary {
-      background: #6c757d;
-      box-shadow: none;
-    }
-
-    @media (max-width: 768px) {
-      #annulus-plot {
-        height: 440px;
-      }
-
-      .control-panel {
-        flex-direction: column;
-        align-items: stretch;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A ring as a tangent sweep, and its tangent cluster</title>
+<style>
+  body {
+    margin: 0;
+    background: #fff;
+    color: #253b50;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 6px 10px 10px; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: inherit; fill: #253b50; }
+  .title { font-weight: 700; font-size: 23px; }
+  .label { font-size: 23px; font-style: italic; }
+  .controls {
+    display: grid;
+    grid-template-columns: max-content 1fr 4.5em;
+    gap: 6px 12px;
+    align-items: center;
+    margin-top: 4px;
+  }
+  input[type="range"] { width: 100%; accent-color: #2476aa; }
+  output { font-variant-numeric: tabular-nums; text-align: right; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: 10px; }
+  button {
+    font: inherit;
+    padding: 4px 14px;
+    border: 1px solid #8a96a3;
+    border-radius: 6px;
+    background: #fff;
+    color: #253b50;
+    cursor: pointer;
+  }
+  .areas { font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .areas span { white-space: nowrap; }
+  .swatch { display: inline-block; width: 0.9em; height: 0.9em; margin-right: 0.3em; vertical-align: -0.1em; border-radius: 2px; }
+</style>
 </head>
 <body>
-  <div class="wrapper">
-    <h1>Mamikon's Tangent Sweep → Tangent Cluster</h1>
-    <p class="lead">
-      Inner radius fixed at <strong>r = 2</strong>. As we add more tangent segments around the ring,
-      the translated segments build a disk of radius <strong>L = 1.5</strong>, making the ring area
-      visibly equal to the disk area.
-    </p>
+<main>
+<svg viewBox="0 0 760 400" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">A ring as a tangent sweep, and its tangent cluster</title>
+  <desc id="figure-desc">Left: a tangent segment of length L moves around a circle of radius r and sweeps part of the ring between radii r and R. Right: the same segments, translated so that their points of tangency meet at one point, fill a sector of a disk of radius L. Both panels are drawn at the same scale.</desc>
+  <rect width="760" height="400" fill="#fff"/>
+  <text class="title" x="190" y="28" text-anchor="middle">Tangent sweep</text>
+  <text class="title" x="570" y="28" text-anchor="middle">Tangent cluster</text>
+  <g id="sweep" transform="translate(190 215)"></g>
+  <g id="cluster" transform="translate(570 215)"></g>
+</svg>
+<div class="controls">
+  <label for="turn">Turn</label>
+  <input id="turn" type="range" min="0" max="360" step="1" value="120">
+  <output id="turn-value" for="turn"></output>
+  <label for="radius">Inner radius <i>r</i></label>
+  <input id="radius" type="range" min="0.25" max="3" step="0.05" value="2">
+  <output id="radius-value" for="radius"></output>
+</div>
+<div class="row">
+  <button id="play" type="button">Play</button>
+  <span class="areas" id="areas" aria-live="polite"></span>
+</div>
+</main>
+<script>
+  const INNER_RADIUS = 2.0;
+  const TANGENT_LENGTH = 1.5;
+  const SCALE = 51; // pixels per unit, the same in both panels
+  const BLUE = "#2476aa", GREEN = "#25836c", INK = "#253b50", GREY = "#8a96a3";
+  const NS = "http://www.w3.org/2000/svg";
 
-    <div id="annulus-plot"></div>
+  const sweep = document.getElementById("sweep");
+  const cluster = document.getElementById("cluster");
+  const turn = document.getElementById("turn");
+  const radius = document.getElementById("radius");
+  const play = document.getElementById("play");
+  radius.value = INNER_RADIUS;
 
-    <div class="control-panel">
-      <div class="slider-group">
-        <label for="segment-slider">Number of tangent segments: <span id="segment-count">1</span> / 48</label>
-        <input type="range" id="segment-slider" min="1" max="48" value="1">
-      </div>
+  // Mathematical coordinates (y up) to SVG coordinates (y down).
+  const px = ([x, y]) => [SCALE * x, -SCALE * y];
+  const at = (r, angle) => [r * Math.cos(angle), r * Math.sin(angle)];
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
 
-      <div class="stats" id="stats-box">
-        <h4>Current configuration</h4>
-        <p>Inner radius r = 2.00</p>
-        <p>Outer radius R = 2.50</p>
-        <p>Tangent length L = 1.50</p>
-        <p>Area = π·L² = 7.069</p>
-      </div>
+  function shape(parent, tag, attributes) {
+    const element = document.createElementNS(NS, tag);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    parent.appendChild(element);
+    return element;
+  }
 
-      <div class="actions">
-        <button id="play-btn">Play</button>
-        <button id="pause-btn" class="secondary">Pause</button>
-        <button id="reset-btn" class="secondary">Reset</button>
-      </div>
-    </div>
-  </div>
+  function path(parent, points, attributes) {
+    const d = points.map((p, i) => (i ? "L" : "M") + px(p).map((v) => v.toFixed(2)).join(" ")).join("");
+    return shape(parent, "path", { d, fill: "none", ...attributes });
+  }
 
-  <script>
-    const innerRadius = 2.0;
-    const tangentLength = 1.5;
-    const totalSegments = 48;
+  function line(parent, a, b, attributes) { return path(parent, [a, b], attributes); }
 
-    const area = Math.PI * tangentLength * tangentLength;
-    const outerRadius = Math.hypot(innerRadius, tangentLength);
+  function label(parent, point, text, dx = 0, dy = 0) {
+    const [x, y] = px(point);
+    const element = shape(parent, "text", { x: x + dx, y: y + dy, class: "label", "text-anchor": "middle", "dominant-baseline": "middle" });
+    element.textContent = text;
+  }
 
-    const plotDiv = document.getElementById("annulus-plot");
-    const slider = document.getElementById("segment-slider");
-    const segmentCountEl = document.getElementById("segment-count");
-    const playBtn = document.getElementById("play-btn");
-    const pauseBtn = document.getElementById("pause-btn");
-    const resetBtn = document.getElementById("reset-btn");
-
-    let playInterval = null;
-
-    function circlePoints(radius, samples = 400) {
-      const xs = [];
-      const ys = [];
-      for (let i = 0; i <= samples; i++) {
-        const t = (2 * Math.PI * i) / samples;
-        xs.push(radius * Math.cos(t));
-        ys.push(radius * Math.sin(t));
-      }
-      return { xs, ys };
-    }
-
-    function annulusPolygon() {
-      const outer = circlePoints(outerRadius);
-      const inner = circlePoints(innerRadius);
-      const xs = [...outer.xs, ...inner.xs.reverse(), outer.xs[0]];
-      const ys = [...outer.ys, ...inner.ys.reverse(), outer.ys[0]];
-      return { xs, ys };
-    }
-
-    function buildSegments(count) {
-      const sweepX = [];
-      const sweepY = [];
-      const clusterX = [];
-      const clusterY = [];
-
-      for (let i = 0; i < count; i++) {
-        const theta = (2 * Math.PI * i) / totalSegments;
-        const baseX = innerRadius * Math.cos(theta);
-        const baseY = innerRadius * Math.sin(theta);
-        const dirX = -Math.sin(theta);
-        const dirY = Math.cos(theta);
-        const endX = baseX + tangentLength * dirX;
-        const endY = baseY + tangentLength * dirY;
-        const transX = tangentLength * dirX;
-        const transY = tangentLength * dirY;
-
-        sweepX.push(baseX, endX, null);
-        sweepY.push(baseY, endY, null);
-        clusterX.push(0, transX, null);
-        clusterY.push(0, transY, null);
-      }
-
-      return { sweepX, sweepY, clusterX, clusterY };
-    }
-
-    function initPlot() {
-      const annulus = annulusPolygon();
-      const disk = circlePoints(tangentLength);
-      const segments = buildSegments(1);
-
-      const data = [
-        {
-          x: annulus.xs,
-          y: annulus.ys,
-          mode: "lines",
-          fill: "toself",
-          fillcolor: "rgba(11, 139, 211, 0.18)",
-          line: { color: "rgba(11, 139, 211, 0.6)", width: 2 },
-          hoverinfo: "skip",
-          name: "Annulus",
-          xaxis: "x",
-          yaxis: "y"
-        },
-        {
-          x: segments.sweepX,
-          y: segments.sweepY,
-          mode: "lines",
-          line: { color: "#0b4c81", width: 2 },
-          hoverinfo: "skip",
-          name: "Tangent sweep",
-          xaxis: "x",
-          yaxis: "y"
-        },
-        {
-          x: [...disk.xs, disk.xs[0]],
-          y: [...disk.ys, disk.ys[0]],
-          mode: "lines",
-          fill: "toself",
-          fillcolor: "rgba(34, 139, 34, 0.2)",
-          line: { color: "rgba(34, 139, 34, 0.8)", width: 2 },
-          hoverinfo: "skip",
-          name: "Disk cluster",
-          xaxis: "x2",
-          yaxis: "y2"
-        },
-        {
-          x: segments.clusterX,
-          y: segments.clusterY,
-          mode: "lines",
-          line: { color: "#2e7d32", width: 2 },
-          hoverinfo: "skip",
-          name: "Translated tangents",
-          xaxis: "x2",
-          yaxis: "y2"
-        }
-      ];
-
-      const layout = {
-        grid: { rows: 1, columns: 2, pattern: "independent" },
-        margin: { l: 40, r: 40, t: 30, b: 40 },
-        template: "plotly_white",
-        showlegend: false,
-        xaxis: {
-          range: [-3.2, 3.2],
-          scaleanchor: "y",
-          scaleratio: 1,
-          title: "Annulus (tangent sweep)"
-        },
-        yaxis: { range: [-3.2, 3.2] },
-        xaxis2: {
-          range: [-3.2, 3.2],
-          scaleanchor: "y2",
-          scaleratio: 1,
-          title: "Translated segments (tangent cluster)"
-        },
-        yaxis2: { range: [-3.2, 3.2] }
-      };
-
-      Plotly.newPlot(plotDiv, data, layout, { displayModeBar: false, responsive: true });
-    }
-
-    function updateSegments(count) {
-      const segments = buildSegments(count);
-      Plotly.restyle(plotDiv, { x: [segments.sweepX], y: [segments.sweepY] }, [1]);
-      Plotly.restyle(plotDiv, { x: [segments.clusterX], y: [segments.clusterY] }, [3]);
-      segmentCountEl.textContent = count.toString();
-    }
-
-    function updateStats() {
-      const statsBox = document.getElementById("stats-box");
-      statsBox.innerHTML = `
-        <h4>Current configuration</h4>
-        <p>Inner radius r = ${innerRadius.toFixed(2)}</p>
-        <p>Outer radius R = ${outerRadius.toFixed(2)}</p>
-        <p>Tangent length L = ${tangentLength.toFixed(2)}</p>
-        <p>Area = π·L² = ${area.toFixed(3)}</p>
-      `;
-    }
-
-    function schedulePlay() {
-      if (playInterval) return;
-      playInterval = setInterval(() => {
-        let value = Number(slider.value);
-        value = value >= totalSegments ? 1 : value + 1;
-        slider.value = value;
-        updateSegments(value);
-      }, 600);
-    }
-
-    function pausePlay() {
-      if (playInterval) {
-        clearInterval(playInterval);
-        playInterval = null;
-      }
-    }
-
-    function reset() {
-      pausePlay();
-      slider.value = 1;
-      updateSegments(1);
-    }
-
-    slider.addEventListener("input", (e) => {
-      pausePlay();
-      updateSegments(Number(e.target.value));
+  function area(points) { // shoelace formula
+    let total = 0;
+    points.forEach((p, i) => {
+      const q = points[(i + 1) % points.length];
+      total += p[0] * q[1] - q[0] * p[1];
     });
+    return Math.abs(total) / 2;
+  }
 
-    playBtn.addEventListener("click", schedulePlay);
-    pauseBtn.addEventListener("click", pausePlay);
-    resetBtn.addEventListener("click", reset);
+  function range(start, stop, n) {
+    return Array.from({ length: n + 1 }, (_, i) => start + ((stop - start) * i) / n);
+  }
 
-    initPlot();
-    updateStats();
-  </script>
+  function draw() {
+    const r = Number(radius.value);
+    const L = TANGENT_LENGTH;
+    const R = Math.hypot(r, L);
+    const phi = (Number(turn.value) * Math.PI) / 180;
+    const tangency = (theta) => at(r, theta);
+    const direction = (theta) => at(1, theta + Math.PI / 2);
+    const freeEnd = (theta) => add(tangency(theta), at(L, theta + Math.PI / 2));
+    sweep.replaceChildren();
+    cluster.replaceChildren();
+
+    // Sweep: inner arc, last segment, outer arc (traced by the free end), first segment.
+    const steps = Math.max(2, Math.ceil(phi * 400));
+    const angles = range(0, phi, steps);
+    const region = [...angles.map(tangency), ...angles.slice().reverse().map(freeEnd)];
+    path(sweep, range(0, 2 * Math.PI, 160).map((t) => at(R, t)), { stroke: GREY, "stroke-dasharray": "5 4" });
+    if (phi > 0) path(sweep, region.concat([region[0]]), { fill: BLUE, "fill-opacity": 0.22, stroke: "none" });
+    path(sweep, range(0, 2 * Math.PI, 160).map((t) => at(r, t)), { stroke: INK, "stroke-width": 1.8 });
+
+    // Cluster: the same segments, all starting at one point O.
+    const sector = [[0, 0], ...angles.map((t) => at(L, t + Math.PI / 2))];
+    path(cluster, range(0, 2 * Math.PI, 160).map((t) => at(L, t)), { stroke: GREY, "stroke-dasharray": "5 4" });
+    if (phi > 0) path(cluster, sector.concat([[0, 0]]), { fill: GREEN, "fill-opacity": 0.22, stroke: "none" });
+
+    for (const theta of range(0, phi, Math.max(1, Math.round(phi / (Math.PI / 12))))) {
+      line(sweep, tangency(theta), freeEnd(theta), { stroke: BLUE, "stroke-opacity": 0.65 });
+      line(cluster, [0, 0], at(L, theta + Math.PI / 2), { stroke: GREEN, "stroke-opacity": 0.65 });
+    }
+
+    // The current segment, and the right triangle behind R^2 = r^2 + L^2.
+    const P = tangency(phi), end = freeEnd(phi);
+    line(sweep, [0, 0], P, { stroke: GREY, "stroke-width": 1.4 });
+    line(sweep, [0, 0], end, { stroke: GREY, "stroke-width": 1.4, "stroke-dasharray": "5 4" });
+    line(sweep, P, end, { stroke: BLUE, "stroke-width": 3.5 });
+    line(cluster, [0, 0], at(L, phi + Math.PI / 2), { stroke: GREEN, "stroke-width": 3.5 });
+    shape(sweep, "circle", { cx: px(P)[0], cy: px(P)[1], r: 4.5, fill: INK });
+    shape(cluster, "circle", { cx: 0, cy: 0, r: 4.5, fill: INK });
+    const outward = at(1, phi), along = direction(phi);
+    if (r >= 1) label(sweep, at(r / 2, phi), "r", -14 * along[0], 14 * along[1]); // too short to label below 1
+    label(sweep, add(P, at(L / 2, phi + Math.PI / 2)), "L", 15 * outward[0], -15 * outward[1]);
+    label(sweep, at(R / 2, phi + Math.atan2(L, r)), "R", 14 * along[0], -14 * along[1]);
+    const inward = [-(outward[0] + along[0]) / Math.SQRT2, -(outward[1] + along[1]) / Math.SQRT2];
+    label(sweep, P, "P", 18 * inward[0], -18 * inward[1]);
+    label(cluster, [0, 0], "O", -16 * outward[0], 16 * outward[1]);
+    label(sweep, end, "E", 16 * outward[0], -16 * outward[1]);
+    label(cluster, at(L, phi + Math.PI / 2), "E′", 16 * along[0], -16 * along[1]);
+
+    document.getElementById("turn-value").textContent = `${turn.value}°`;
+    document.getElementById("radius-value").textContent = r.toFixed(2);
+    document.getElementById("areas").innerHTML =
+      `<span><i class="swatch" style="background:${BLUE}55"></i>Swept area ${area(region).toFixed(3)}</span>` +
+      `<span><i class="swatch" style="background:${GREEN}55"></i>Cluster area ${area(sector).toFixed(3)}</span>` +
+      `<span><i>R</i> = ${R.toFixed(2)}, <i>L</i> = ${L.toFixed(2)}</span>`;
+  }
+
+  let animation = null;
+  function stop() {
+    if (animation) cancelAnimationFrame(animation);
+    animation = null;
+    play.textContent = "Play";
+  }
+  play.addEventListener("click", () => {
+    if (animation) return stop();
+    const start = performance.now() - (Number(turn.value) >= 360 ? 0 : (Number(turn.value) / 360) * 6000);
+    play.textContent = "Pause";
+    const step = (now) => {
+      turn.value = Math.min(360, Math.round(((now - start) / 6000) * 360));
+      draw();
+      if (Number(turn.value) < 360) animation = requestAnimationFrame(step);
+      else stop();
+    };
+    animation = requestAnimationFrame(step);
+  });
+  turn.addEventListener("input", () => { stop(); draw(); });
+  radius.addEventListener("input", draw);
+  draw();
+</script>
 </body>
 </html>
