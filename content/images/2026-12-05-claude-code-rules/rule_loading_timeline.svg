@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" width="760" height="424" role="img" aria-labelledby="t d">
+<title id="t">When Claude Code rules load during one session</title>
+<desc id="d">Three steps of a session in my-app. At launch, Claude has CLAUDE.md and rules/style.md, which has no paths; rules/testing.md and rules/api.md are not loaded. After Claude reads tests/test_orders.py, rules/testing.md is loaded because it matched tests/**/*.py. After Claude edits src/api/orders.py, rules/api.md is loaded because it matched src/api/**/*.py, and rules/testing.md is still loaded.</desc>
+<rect width="760" height="424" fill="#ffffff"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+<rect x="16" y="16" width="224" height="60" rx="6" fill="#ffffff" stroke="#888780"/>
+<text x="128.0" y="41" text-anchor="middle" font-size="14" font-weight="600" fill="#2c2c2a">1. Session starts</text>
+<text x="128.0" y="63" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#2c2c2a">claude</text>
+<line x1="246" y1="46" x2="255" y2="46" stroke="#888780" stroke-width="2"/>
+<path d="M254 41 L262 46 L254 51 Z" fill="#888780"/>
+<rect x="16" y="92" width="224" height="286" rx="8" fill="#f7f6f2" stroke="#888780"/>
+<text x="28" y="116" font-weight="600" fill="#2c2c2a">In Claude's context</text>
+<rect x="28" y="130" width="200" height="50" rx="5" fill="#eeedfe" stroke="#534ab7"/>
+<text x="38" y="151" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#3c3489">CLAUDE.md</text>
+<text x="38" y="169" fill="#3c3489">loaded at launch</text>
+<rect x="28" y="190" width="200" height="50" rx="5" fill="#eeedfe" stroke="#534ab7"/>
+<text x="38" y="211" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#3c3489">rules/style.md</text>
+<text x="38" y="229" fill="#3c3489">no paths: loaded at launch</text>
+<rect x="28" y="250" width="200" height="50" rx="5" fill="#ffffff" stroke="#888780" stroke-dasharray="5 4"/>
+<text x="38" y="271" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#5f5e5a">rules/testing.md</text>
+<text x="38" y="289" fill="#5f5e5a">not loaded</text>
+<rect x="28" y="310" width="200" height="50" rx="5" fill="#ffffff" stroke="#888780" stroke-dasharray="5 4"/>
+<text x="38" y="331" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#5f5e5a">rules/api.md</text>
+<text x="38" y="349" fill="#5f5e5a">not loaded</text>
+<rect x="268" y="16" width="224" height="60" rx="6" fill="#ffffff" stroke="#888780"/>
+<text x="380.0" y="41" text-anchor="middle" font-size="14" font-weight="600" fill="#2c2c2a">2. Claude reads a test</text>
+<text x="380.0" y="63" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#2c2c2a">tests/test_orders.py</text>
+<line x1="498" y1="46" x2="507" y2="46" stroke="#888780" stroke-width="2"/>
+<path d="M506 41 L514 46 L506 51 Z" fill="#888780"/>
+<rect x="268" y="92" width="224" height="286" rx="8" fill="#f7f6f2" stroke="#888780"/>
+<text x="280" y="116" font-weight="600" fill="#2c2c2a">In Claude's context</text>
+<rect x="280" y="130" width="200" height="50" rx="5" fill="#eeedfe" stroke="#534ab7"/>
+<text x="290" y="151" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#3c3489">CLAUDE.md</text>
+<text x="290" y="169" fill="#3c3489">loaded at launch</text>
+<rect x="280" y="190" width="200" height="50" rx="5" fill="#eeedfe" stroke="#534ab7"/>
+<text x="290" y="211" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#3c3489">rules/style.md</text>
+<text x="290" y="229" fill="#3c3489">no paths: loaded at launch</text>
+<rect x="280" y="250" width="200" height="50" rx="5" fill="#faeeda" stroke="#854f0b"/>
+<text x="290" y="271" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#633806">rules/testing.md</text>
+<text x="290" y="289" fill="#633806">matched tests/**/*.py</text>
+<rect x="280" y="310" width="200" height="50" rx="5" fill="#ffffff" stroke="#888780" stroke-dasharray="5 4"/>
+<text x="290" y="331" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#5f5e5a">rules/api.md</text>
+<text x="290" y="349" fill="#5f5e5a">not loaded</text>
+<rect x="520" y="16" width="224" height="60" rx="6" fill="#ffffff" stroke="#888780"/>
+<text x="632.0" y="41" text-anchor="middle" font-size="14" font-weight="600" fill="#2c2c2a">3. Claude edits the API</text>
+<text x="632.0" y="63" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#2c2c2a">src/api/orders.py</text>
+<rect x="520" y="92" width="224" height="286" rx="8" fill="#f7f6f2" stroke="#888780"/>
+<text x="532" y="116" font-weight="600" fill="#2c2c2a">In Claude's context</text>
+<rect x="532" y="130" width="200" height="50" rx="5" fill="#eeedfe" stroke="#534ab7"/>
+<text x="542" y="151" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#3c3489">CLAUDE.md</text>
+<text x="542" y="169" fill="#3c3489">loaded at launch</text>
+<rect x="532" y="190" width="200" height="50" rx="5" fill="#eeedfe" stroke="#534ab7"/>
+<text x="542" y="211" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#3c3489">rules/style.md</text>
+<text x="542" y="229" fill="#3c3489">no paths: loaded at launch</text>
+<rect x="532" y="250" width="200" height="50" rx="5" fill="#faeeda" stroke="#854f0b"/>
+<text x="542" y="271" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#633806">rules/testing.md</text>
+<text x="542" y="289" fill="#633806">loaded in step 2</text>
+<rect x="532" y="310" width="200" height="50" rx="5" fill="#faeeda" stroke="#854f0b"/>
+<text x="542" y="331" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#633806">rules/api.md</text>
+<text x="542" y="349" fill="#633806">matched src/api/**/*.py</text>
+<rect x="16" y="398" width="20" height="14" rx="3" fill="#eeedfe" stroke="#534ab7"/>
+<text x="44" y="410" fill="#2c2c2a">Loaded at launch</text>
+<rect x="190" y="398" width="20" height="14" rx="3" fill="#faeeda" stroke="#854f0b"/>
+<text x="218" y="410" fill="#2c2c2a">Loaded when Claude uses a matching file</text>
+<rect x="520" y="398" width="20" height="14" rx="3" fill="#ffffff" stroke="#888780" stroke-dasharray="4 3"/>
+<text x="548" y="410" fill="#2c2c2a">Not loaded yet</text>
+</g></svg>
