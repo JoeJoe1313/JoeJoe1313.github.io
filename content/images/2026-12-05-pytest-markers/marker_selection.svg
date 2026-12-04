@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-labelledby="t d">
+  <title id="t">What happens to each test in pytest -m "not slow"</title>
+  <desc id="d">Four tests from tests/test_prices.py pass through three stages. In the first, pytest collects each test with its marks: every test has unit, from pytestmark, and two also have a mark from their own decorator, xfail and slow. In the second, -m "not slow" selects three tests and deselects test_total_is_never_negative, which has the slow mark. In the third, the selected tests run: two pass, and test_total_rounds_half_up, marked xfail, is reported as xfailed. The deselected test never runs.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .head { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .sub { font-size: 14px; fill: #5f5e5a; }
+    .name { font-size: 14px; fill: #2c2c2a; }
+    .chip-t { font-size: 13px; }
+    .box-t { font-size: 14px; }
+    .leg { font-size: 14px; fill: #2c2c2a; }
+    .test { fill: #f7f6f2; stroke: #888780; }
+    .shared { fill: #eeedfe; stroke: #534ab7; }
+    .shared-t { fill: #3c3489; }
+    .own { fill: #faeeda; stroke: #854f0b; }
+    .own-t { fill: #633806; }
+    .run { fill: #e1f5ee; stroke: #0f6e56; }
+    .run-t { fill: #085041; }
+    .out { fill: #f7f6f2; stroke: #888780; stroke-dasharray: 5 4; }
+    .out-t { fill: #2c2c2a; }
+    .note { font-size: 13px; fill: #5f5e5a; }
+    .edge { stroke: #888780; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#888780" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="760" height="420" fill="#fff"/>
+
+  <!-- column headings -->
+  <text class="head" x="20" y="24">1. Collect</text>
+  <text class="sub" x="20" y="44">each test and its marks</text>
+  <text class="head" x="475" y="24" text-anchor="middle">2. Select</text>
+  <text class="sub m" x="475" y="44" text-anchor="middle">-m "not slow"</text>
+  <text class="head" x="665" y="24" text-anchor="middle">3. Run</text>
+  <text class="sub" x="665" y="44" text-anchor="middle">result</text>
+
+  <!-- row 1: test_total_adds_prices -->
+  <rect class="test" x="20" y="64" width="340" height="62" rx="8"/>
+  <text class="name m" x="36" y="88">test_total_adds_prices</text>
+  <rect class="shared" x="36" y="98" width="48" height="20" rx="4"/>
+  <text class="chip-t shared-t m" x="60" y="113" text-anchor="middle">unit</text>
+  <path class="edge" d="M360 95 H396" marker-end="url(#arrow)"/>
+  <rect class="run" x="400" y="75" width="150" height="40" rx="8"/>
+  <text class="box-t run-t" x="475" y="100" text-anchor="middle">selected</text>
+  <path class="edge" d="M550 95 H586" marker-end="url(#arrow)"/>
+  <rect class="run" x="590" y="75" width="150" height="40" rx="8"/>
+  <text class="box-t run-t" x="665" y="100" text-anchor="middle">passed</text>
+
+  <!-- row 2: test_total_applies_discount -->
+  <rect class="test" x="20" y="140" width="340" height="62" rx="8"/>
+  <text class="name m" x="36" y="164">test_total_applies_discount</text>
+  <rect class="shared" x="36" y="174" width="48" height="20" rx="4"/>
+  <text class="chip-t shared-t m" x="60" y="189" text-anchor="middle">unit</text>
+  <path class="edge" d="M360 171 H396" marker-end="url(#arrow)"/>
+  <rect class="run" x="400" y="151" width="150" height="40" rx="8"/>
+  <text class="box-t run-t" x="475" y="176" text-anchor="middle">selected</text>
+  <path class="edge" d="M550 171 H586" marker-end="url(#arrow)"/>
+  <rect class="run" x="590" y="151" width="150" height="40" rx="8"/>
+  <text class="box-t run-t" x="665" y="176" text-anchor="middle">passed</text>
+
+  <!-- row 3: test_total_rounds_half_up -->
+  <rect class="test" x="20" y="216" width="340" height="62" rx="8"/>
+  <text class="name m" x="36" y="240">test_total_rounds_half_up</text>
+  <rect class="shared" x="36" y="250" width="48" height="20" rx="4"/>
+  <text class="chip-t shared-t m" x="60" y="265" text-anchor="middle">unit</text>
+  <rect class="own" x="92" y="250" width="56" height="20" rx="4"/>
+  <text class="chip-t own-t m" x="120" y="265" text-anchor="middle">xfail</text>
+  <path class="edge" d="M360 247 H396" marker-end="url(#arrow)"/>
+  <rect class="run" x="400" y="227" width="150" height="40" rx="8"/>
+  <text class="box-t run-t" x="475" y="252" text-anchor="middle">selected</text>
+  <path class="edge" d="M550 247 H586" marker-end="url(#arrow)"/>
+  <rect class="run" x="590" y="227" width="150" height="40" rx="8"/>
+  <text class="box-t run-t" x="665" y="252" text-anchor="middle">xfailed</text>
+
+  <!-- row 4: test_total_is_never_negative -->
+  <rect class="test" x="20" y="292" width="340" height="62" rx="8"/>
+  <text class="name m" x="36" y="316">test_total_is_never_negative</text>
+  <rect class="shared" x="36" y="326" width="48" height="20" rx="4"/>
+  <text class="chip-t shared-t m" x="60" y="341" text-anchor="middle">unit</text>
+  <rect class="own" x="92" y="326" width="48" height="20" rx="4"/>
+  <text class="chip-t own-t m" x="116" y="341" text-anchor="middle">slow</text>
+  <path class="edge" d="M360 323 H396" marker-end="url(#arrow)"/>
+  <rect class="out" x="400" y="303" width="150" height="40" rx="8"/>
+  <text class="box-t out-t" x="475" y="328" text-anchor="middle">deselected</text>
+  <text class="note" x="665" y="328" text-anchor="middle">never runs</text>
+
+  <!-- legend -->
+  <rect class="shared" x="20" y="380" width="28" height="18" rx="4"/>
+  <text class="leg" x="58" y="394">mark from <tspan class="m">pytestmark</tspan>, on every test</text>
+  <rect class="own" x="400" y="380" width="28" height="18" rx="4"/>
+  <text class="leg" x="438" y="394">mark from the test's own decorator</text>
+</svg>
