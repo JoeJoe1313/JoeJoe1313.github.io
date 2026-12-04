@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" role="img" aria-labelledby="t d">
+<title id="t">How a memory saved in one Claude Code session reaches the next</title>
+<desc id="d">In session 1 you ask Claude to remember that the order tests need the database, started with docker compose up -d db. Claude saves the note in a topic file, order-tests-need-db.md, and adds one line about it to MEMORY.md. Both files are in the auto memory folder, ~/.claude/projects/&lt;project&gt;/memory/, while CLAUDE.md is in the my-app repository. When session 2 starts, Claude Code loads CLAUDE.md in full and the first 200 lines or 25 KB of MEMORY.md. The topic file is loaded only if Claude decides to read it.</desc>
+<rect width="760" height="440" fill="#ffffff"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+<text x="125" y="30" fill="#2c2c2a" text-anchor="middle" font-weight="600" font-size="14">Session 1</text>
+<text x="380" y="30" fill="#2c2c2a" text-anchor="middle" font-weight="600" font-size="14">Files on disk</text>
+<text x="635" y="30" fill="#2c2c2a" text-anchor="middle" font-weight="600" font-size="14">Session 2, the next day</text>
+<rect x="20" y="44" width="210" height="376" rx="10" fill="#f7f6f2" stroke="#888780"/>
+<rect x="36" y="64" width="178" height="150" rx="8" fill="#ffffff" stroke="#888780"/>
+<text x="48" y="92" fill="#2c2c2a" font-weight="600">You:</text>
+<text x="48" y="116" fill="#2c2c2a">Remember that the order</text>
+<text x="48" y="138" fill="#2c2c2a">tests need the database:</text>
+<text x="48" y="160" fill="#2c2c2a">run <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">docker compose</tspan></text>
+<text x="48" y="182" fill="#2c2c2a"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">up -d db</tspan> first.</text>
+<line x1="125" y1="214" x2="125.0" y2="242.0" stroke="#888780" stroke-width="2"/>
+<path d="M120.0 241.0 L125 250 L130.0 241.0 Z" fill="#888780"/>
+<rect x="36" y="250" width="178" height="154" rx="8" fill="#ffffff" stroke="#888780"/>
+<text x="48" y="282" fill="#2c2c2a" font-weight="600">Claude:</text>
+<text x="48" y="306" fill="#2c2c2a">saves the note in a</text>
+<text x="48" y="328" fill="#2c2c2a">topic file, and adds</text>
+<text x="48" y="350" fill="#2c2c2a">one line about it to</text>
+<text x="48" y="372" fill="#2c2c2a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">MEMORY.md</text>
+<rect x="262" y="44" width="236" height="120" rx="10" fill="#eeedfe" stroke="#534ab7"/>
+<text x="276" y="66" fill="#3c3489" font-weight="600"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">my-app/</tspan> (the repository)</text>
+<rect x="276" y="80" width="208" height="68" rx="6" fill="#ffffff" stroke="#534ab7"/>
+<text x="288" y="106" fill="#3c3489" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">CLAUDE.md</text>
+<text x="288" y="128" fill="#3c3489">you write and commit it</text>
+<rect x="262" y="184" width="236" height="236" rx="10" fill="#eeedfe" stroke="#534ab7"/>
+<text x="276" y="206" fill="#3c3489" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">~/.claude/projects/</text>
+<text x="276" y="224" fill="#3c3489" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">&lt;project&gt;/memory/</text>
+<rect x="276" y="240" width="208" height="68" rx="6" fill="#ffffff" stroke="#534ab7"/>
+<text x="288" y="266" fill="#3c3489" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">MEMORY.md</text>
+<text x="288" y="288" fill="#3c3489">the index, one line each</text>
+<rect x="276" y="328" width="208" height="76" rx="6" fill="#ffffff" stroke="#534ab7"/>
+<text x="288" y="356" fill="#3c3489" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">order-tests-need-db.md</text>
+<text x="288" y="380" fill="#3c3489">the full note</text>
+<rect x="530" y="44" width="210" height="376" rx="10" fill="#f7f6f2" stroke="#888780"/>
+<rect x="546" y="64" width="178" height="200" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="558" y="92" fill="#085041" font-weight="600">Loaded at start</text>
+<text x="558" y="126" fill="#085041" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">CLAUDE.md</text>
+<text x="558" y="148" fill="#085041">the whole file</text>
+<text x="558" y="186" fill="#085041" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">MEMORY.md</text>
+<text x="558" y="208" fill="#085041">the first 200 lines</text>
+<text x="558" y="230" fill="#085041">or 25 KB</text>
+<rect x="546" y="300" width="178" height="104" rx="8" fill="#faeeda" stroke="#854f0b" stroke-dasharray="5 4"/>
+<text x="558" y="328" fill="#633806" font-weight="600">Loaded on demand</text>
+<text x="558" y="352" fill="#633806">only if Claude reads</text>
+<text x="558" y="374" fill="#633806">the topic file</text>
+<line x1="214" y1="300" x2="268.5" y2="278.9" stroke="#888780" stroke-width="2"/>
+<path d="M269.4 283.9 L276 276 L265.8 274.6 Z" fill="#888780"/>
+<line x1="214" y1="356" x2="268.1" y2="363.0" stroke="#888780" stroke-width="2"/>
+<path d="M266.4 367.8 L276 364 L267.7 357.9 Z" fill="#888780"/>
+<line x1="484" y1="114" x2="538.1" y2="122.7" stroke="#0f6e56" stroke-width="2"/>
+<path d="M536.3 127.5 L546 124 L537.9 117.6 Z" fill="#0f6e56"/>
+<line x1="484" y1="274" x2="541.0" y2="202.3" stroke="#0f6e56" stroke-width="2"/>
+<path d="M544.3 206.2 L546 196 L536.5 199.9 Z" fill="#0f6e56"/>
+<line x1="484" y1="366" x2="538.1" y2="355.5" stroke="#854f0b" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M538.1 360.6 L546 354 L536.2 350.8 Z" fill="#854f0b"/>
+</g>
+</svg>
