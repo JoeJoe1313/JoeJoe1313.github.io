@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 562" width="760" height="562" role="img" aria-labelledby="t d">
+<title id="t">Where hooks run during one Edit call</title>
+<desc id="d">Claude calls Edit. PreToolUse hooks run first: protect-env.sh reads the call as JSON on stdin. If it exits 2, the edit is blocked and its stderr is the reason Claude sees. If it exits 0, the permission check runs, then the edit runs and orders.py changes on disk. PostToolUse hooks run next: format.sh runs Black on orders.py. They cannot undo the edit, and exit 2 only shows stderr to Claude. Finally Claude gets the tool result.</desc>
+<rect width="760" height="562" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#888780"/></marker></defs>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+<rect x="40" y="16" width="330" height="54" rx="6" fill="#f7f6f2" stroke="#888780"/>
+<text x="205.0" y="38" text-anchor="middle" font-size="14" font-weight="600" fill="#2c2c2a">Claude calls Edit</text>
+<text x="205.0" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#2c2c2a">file_path: .env or orders.py</text>
+<rect x="40" y="96" width="330" height="72" rx="6" fill="#faeeda" stroke="#854f0b"/>
+<text x="205.0" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#633806">PreToolUse hooks run</text>
+<text x="205.0" y="137" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#633806">protect-env.sh</text>
+<text x="205.0" y="155" text-anchor="middle" fill="#633806">reads the call as JSON on stdin</text>
+<rect x="40" y="194" width="330" height="54" rx="6" fill="#f7f6f2" stroke="#888780"/>
+<text x="205.0" y="216" text-anchor="middle" font-size="14" font-weight="600" fill="#2c2c2a">Permission check</text>
+<text x="205.0" y="235" text-anchor="middle" fill="#2c2c2a">allow, ask, and deny rules</text>
+<rect x="40" y="274" width="330" height="54" rx="6" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="205.0" y="296" text-anchor="middle" font-size="14" font-weight="600" fill="#085041">Edit runs</text>
+<text x="205.0" y="315" text-anchor="middle" fill="#085041">orders.py changes on disk</text>
+<rect x="40" y="354" width="330" height="72" rx="6" fill="#faeeda" stroke="#854f0b"/>
+<text x="205.0" y="376" text-anchor="middle" font-size="14" font-weight="600" fill="#633806">PostToolUse hooks run</text>
+<text x="205.0" y="395" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#633806">format.sh</text>
+<text x="205.0" y="413" text-anchor="middle" fill="#633806">runs Black on orders.py</text>
+<rect x="40" y="452" width="330" height="54" rx="6" fill="#f7f6f2" stroke="#888780"/>
+<text x="205.0" y="474" text-anchor="middle" font-size="14" font-weight="600" fill="#2c2c2a">Claude gets the tool result</text>
+<text x="205.0" y="493" text-anchor="middle" fill="#2c2c2a">and decides what to do next</text>
+<line x1="205.0" y1="72" x2="205.0" y2="94" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="205.0" y1="170" x2="205.0" y2="192" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="215.0" y="186.0" fill="#2c2c2a">exit 0</text>
+<line x1="205.0" y1="250" x2="205.0" y2="272" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="205.0" y1="330" x2="205.0" y2="352" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="205.0" y1="428" x2="205.0" y2="450" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="450" y="96" width="270" height="72" rx="6" fill="#ffffff" stroke="#854f0b" stroke-width="1.5"/>
+<text x="585.0" y="118" text-anchor="middle" font-size="14" font-weight="600" fill="#633806">Edit is blocked</text>
+<text x="585.0" y="137" text-anchor="middle" fill="#633806">The hook's stderr is the</text>
+<text x="585.0" y="155" text-anchor="middle" fill="#633806">reason Claude sees</text>
+<line x1="372" y1="132.0" x2="448" y2="132.0" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="410.0" y="124.0" text-anchor="middle" fill="#2c2c2a">exit 2</text>
+<rect x="450" y="354" width="270" height="72" rx="6" fill="#ffffff" stroke="#888780" stroke-dasharray="5 4"/>
+<text x="585.0" y="376" text-anchor="middle" font-size="14" font-weight="600" fill="#2c2c2a">Can't undo the edit</text>
+<text x="585.0" y="395" text-anchor="middle" fill="#2c2c2a">Exit 2 only shows the</text>
+<text x="585.0" y="413" text-anchor="middle" fill="#2c2c2a">hook's stderr to Claude</text>
+<line x1="372" y1="390.0" x2="448" y2="390.0" stroke="#888780" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="40" y="532" width="20" height="14" rx="3" fill="#faeeda" stroke="#854f0b"/>
+<text x="68" y="544" fill="#2c2c2a">Your hooks</text>
+<rect x="190" y="532" width="20" height="14" rx="3" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="218" y="544" fill="#2c2c2a">The tool call</text>
+<rect x="350" y="532" width="20" height="14" rx="3" fill="#f7f6f2" stroke="#888780"/>
+<text x="378" y="544" fill="#2c2c2a">Steps run by Claude or Claude Code</text>
+</g></svg>
