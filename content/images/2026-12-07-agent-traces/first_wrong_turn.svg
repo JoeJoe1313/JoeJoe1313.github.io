@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">The first wrong turn in the invoice agent's trace</title>
+  <desc id="desc">Two runs of the invoice agent. Before the fix: turn 1 makes two calls and one fails; turn 2, the first wrong turn, repeats the failed call; turns 3 to 10 repeat it again as fallout; the run stops at the turn limit. With a repeat check: turn 1 is the same; at turn 2 the code sees the repeated call and stops the run for review.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .head { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 2.5; }
+    .amber text { fill: #633806; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="300" fill="#ffffff"/>
+
+  <!-- Before the fix -->
+  <text class="head" x="20" y="28">Before the fix</text>
+  <text class="label" x="235" y="58" text-anchor="middle">first wrong turn</text>
+  <path d="M 235 63 L 235 69" stroke="#5f5e5a" stroke-width="1.5"/>
+
+  <g class="green">
+    <rect x="20" y="72" width="125" height="56" rx="8"/>
+    <text class="title" x="82" y="96" text-anchor="middle">Turn 1</text>
+    <text class="sub" x="82" y="115" text-anchor="middle">2 calls, 1 fails</text>
+  </g>
+  <path class="arrow" d="M 145 100 L 168 100"/>
+  <g class="amber">
+    <rect x="170" y="72" width="130" height="56" rx="8"/>
+    <text class="title" x="235" y="96" text-anchor="middle">Turn 2</text>
+    <text class="sub" x="235" y="115" text-anchor="middle">same failed call</text>
+  </g>
+  <path class="arrow" d="M 300 100 L 323 100"/>
+  <g class="grey">
+    <rect x="325" y="72" width="200" height="56" rx="8"/>
+    <text class="title" x="425" y="96" text-anchor="middle">Turns 3 to 10</text>
+    <text class="sub" x="425" y="115" text-anchor="middle">the same call, 8 more times</text>
+  </g>
+  <path class="arrow" d="M 525 100 L 548 100"/>
+  <g class="grey">
+    <rect x="550" y="72" width="190" height="56" rx="8"/>
+    <text class="title" x="645" y="96" text-anchor="middle">Stops</text>
+    <text class="sub" x="645" y="115" text-anchor="middle">turn limit reached</text>
+  </g>
+  <path d="M 325 140 L 325 146 L 740 146 L 740 140" stroke="#888780" stroke-width="1.5" fill="none"/>
+  <text class="label" x="532" y="166" text-anchor="middle">fallout: nothing here is a new cause</text>
+
+  <!-- With a repeat check -->
+  <text class="head" x="20" y="208">With a repeat check</text>
+  <g class="green">
+    <rect x="20" y="228" width="125" height="56" rx="8"/>
+    <text class="title" x="82" y="252" text-anchor="middle">Turn 1</text>
+    <text class="sub" x="82" y="271" text-anchor="middle">2 calls, 1 fails</text>
+  </g>
+  <path class="arrow" d="M 145 256 L 168 256"/>
+  <g class="green">
+    <rect x="170" y="228" width="200" height="56" rx="8"/>
+    <text class="title" x="270" y="252" text-anchor="middle">Turn 2</text>
+    <text class="sub" x="270" y="271" text-anchor="middle">your code sees the repeat</text>
+  </g>
+  <path class="arrow" d="M 370 256 L 393 256"/>
+  <g class="grey">
+    <rect x="395" y="228" width="240" height="56" rx="8"/>
+    <text class="title" x="515" y="252" text-anchor="middle">Stops for review</text>
+    <text class="sub" x="515" y="271" text-anchor="middle">get_deliveries repeated at turn 2</text>
+  </g>
+</svg>

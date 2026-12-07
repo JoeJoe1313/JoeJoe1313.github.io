@@ -5,6 +5,7 @@ Category: Computer Science
 Tags: cs, ai, llm, agents, tech-notes
 Slug: workflows-vs-agents
 Status: published
+Series: CCDV-F Domain 1: Agents and Workflows
 ---
 
 **A workflow calls a language model at steps that your code fixes in advance, while an agent lets the model choose each next step, calling tools in a loop until it decides the task is done.** Anthropic draws the same line in [Building effective agents](https://www.anthropic.com/research/building-effective-agents): workflows follow "predefined code paths", and agents "dynamically direct their own processes and tool usage".
