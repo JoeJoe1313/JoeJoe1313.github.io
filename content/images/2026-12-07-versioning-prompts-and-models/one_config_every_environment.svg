@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">One reviewed config file for every environment</title>
+  <desc id="desc">A pull request that changes labeler.toml goes to the eval gate, which compares accuracy per label with the baseline; a drop blocks the merge. After the merge, the one config file, with model, effort, max_tokens, and prompt, is read by development, staging, and production alike. Each environment has only its own API key and workspace.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .head { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .purple rect { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .purple text { fill: #3c3489; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .warn { font-size: 13px; fill: #633806; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="300" fill="#ffffff"/>
+
+  <g class="grey">
+    <rect x="20" y="110" width="130" height="80" rx="8"/>
+    <text class="title" x="85" y="138" text-anchor="middle">Pull request</text>
+    <text class="sub" x="85" y="158" text-anchor="middle">changes</text>
+    <text class="mono" x="85" y="176" text-anchor="middle">labeler.toml</text>
+  </g>
+  <path class="arrow" d="M 150 150 L 183 150"/>
+  <g class="amber">
+    <rect x="185" y="95" width="170" height="110" rx="8"/>
+    <text class="title" x="270" y="122" text-anchor="middle">Eval gate</text>
+    <text class="sub" x="270" y="146" text-anchor="middle">accuracy per label</text>
+    <text class="sub" x="270" y="166" text-anchor="middle">vs. the baseline;</text>
+    <text class="sub" x="270" y="186" text-anchor="middle">a drop blocks it</text>
+  </g>
+  <path class="arrow" d="M 355 150 L 398 150"/>
+  <text class="label" x="377" y="140" text-anchor="middle">merge</text>
+  <g class="purple">
+    <rect x="400" y="65" width="160" height="170" rx="8"/>
+    <text class="mono" x="480" y="94" text-anchor="middle" font-weight="600">labeler.toml</text>
+    <text class="mono" x="480" y="124" text-anchor="middle">model</text>
+    <text class="mono" x="480" y="146" text-anchor="middle">effort</text>
+    <text class="mono" x="480" y="168" text-anchor="middle">max_tokens</text>
+    <text class="mono" x="480" y="190" text-anchor="middle">prompt</text>
+    <text class="sub" x="480" y="220" text-anchor="middle">one reviewed file</text>
+  </g>
+  <path class="arrow" d="M 560 150 L 598 57"/>
+  <path class="arrow" d="M 560 150 L 598 150"/>
+  <path class="arrow" d="M 560 150 L 598 243"/>
+  <g class="grey">
+    <rect x="600" y="22" width="140" height="70" rx="8"/>
+    <text class="title" x="670" y="48" text-anchor="middle">Development</text>
+    <text class="sub" x="670" y="68" text-anchor="middle">own API key</text>
+    <text class="sub" x="670" y="84" text-anchor="middle">and workspace</text>
+  </g>
+  <g class="grey">
+    <rect x="600" y="115" width="140" height="70" rx="8"/>
+    <text class="title" x="670" y="141" text-anchor="middle">Staging</text>
+    <text class="sub" x="670" y="161" text-anchor="middle">own API key</text>
+    <text class="sub" x="670" y="177" text-anchor="middle">and workspace</text>
+  </g>
+  <g class="grey">
+    <rect x="600" y="208" width="140" height="70" rx="8"/>
+    <text class="title" x="670" y="234" text-anchor="middle">Production</text>
+    <text class="sub" x="670" y="254" text-anchor="middle">own API key</text>
+    <text class="sub" x="670" y="270" text-anchor="middle">and workspace</text>
+  </g>
+</svg>
