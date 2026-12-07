@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">A timestamp before and after the cache breakpoint</title>
+  <desc id="desc">Two versions of the same reply request, each laid out in prefix order: system, then messages, with the cache breakpoint at the end of the system prompt. Top, the time at the start of the system prompt: the first line differs from the previous request, so the whole 25,000-token prefix is written again at 1.25 times the input price. Bottom, the time in the customer's message: the system prompt is identical, so it is read from the cache at 0.05 times the input price, and only the message after the breakpoint is processed at the full price.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .head { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .sub { font-size: 13px; fill: #2c2c2a; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .grey { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .purple { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .amber { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .bp { stroke: #2c2c2a; stroke-width: 2.5; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="330" fill="#ffffff"/>
+
+  <!-- A: time before the breakpoint -->
+  <text class="head" x="20" y="34">Time at the start of the system prompt</text>
+  <text class="label" x="550" y="34" text-anchor="middle">cache breakpoint</text>
+  <rect class="grey" x="20" y="48" width="520" height="56" rx="6"/>
+  <rect class="amber" x="30" y="58" width="196" height="36" rx="4"/>
+  <text class="mono" x="128" y="81" text-anchor="middle" fill="#633806">Current time: 09:14:41</text>
+  <text class="sub" x="383" y="81" text-anchor="middle">system prompt: rules and manual</text>
+  <line class="bp" x1="550" y1="42" x2="550" y2="110"/>
+  <rect class="grey" x="560" y="48" width="180" height="56" rx="6"/>
+  <text class="sub" x="650" y="81" text-anchor="middle">customer's message</text>
+  <text x="20" y="130" font-size="13" fill="#633806">The first line differs from the last request's, so all 25,000 tokens are</text>
+  <text x="20" y="148" font-size="13" fill="#633806">written again, at 1.25 times the input price, on every request.</text>
+
+  <line x1="20" y1="172" x2="740" y2="172" stroke="#d3d1c7" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- B: time after the breakpoint -->
+  <text class="head" x="20" y="202">Time in the customer's message</text>
+  <text class="label" x="550" y="202" text-anchor="middle">cache breakpoint</text>
+  <rect class="purple" x="20" y="216" width="520" height="56" rx="6"/>
+  <text x="280" y="249" text-anchor="middle" font-size="13" fill="#3c3489">system prompt: rules and manual</text>
+  <line class="bp" x1="550" y1="210" x2="550" y2="278"/>
+  <rect class="grey" x="560" y="216" width="180" height="56" rx="6"/>
+  <rect class="amber" x="568" y="226" width="88" height="36" rx="4"/>
+  <text class="mono" x="612" y="249" text-anchor="middle" fill="#633806">[09:14:41]</text>
+  <text class="sub" x="698" y="249" text-anchor="middle">message</text>
+  <text x="20" y="298" font-size="13" fill="#3c3489">Identical to the last request's, so it's read from the cache at 0.05 times the</text>
+  <text x="20" y="316" font-size="13" fill="#3c3489">input price. Only the message, after the breakpoint, costs the full price.</text>
+</svg>

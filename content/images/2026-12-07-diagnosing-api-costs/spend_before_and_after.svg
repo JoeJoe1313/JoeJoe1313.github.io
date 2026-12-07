@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" role="img" aria-labelledby="title desc">
+  <title id="title">The support desk's daily API spend before and after caching the policy manual</title>
+  <desc id="desc">Two bars of the desk's daily spend on one scale. Before caching, $472: the policy manual sent as uncached input costs $400, the conversation $24, and the output $48. After caching the manual, $95: the manual costs $22.40, of which $19.90 is cache reads and $2.50 cache writes, the conversation still costs $24, and the output $48, now the largest part.</desc>
+  <defs>
+    <pattern id="writes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#eeedfe"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#534ab7" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .title { font-size: 14px; font-weight: 600; fill: #2c2c2a; }
+    .sub { font-size: 13px; fill: #2c2c2a; }
+    .note { font-size: 13px; fill: #5f5e5a; }
+    .input { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .read { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .write { fill: url(#writes); stroke: #534ab7; stroke-width: 1.5; }
+    .output { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="256" fill="#ffffff"/>
+  <g transform="translate(0, -40)">
+
+  <!-- Scale: 1 px per dollar, bars start at x = 150 -->
+
+  <!-- Before -->
+  <text class="title" x="20" y="82">Before caching</text>
+  <text class="sub" x="20" y="102">$472 a day</text>
+  <rect class="input" x="150" y="64" width="400" height="44"/>
+  <rect class="input" x="550" y="64" width="24" height="44"/>
+  <rect class="output" x="574" y="64" width="48" height="44"/>
+  <text x="350" y="91" text-anchor="middle" font-size="13" fill="#633806">Policy manual, sent as uncached input: $400</text>
+  <text class="sub" x="634" y="82">conversation $24</text>
+  <text class="sub" x="634" y="100">output $48</text>
+
+  <!-- The manual shrinks -->
+  <polygon points="150,108 550,108 172.4,174 150,174" fill="#eeedfe" fill-opacity="0.45" stroke="#534ab7" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="160" y="132" font-size="13" fill="#3c3489">the same manual,</text>
+  <text x="160" y="150" font-size="13" fill="#3c3489">read from the cache</text>
+
+  <!-- After -->
+  <text class="title" x="20" y="192">After caching</text>
+  <text class="sub" x="20" y="212">$95 a day</text>
+  <rect class="read" x="150" y="174" width="19.9" height="44"/>
+  <rect class="write" x="169.9" y="174" width="2.5" height="44"/>
+  <rect class="input" x="172.4" y="174" width="24" height="44"/>
+  <rect class="output" x="196.4" y="174" width="48" height="44"/>
+  <text class="sub" x="258" y="192">manual $22.40: reads $19.90, writes $2.50</text>
+  <text class="sub" x="258" y="210">conversation $24, output $48</text>
+
+  <!-- Legend -->
+  <rect class="input" x="150" y="252" width="16" height="16"/>
+  <text class="note" x="174" y="265">uncached input</text>
+  <rect class="read" x="290" y="252" width="16" height="16"/>
+  <text class="note" x="314" y="265">cache reads</text>
+  <rect class="write" x="410" y="252" width="16" height="16"/>
+  <text class="note" x="434" y="265">cache writes</text>
+  <rect class="output" x="534" y="252" width="16" height="16"/>
+  <text class="note" x="558" y="265">output, with thinking</text>
+  </g>
+</svg>

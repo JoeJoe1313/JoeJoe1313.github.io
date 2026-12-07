@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">One model and effort level for each task of the support desk</title>
+  <desc id="desc">Three tasks of the support desk, each with its own model and effort. Labeling each ticket, about 6,000 a day, goes to Claude Haiku 5.5 at medium effort, and a valid label goes to the team's queue. If the reply isn't one of the four labels or was cut off, the same request goes to Claude Opus 5.5; a valid label goes to the queue, and otherwise a person reviews the ticket. Writing each reply goes to Claude Opus 5.5 at medium effort, until an eval shows that a cheaper pair holds. Judging replies in the eval goes to Claude Sonnet 5.5 at high effort.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .note { font-size: 13px; fill: #5f5e5a; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .dashed { stroke-dasharray: 5 4; }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="380" fill="#ffffff"/>
+
+  <text class="note" x="20" y="24">Task</text>
+  <text class="note" x="250" y="24">Tier and effort</text>
+  <text class="note" x="560" y="24">Then</text>
+
+  <!-- Labeling -->
+  <g class="grey">
+    <rect x="20" y="40" width="180" height="60" rx="8"/>
+    <text class="title" x="110" y="65" text-anchor="middle">Label each ticket</text>
+    <text class="sub" x="110" y="86" text-anchor="middle">about 6,000 a day</text>
+  </g>
+  <path class="arrow" d="M 200 70 L 248 70"/>
+  <g class="green">
+    <rect x="250" y="40" width="180" height="60" rx="8"/>
+    <text class="title" x="340" y="65" text-anchor="middle">Claude Haiku 5.5</text>
+    <text class="sub" x="340" y="86" text-anchor="middle">medium effort</text>
+  </g>
+  <path class="arrow" d="M 430 70 L 558 70"/>
+  <text class="sub" x="494" y="62" text-anchor="middle" fill="#2c2c2a">valid label</text>
+  <g class="grey">
+    <rect x="560" y="40" width="180" height="60" rx="8"/>
+    <text class="title" x="650" y="65" text-anchor="middle">Team's queue</text>
+    <text class="sub" x="650" y="86" text-anchor="middle">routed at once</text>
+  </g>
+
+  <path class="arrow dashed" d="M 340 100 L 340 138"/>
+  <text class="sub" x="330" y="116" text-anchor="end" fill="#2c2c2a">not one of the four</text>
+  <text class="sub" x="330" y="132" text-anchor="end" fill="#2c2c2a">labels, or cut off</text>
+  <g class="amber">
+    <rect x="250" y="140" width="180" height="60" rx="8"/>
+    <text class="title" x="340" y="165" text-anchor="middle">Claude Opus 5.5</text>
+    <text class="sub" x="340" y="186" text-anchor="middle">the same request</text>
+  </g>
+  <path class="arrow" d="M 430 152 L 558 96"/>
+  <path class="arrow" d="M 430 178 L 558 178"/>
+  <text class="sub" x="494" y="195" text-anchor="middle" fill="#2c2c2a">still not a label</text>
+  <g class="grey">
+    <rect x="560" y="148" width="180" height="60" rx="8"/>
+    <text class="title" x="650" y="173" text-anchor="middle">Needs review</text>
+    <text class="sub" x="650" y="194" text-anchor="middle">a person labels it</text>
+  </g>
+
+  <line x1="20" y1="224" x2="740" y2="224" stroke="#d3d1c7" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Replies -->
+  <g class="grey">
+    <rect x="20" y="238" width="180" height="60" rx="8"/>
+    <text class="title" x="110" y="263" text-anchor="middle">Write each reply</text>
+    <text class="sub" x="110" y="284" text-anchor="middle">a customer reads it</text>
+  </g>
+  <path class="arrow" d="M 200 268 L 248 268"/>
+  <g class="green">
+    <rect x="250" y="238" width="180" height="60" rx="8"/>
+    <text class="title" x="340" y="263" text-anchor="middle">Claude Opus 5.5</text>
+    <text class="sub" x="340" y="284" text-anchor="middle">medium effort</text>
+  </g>
+  <text class="note" x="460" y="263">stays until an eval shows</text>
+  <text class="note" x="460" y="281">that a cheaper pair holds</text>
+
+  <!-- Judge -->
+  <g class="grey">
+    <rect x="20" y="312" width="180" height="60" rx="8"/>
+    <text class="title" x="110" y="337" text-anchor="middle">Judge replies</text>
+    <text class="sub" x="110" y="358" text-anchor="middle">in the eval</text>
+  </g>
+  <path class="arrow" d="M 200 342 L 248 342"/>
+  <g class="green">
+    <rect x="250" y="312" width="180" height="60" rx="8"/>
+    <text class="title" x="340" y="337" text-anchor="middle">Claude Sonnet 5.5</text>
+    <text class="sub" x="340" y="358" text-anchor="middle">high effort</text>
+  </g>
+  <text class="note" x="460" y="337">grades against a rubric,</text>
+  <text class="note" x="460" y="355">calibrated against people</text>
+</svg>
