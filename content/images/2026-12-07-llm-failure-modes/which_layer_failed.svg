@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Which layer failed: integration, context, or the model's output</title>
+  <desc id="desc">A logged reply goes through two questions. First: did the API return the whole output, with status 200 and stop reason end_turn? If not, it is an integration problem: an error status is handled by its error type, max_tokens means the budget, refusal means reading stop_details, and no stop reason means the stream broke. Second: did Claude have what it needed, such as the returns policy in the request? If not, fix retrieval or the request. Only if both answers are yes is it the model's output: name the failure mode, such as hallucination, under-acting, context loss, format drift, or inconsistency, then fix the prompt, then add examples, then change the model, and rerun the eval each time.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="400" fill="#ffffff"/>
+
+  <!-- Row 1 -->
+  <g class="grey">
+    <rect x="20" y="50" width="120" height="90" rx="8"/>
+    <text class="title" x="80" y="84" text-anchor="middle">Logged</text>
+    <text class="title" x="80" y="104" text-anchor="middle">reply</text>
+  </g>
+  <path class="arrow" d="M 140 95 L 178 95"/>
+
+  <g class="grey">
+    <rect x="180" y="30" width="180" height="130" rx="8"/>
+    <text class="title" x="270" y="58" text-anchor="middle">1. Did the API return</text>
+    <text class="title" x="270" y="78" text-anchor="middle">the whole output?</text>
+    <text class="sub" x="270" y="108" text-anchor="middle">status 200 and</text>
+    <text class="mono" x="270" y="128" text-anchor="middle">stop_reason</text>
+    <text class="mono" x="270" y="146" text-anchor="middle">end_turn</text>
+  </g>
+  <path class="arrow" d="M 360 95 L 398 95"/>
+  <text class="label" x="379" y="84" text-anchor="middle">yes</text>
+
+  <g class="grey">
+    <rect x="400" y="30" width="170" height="130" rx="8"/>
+    <text class="title" x="485" y="58" text-anchor="middle">2. Did Claude have</text>
+    <text class="title" x="485" y="78" text-anchor="middle">what it needed?</text>
+    <text class="sub" x="485" y="108" text-anchor="middle">the instructions,</text>
+    <text class="sub" x="485" y="128" text-anchor="middle">the returns policy,</text>
+    <text class="sub" x="485" y="146" text-anchor="middle">the right documents</text>
+  </g>
+  <path class="arrow" d="M 570 95 L 598 95"/>
+  <text class="label" x="584" y="84" text-anchor="middle">yes</text>
+
+  <!-- Model output -->
+  <g class="green">
+    <rect x="600" y="30" width="140" height="350" rx="8"/>
+    <text class="title" x="670" y="58" text-anchor="middle">3. The output</text>
+    <text class="title" x="670" y="78" text-anchor="middle">itself</text>
+    <text class="sub" x="670" y="106" text-anchor="middle">Name the mode:</text>
+    <text class="sub" x="670" y="132" text-anchor="middle">hallucination</text>
+    <text class="sub" x="670" y="152" text-anchor="middle">under-acting</text>
+    <text class="sub" x="670" y="172" text-anchor="middle">context loss</text>
+    <text class="sub" x="670" y="192" text-anchor="middle">format drift</text>
+    <text class="sub" x="670" y="212" text-anchor="middle">inconsistency</text>
+    <text class="sub" x="670" y="246" text-anchor="middle">Fix the prompt,</text>
+    <text class="sub" x="670" y="266" text-anchor="middle">then add examples,</text>
+    <text class="sub" x="670" y="286" text-anchor="middle">then change</text>
+    <text class="sub" x="670" y="306" text-anchor="middle">the model.</text>
+    <text class="sub" x="670" y="338" text-anchor="middle">Rerun the eval</text>
+    <text class="sub" x="670" y="358" text-anchor="middle">after each step.</text>
+  </g>
+
+  <!-- Row 2 -->
+  <path class="arrow" d="M 270 160 L 270 208"/>
+  <text class="label" x="280" y="188">no</text>
+  <g class="amber">
+    <rect x="130" y="210" width="260" height="170" rx="8"/>
+    <text class="title" x="146" y="236">Integration</text>
+    <text class="sub" x="146" y="262">error status: handle by its type</text>
+    <text class="sub" x="146" y="288"><tspan class="mono">max_tokens</tspan>: the budget</text>
+    <text class="sub" x="146" y="314"><tspan class="mono">refusal</tspan>: read <tspan class="mono">stop_details</tspan></text>
+    <text class="sub" x="146" y="340">no stop reason: the stream</text>
+    <text class="sub" x="146" y="360">broke before it finished</text>
+  </g>
+
+  <path class="arrow" d="M 485 160 L 485 208"/>
+  <text class="label" x="495" y="188">no</text>
+  <g class="amber">
+    <rect x="410" y="210" width="170" height="170" rx="8"/>
+    <text class="title" x="426" y="236">Context</text>
+    <text class="sub" x="426" y="262">fix retrieval or</text>
+    <text class="sub" x="426" y="282">what goes into</text>
+    <text class="sub" x="426" y="302">the request, not</text>
+    <text class="sub" x="426" y="322">the prompt’s</text>
+    <text class="sub" x="426" y="342">wording</text>
+  </g>
+</svg>

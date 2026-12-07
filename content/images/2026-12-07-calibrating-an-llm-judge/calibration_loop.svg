@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="title desc">
+  <title id="title">The calibration loop for an LLM judge</title>
+  <desc id="desc">Two support leads label 40 replies pass or fail. The judge grades the same 40 replies. Agreement and Cohen's kappa are measured: the first rubric reached agreement 0.80 and kappa 0.33, the revised one 0.95 and 0.87. If kappa is at least 0.8, the judge is used on every change, with a sample still checked by hand. If not, someone reads the disagreements, which for the first rubric were long replies with one invented offer, revises the rubric, and the judge grades the same replies again.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .purple rect { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .purple text { fill: #3c3489; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="330" fill="#ffffff"/>
+
+  <!-- Row 1 -->
+  <g class="purple">
+    <rect x="20" y="40" width="130" height="110" rx="8"/>
+    <text class="title" x="85" y="70" text-anchor="middle">People</text>
+    <text class="sub" x="85" y="94" text-anchor="middle">label 40 replies</text>
+    <text class="sub" x="85" y="114" text-anchor="middle">pass or fail on</text>
+    <text class="sub" x="85" y="134" text-anchor="middle">the criterion</text>
+  </g>
+  <path class="arrow" d="M 150 95 L 188 95"/>
+
+  <g class="amber">
+    <rect x="190" y="40" width="140" height="110" rx="8"/>
+    <text class="title" x="260" y="70" text-anchor="middle">Judge</text>
+    <text class="sub" x="260" y="94" text-anchor="middle">grades the same</text>
+    <text class="sub" x="260" y="114" text-anchor="middle">40 replies with</text>
+    <text class="sub" x="260" y="134" text-anchor="middle">the rubric</text>
+  </g>
+  <path class="arrow" d="M 330 95 L 368 95"/>
+
+  <g class="grey">
+    <rect x="370" y="40" width="160" height="110" rx="8"/>
+    <text class="title" x="450" y="70" text-anchor="middle">Measure</text>
+    <text class="sub" x="450" y="94" text-anchor="middle">agreement, kappa</text>
+    <text class="sub" x="450" y="118" text-anchor="middle">rubric 1: 0.80, 0.33</text>
+    <text class="sub" x="450" y="138" text-anchor="middle">rubric 2: 0.95, 0.87</text>
+  </g>
+  <path class="arrow" d="M 530 95 L 618 95"/>
+  <text class="label" x="574" y="84" text-anchor="middle">kappa ≥ 0.8</text>
+
+  <g class="green">
+    <rect x="620" y="40" width="120" height="110" rx="8"/>
+    <text class="title" x="680" y="70" text-anchor="middle">Use it</text>
+    <text class="sub" x="680" y="94" text-anchor="middle">on every change,</text>
+    <text class="sub" x="680" y="114" text-anchor="middle">and check a</text>
+    <text class="sub" x="680" y="134" text-anchor="middle">sample by hand</text>
+  </g>
+
+  <!-- Row 2 -->
+  <path class="arrow" d="M 450 150 L 450 208"/>
+  <text class="label" x="460" y="184">kappa &lt; 0.8</text>
+
+  <g class="grey">
+    <rect x="370" y="210" width="160" height="100" rx="8"/>
+    <text class="title" x="450" y="238" text-anchor="middle">Read the</text>
+    <text class="title" x="450" y="256" text-anchor="middle">disagreements</text>
+    <text class="sub" x="450" y="280" text-anchor="middle">long replies with</text>
+    <text class="sub" x="450" y="298" text-anchor="middle">one invented offer</text>
+  </g>
+  <path class="arrow" d="M 370 260 L 332 260"/>
+
+  <g class="amber">
+    <rect x="190" y="210" width="140" height="100" rx="8"/>
+    <text class="title" x="260" y="238" text-anchor="middle">Revise</text>
+    <text class="sub" x="260" y="262" text-anchor="middle">the rubric: check</text>
+    <text class="sub" x="260" y="282" text-anchor="middle">each sentence,</text>
+    <text class="sub" x="260" y="300" text-anchor="middle">ignore length</text>
+  </g>
+  <path class="arrow" d="M 260 210 L 260 152"/>
+  <text class="label" x="270" y="186">grade again</text>
+</svg>

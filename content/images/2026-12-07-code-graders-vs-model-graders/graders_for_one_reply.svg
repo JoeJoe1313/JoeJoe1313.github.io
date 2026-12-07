@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Code graders and model graders on one reply</title>
+  <desc id="desc">The reply to ticket TKT-2048 called lookup_order and says the item is well within the 30-day window and that the shipping will be refunded too. Four code graders check it: lookup_order was called, it names order 7731, it mentions only 5 and 30 days, and it has under 150 words. All four pass. Two model graders, one judge call per criterion, check it too: faithfulness to the policy fails, quoting the sentence about refunding the shipping, and tone passes. People label a sample of replies to calibrate the judge.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .verdict { font-size: 13px; font-weight: 700; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .dashed { stroke-dasharray: 5 4; }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .purple rect { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .purple text { fill: #3c3489; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .row rect { fill: #ffffff; stroke: #b4b2a9; stroke-width: 1; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="400" fill="#ffffff"/>
+
+  <!-- The reply -->
+  <g class="green">
+    <rect x="20" y="90" width="210" height="200" rx="8"/>
+    <text class="title" x="125" y="116" text-anchor="middle">Reply to TKT-2048</text>
+    <text class="sub" x="36" y="146">“I’m sorry your screen</text>
+    <text class="sub" x="36" y="166">arrived cracked. … well</text>
+    <text class="sub" x="36" y="186">within our 30-day window</text>
+    <text class="sub" x="36" y="206">… and we’ll refund your</text>
+    <text class="sub" x="36" y="226">shipping too.”</text>
+    <text class="sub" x="36" y="256">called <tspan class="mono">lookup_order</tspan></text>
+    <text class="sub" x="36" y="276">50 words</text>
+  </g>
+
+  <!-- People -->
+  <g class="purple">
+    <rect x="20" y="320" width="210" height="62" rx="8"/>
+    <text class="title" x="125" y="345" text-anchor="middle">People label a sample</text>
+    <text class="sub" x="125" y="366" text-anchor="middle">to calibrate the judge</text>
+  </g>
+
+  <!-- Code graders -->
+  <g class="grey">
+    <rect x="270" y="20" width="470" height="150" rx="8"/>
+    <text class="title" x="290" y="46">Code graders: a rule decides, on every case</text>
+  </g>
+  <g class="row">
+    <rect x="290" y="62" width="210" height="38" rx="6"/>
+    <rect x="512" y="62" width="208" height="38" rx="6"/>
+    <rect x="290" y="114" width="210" height="38" rx="6"/>
+    <rect x="512" y="114" width="208" height="38" rx="6"/>
+  </g>
+  <g fill="#2c2c2a">
+    <text class="sub" x="302" y="86"><tspan class="mono">lookup_order</tspan> called</text>
+    <text class="sub" x="524" y="86">names order 7731</text>
+    <text class="sub" x="302" y="138">only 5 and 30 days</text>
+    <text class="sub" x="524" y="138">under 150 words</text>
+  </g>
+  <g fill="#085041">
+    <text class="verdict" x="488" y="86" text-anchor="end">pass</text>
+    <text class="verdict" x="708" y="86" text-anchor="end">pass</text>
+    <text class="verdict" x="488" y="138" text-anchor="end">pass</text>
+    <text class="verdict" x="708" y="138" text-anchor="end">pass</text>
+  </g>
+
+  <!-- Model graders -->
+  <g class="amber">
+    <rect x="270" y="200" width="470" height="150" rx="8"/>
+    <text class="title" x="290" y="226">Model graders: one judge call per criterion</text>
+  </g>
+  <g class="row">
+    <rect x="290" y="240" width="430" height="54" rx="6"/>
+    <rect x="290" y="304" width="430" height="34" rx="6"/>
+  </g>
+  <g fill="#2c2c2a">
+    <text class="sub" x="302" y="262">faithful: every promise is in the policy</text>
+    <text class="sub" x="302" y="283">evidence: “and we’ll refund your shipping too.”</text>
+    <text class="sub" x="302" y="326">tone: acknowledges the problem first</text>
+  </g>
+  <text class="verdict" x="708" y="262" text-anchor="end" fill="#633806">fail</text>
+  <text class="verdict" x="708" y="326" text-anchor="end" fill="#085041">pass</text>
+
+  <!-- Arrows -->
+  <path class="arrow" d="M 230 140 L 268 105"/>
+  <path class="arrow" d="M 230 240 L 268 268"/>
+  <path class="arrow dashed" d="M 230 351 L 268 330"/>
+</svg>
