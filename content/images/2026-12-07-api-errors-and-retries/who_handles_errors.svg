@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Who handles each way a Claude API call can end</title>
+  <desc id="desc">An API call can end in five ways. 400, 401, 403, 404 or 413: the request is wrong; the SDK doesn't retry, and your code fixes it. 429, 5xx or no connection: waiting might help; the SDK retries twice, then your code falls back. 200 followed by an error event: the stream failed partway; the SDK doesn't retry, and your code keeps the partial text and resumes. 200 with another stop reason, such as refusal or max_tokens: not an answer, so your code falls back. 200 with end_turn: a complete answer to use.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .head { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .plain rect { fill: #ffffff; stroke: #888780; stroke-width: 1.5; }
+    .plain text { fill: #2c2c2a; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="420" fill="#ffffff"/>
+
+  <text class="head" x="180" y="28">What came back</text>
+  <text class="head" x="460" y="28">Who acts, and how</text>
+
+  <!-- root -->
+  <g class="grey">
+    <rect x="20" y="186" width="120" height="60" rx="8"/>
+    <text class="title" x="80" y="212" text-anchor="middle">API call</text>
+    <text class="sub" x="80" y="232" text-anchor="middle">label or reply</text>
+  </g>
+  <path class="arrow" d="M 140 216 L 178 74"/>
+  <path class="arrow" d="M 140 216 L 178 146"/>
+  <path class="arrow" d="M 140 216 L 178 218"/>
+  <path class="arrow" d="M 140 216 L 178 290"/>
+  <path class="arrow" d="M 140 216 L 178 362"/>
+
+  <!-- rows: y = 46 + 72 * i, height 56, centers 74, 146, 218, 290, 362 -->
+  <g class="plain">
+    <rect x="180" y="46" width="240" height="56" rx="8"/>
+    <text class="title" x="196" y="70">400, 401, 403, 404, 413</text>
+    <text class="sub" x="196" y="90">the request is wrong</text>
+  </g>
+  <path class="arrow" d="M 420 74 L 456 74"/>
+  <g class="amber">
+    <rect x="458" y="46" width="282" height="56" rx="8"/>
+    <text class="title" x="474" y="70">Your code fixes it</text>
+    <text class="sub" x="474" y="90">not retried: let it raise</text>
+  </g>
+
+  <g class="plain">
+    <rect x="180" y="118" width="240" height="56" rx="8"/>
+    <text class="title" x="196" y="142">429, 5xx, no connection</text>
+    <text class="sub" x="196" y="162">waiting might help</text>
+  </g>
+  <path class="arrow" d="M 420 146 L 456 146"/>
+  <g class="grey">
+    <rect x="458" y="118" width="282" height="56" rx="8"/>
+    <text class="title" x="474" y="142">The SDK retries twice</text>
+    <text class="sub" x="474" y="162">then your code falls back</text>
+  </g>
+
+  <g class="plain">
+    <rect x="180" y="190" width="240" height="56" rx="8"/>
+    <text class="title" x="196" y="214">200, then an error event</text>
+    <text class="sub" x="196" y="234">the stream failed partway</text>
+  </g>
+  <path class="arrow" d="M 420 218 L 456 218"/>
+  <g class="amber">
+    <rect x="458" y="190" width="282" height="56" rx="8"/>
+    <text class="title" x="474" y="214">Your code resumes</text>
+    <text class="sub" x="474" y="234">not retried: keep the partial text</text>
+  </g>
+
+  <g class="plain">
+    <rect x="180" y="262" width="240" height="56" rx="8"/>
+    <text class="title" x="196" y="286">200, another stop reason</text>
+    <text class="sub" x="196" y="306">refusal, max_tokens, ...</text>
+  </g>
+  <path class="arrow" d="M 420 290 L 456 290"/>
+  <g class="amber">
+    <rect x="458" y="262" width="282" height="56" rx="8"/>
+    <text class="title" x="474" y="286">Your code falls back</text>
+    <text class="sub" x="474" y="306">not an answer</text>
+  </g>
+
+  <g class="plain">
+    <rect x="180" y="334" width="240" height="56" rx="8"/>
+    <text class="title" x="196" y="358">200, end_turn</text>
+    <text class="sub" x="196" y="378">a complete answer</text>
+  </g>
+  <path class="arrow" d="M 420 362 L 456 362"/>
+  <g class="green">
+    <rect x="458" y="334" width="282" height="56" rx="8"/>
+    <text class="title" x="474" y="358">Use the answer</text>
+    <text class="sub" x="474" y="378">nothing to handle</text>
+  </g>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">The events of one streamed reply, in order</title>
+  <desc id="desc">From top to bottom: message_start with an empty content list and stop_reason null. Block 0, a thinking block: content_block_start, two content_block_delta events with an empty thinking_delta and a signature_delta, and content_block_stop, where a handler that stops shows the customer nothing. Block 1, a text block: content_block_start, n content_block_delta events whose text_delta pieces are shown as they arrive, and content_block_stop. Then message_delta with stop_reason end_turn and the usage, and message_stop, which completes the message. Ping events can arrive anywhere, and event types you don't know can be ignored.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .head { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .note { font-size: 13px; fill: #2c2c2a; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .bracket { stroke: #888780; stroke-width: 1.5; fill: none; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 2.5; }
+    .amber text { fill: #633806; }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .warn { font-size: 13px; font-weight: 600; fill: #633806; }
+    .done { font-size: 13px; font-weight: 600; fill: #085041; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="480" fill="#ffffff"/>
+
+  <text class="head" x="160" y="28">Events, in the order they arrive</text>
+  <text class="head" x="450" y="28">What they carry</text>
+
+  <!-- time axis -->
+  <text class="label" x="36" y="56" text-anchor="middle">time</text>
+  <path class="arrow" d="M 36 64 L 36 432"/>
+
+  <!-- brackets -->
+  <path class="bracket" d="M 150 96 L 144 96 L 144 218 L 150 218"/>
+  <text class="label" x="136" y="152" text-anchor="end">block 0</text>
+  <text class="label" x="136" y="170" text-anchor="end">thinking</text>
+  <path class="bracket" d="M 150 228 L 144 228 L 144 350 L 150 350"/>
+  <text class="label" x="136" y="284" text-anchor="end">block 1</text>
+  <text class="label" x="136" y="302" text-anchor="end">text</text>
+
+  <!-- rows: y = 52 + 44 * i, height 34 -->
+  <g class="grey">
+    <rect x="160" y="52" width="270" height="34" rx="6"/>
+    <text class="mono" x="176" y="74">message_start</text>
+  </g>
+  <text class="note" x="450" y="74">content: [ ], stop_reason: null</text>
+
+  <g class="grey">
+    <rect x="160" y="96" width="270" height="34" rx="6"/>
+    <text class="mono" x="176" y="118">content_block_start</text>
+  </g>
+  <text class="note" x="450" y="118">index 0, a thinking block</text>
+
+  <g class="grey">
+    <rect x="160" y="140" width="270" height="34" rx="6"/>
+    <text class="mono" x="176" y="162">content_block_delta × 2</text>
+  </g>
+  <text class="note" x="450" y="162">empty thinking, then a signature</text>
+
+  <g class="amber">
+    <rect x="160" y="184" width="270" height="34" rx="6"/>
+    <text class="mono" x="176" y="206">content_block_stop</text>
+  </g>
+  <text class="warn" x="450" y="198">Only block 0 ends. A handler that</text>
+  <text class="warn" x="450" y="216">stops here shows the customer nothing.</text>
+
+  <g class="grey">
+    <rect x="160" y="228" width="270" height="34" rx="6"/>
+    <text class="mono" x="176" y="250">content_block_start</text>
+  </g>
+  <text class="note" x="450" y="250">index 1, a text block</text>
+
+  <g class="grey">
+    <rect x="160" y="272" width="270" height="34" rx="6"/>
+    <text class="mono" x="176" y="294">content_block_delta × n</text>
+  </g>
+  <text class="note" x="450" y="294">text_delta: show each piece</text>
+
+  <g class="grey">
+    <rect x="160" y="316" width="270" height="34" rx="6"/>
+    <text class="mono" x="176" y="338">content_block_stop</text>
+  </g>
+  <text class="note" x="450" y="338">block 1 ends</text>
+
+  <g class="green">
+    <rect x="160" y="360" width="270" height="34" rx="6"/>
+    <text class="mono" x="176" y="382">message_delta</text>
+  </g>
+  <text class="done" x="450" y="382">stop_reason: end_turn, and usage</text>
+
+  <g class="green">
+    <rect x="160" y="404" width="270" height="34" rx="6"/>
+    <text class="mono" x="176" y="426">message_stop</text>
+  </g>
+  <text class="done" x="450" y="426">The message is complete.</text>
+
+  <text class="label" x="160" y="466">ping events can arrive anywhere. Ignore event types you don't know.</text>
+</svg>
