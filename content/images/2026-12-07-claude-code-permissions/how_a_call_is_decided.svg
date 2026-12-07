@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" role="img" aria-labelledby="title desc">
+  <title id="title">How Claude Code decides a tool call</title>
+  <desc id="desc">On the left, five sources of permission rules: managed settings from your organization, the command line, .claude/settings.local.json for you in this project, .claude/settings.json for the team, and ~/.claude/settings.json for you in every project. They merge into one list: deny Bash(git push *), deny Read(./.env), allow Bash(pytest *). On the right, each tool call is checked in order. If a deny rule matches, the call is denied, for example git push origin main. Otherwise, if an ask rule matches, Claude Code asks you, or denies the call in dontAsk mode. Otherwise, if an allow rule matches, the call runs, for example pytest -q. If no rule matches, the permission mode decides, for example for git -C . push origin main.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .zone { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .purple rect { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .purple text { fill: #3c3489; }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .grey rect { fill: #ffffff; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="450" fill="#ffffff"/>
+
+  <!-- Left: where rules come from -->
+  <text class="zone" x="135" y="30" text-anchor="middle">Rules from every file</text>
+  <g class="purple">
+    <rect x="20" y="46" width="230" height="44" rx="8"/>
+    <text class="title" x="135" y="65" text-anchor="middle">Managed settings</text>
+    <text class="sub" x="135" y="82" text-anchor="middle">your organization</text>
+  </g>
+  <g class="purple">
+    <rect x="20" y="98" width="230" height="44" rx="8"/>
+    <text class="title" x="135" y="117" text-anchor="middle">Command line</text>
+    <text class="mono" x="135" y="134" text-anchor="middle">--allowedTools, --settings</text>
+  </g>
+  <g class="purple">
+    <rect x="20" y="150" width="230" height="44" rx="8"/>
+    <text class="mono" x="135" y="169" text-anchor="middle">.claude/settings.local.json</text>
+    <text class="sub" x="135" y="186" text-anchor="middle">you, in this project</text>
+  </g>
+  <g class="purple">
+    <rect x="20" y="202" width="230" height="44" rx="8"/>
+    <text class="mono" x="135" y="221" text-anchor="middle">.claude/settings.json</text>
+    <text class="sub" x="135" y="238" text-anchor="middle">the team, committed</text>
+  </g>
+  <g class="purple">
+    <rect x="20" y="254" width="230" height="44" rx="8"/>
+    <text class="mono" x="135" y="273" text-anchor="middle">~/.claude/settings.json</text>
+    <text class="sub" x="135" y="290" text-anchor="middle">you, in every project</text>
+  </g>
+
+  <path class="arrow" d="M 135 300 L 135 330"/>
+  <text class="label" x="145" y="320">merge</text>
+
+  <g class="purple">
+    <rect x="20" y="332" width="230" height="96" rx="8"/>
+    <text class="title" x="135" y="353" text-anchor="middle">One list of rules</text>
+    <text class="mono" x="40" y="375">deny</text>
+    <text class="mono" x="92" y="375">Bash(git push *)</text>
+    <text class="mono" x="40" y="394">deny</text>
+    <text class="mono" x="92" y="394">Read(./.env)</text>
+    <text class="mono" x="40" y="413">allow</text>
+    <text class="mono" x="92" y="413">Bash(pytest *)</text>
+  </g>
+
+  <!-- Right: the checks -->
+  <text class="zone" x="516" y="30" text-anchor="middle">Each call, checked in this order</text>
+  <g class="grey">
+    <rect x="300" y="46" width="200" height="40" rx="8"/>
+    <text class="title" x="400" y="71" text-anchor="middle">A tool call</text>
+  </g>
+
+  <rect x="288" y="104" width="218" height="322" rx="10" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+  <path class="arrow" d="M 252 380 L 286 380"/>
+
+  <path class="arrow" d="M 400 88 L 400 114"/>
+
+  <g class="grey">
+    <rect x="300" y="116" width="200" height="44" rx="8"/>
+    <text class="title" x="400" y="143" text-anchor="middle">A deny rule matches?</text>
+  </g>
+  <path class="arrow" d="M 400 162 L 400 198"/>
+  <text class="label" x="410" y="185">no</text>
+  <g class="grey">
+    <rect x="300" y="200" width="200" height="44" rx="8"/>
+    <text class="title" x="400" y="227" text-anchor="middle">An ask rule matches?</text>
+  </g>
+  <path class="arrow" d="M 400 246 L 400 282"/>
+  <text class="label" x="410" y="269">no</text>
+  <g class="grey">
+    <rect x="300" y="284" width="200" height="44" rx="8"/>
+    <text class="title" x="400" y="311" text-anchor="middle">An allow rule matches?</text>
+  </g>
+  <path class="arrow" d="M 400 330 L 400 366"/>
+  <text class="label" x="410" y="353">no</text>
+  <g class="grey">
+    <rect x="300" y="368" width="200" height="44" rx="8"/>
+    <text class="title" x="400" y="395" text-anchor="middle">No rule matched</text>
+  </g>
+
+  <!-- Outcomes -->
+  <path class="arrow" d="M 502 138 L 528 138"/>
+  <text class="label" x="518" y="130" text-anchor="middle">yes</text>
+  <g class="amber">
+    <rect x="530" y="116" width="215" height="44" rx="8"/>
+    <text class="title" x="637" y="135" text-anchor="middle">Denied</text>
+    <text class="mono" x="637" y="152" text-anchor="middle">git push origin main</text>
+  </g>
+
+  <path class="arrow" d="M 502 222 L 528 222"/>
+  <text class="label" x="518" y="214" text-anchor="middle">yes</text>
+  <g class="amber">
+    <rect x="530" y="200" width="215" height="44" rx="8"/>
+    <text class="title" x="637" y="219" text-anchor="middle">Claude Code asks you</text>
+    <text class="sub" x="637" y="236" text-anchor="middle">denied in dontAsk mode</text>
+  </g>
+
+  <path class="arrow" d="M 502 306 L 528 306"/>
+  <text class="label" x="518" y="298" text-anchor="middle">yes</text>
+  <g class="green">
+    <rect x="530" y="284" width="215" height="44" rx="8"/>
+    <text class="title" x="637" y="303" text-anchor="middle">Runs</text>
+    <text class="mono" x="637" y="320" text-anchor="middle">pytest -q</text>
+  </g>
+
+  <path class="arrow" d="M 502 390 L 528 390"/>
+  <g class="grey">
+    <rect x="530" y="368" width="215" height="44" rx="8"/>
+    <text class="title" x="637" y="387" text-anchor="middle">The mode decides</text>
+    <text class="mono" x="637" y="404" text-anchor="middle">git -C . push origin main</text>
+  </g>
+</svg>

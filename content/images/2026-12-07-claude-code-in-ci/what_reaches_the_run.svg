@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">What reaches a claude --bare -p run in CI</title>
+  <desc id="desc">On the left, what the repository supplies. Deny and ask rules are loaded. The env block in its settings is applied, even with --bare. Allow rules are ignored, because the folder isn't trusted. Hooks, .mcp.json servers, and CLAUDE.md, skills, and subagents are skipped by --bare. On the right, the command line supplies the prompt, --permission-mode dontAsk, --allowedTools with Edit(./billing/**) and Bash(pytest *), --max-turns 20, --max-budget-usd 2, and --json-schema. The loaded repository items and the command line feed the claude --bare -p run in the middle. The run writes result.json, which check_run.py reads to pass or fail the job with exit status 0 or 1.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .monotitle { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; font-weight: 600; }
+    .zone { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .purple rect { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .purple text { fill: #3c3489; }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .grey rect { fill: #ffffff; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+    .off rect { fill: #ffffff; stroke: #888780; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .off text { fill: #5f5e5a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="420" fill="#ffffff"/>
+
+  <!-- Left: the repository -->
+  <text class="zone" x="145" y="30" text-anchor="middle">From the repository</text>
+  <rect x="20" y="46" width="250" height="354" rx="10" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+
+  <g class="green">
+    <rect x="32" y="58" width="226" height="48" rx="8"/>
+    <text class="title" x="145" y="78" text-anchor="middle">Deny and ask rules</text>
+    <text class="sub" x="145" y="96" text-anchor="middle">loaded</text>
+  </g>
+  <g class="amber">
+    <rect x="32" y="114" width="226" height="48" rx="8"/>
+    <text class="title" x="145" y="134" text-anchor="middle"><tspan class="mono">env</tspan> block in settings</text>
+    <text class="sub" x="145" y="152" text-anchor="middle">applied, even with --bare</text>
+  </g>
+  <g class="off">
+    <rect x="32" y="170" width="226" height="48" rx="8"/>
+    <text class="title" x="145" y="190" text-anchor="middle">Allow rules</text>
+    <text class="sub" x="145" y="208" text-anchor="middle">ignored: folder not trusted</text>
+  </g>
+  <g class="off">
+    <rect x="32" y="226" width="226" height="48" rx="8"/>
+    <text class="title" x="145" y="246" text-anchor="middle">Hooks</text>
+    <text class="sub" x="145" y="264" text-anchor="middle">skipped by --bare</text>
+  </g>
+  <g class="off">
+    <rect x="32" y="282" width="226" height="48" rx="8"/>
+    <text class="title" x="145" y="302" text-anchor="middle"><tspan class="mono">.mcp.json</tspan> servers</text>
+    <text class="sub" x="145" y="320" text-anchor="middle">skipped by --bare</text>
+  </g>
+  <g class="off">
+    <rect x="32" y="338" width="226" height="48" rx="8"/>
+    <text class="title" x="145" y="358" text-anchor="middle">CLAUDE.md, skills, subagents</text>
+    <text class="sub" x="145" y="376" text-anchor="middle">skipped by --bare</text>
+  </g>
+
+  <!-- Middle: the run -->
+  <path class="arrow" d="M 260 82 L 318 160"/>
+  <path class="arrow" d="M 260 138 L 318 180"/>
+  <g class="green">
+    <rect x="320" y="140" width="170" height="80" rx="8"/>
+    <text class="monotitle" x="405" y="176" text-anchor="middle">claude --bare -p</text>
+    <text class="sub" x="405" y="196" text-anchor="middle">one run, no prompts</text>
+  </g>
+
+  <path class="arrow" d="M 405 222 L 405 266"/>
+  <g class="purple">
+    <rect x="330" y="268" width="150" height="40" rx="8"/>
+    <text class="mono" x="405" y="293" text-anchor="middle">result.json</text>
+  </g>
+  <path class="arrow" d="M 482 288 L 528 288"/>
+
+  <!-- Right: the command line and the check -->
+  <text class="zone" x="637" y="30" text-anchor="middle">From the command line</text>
+  <g class="purple">
+    <rect x="530" y="46" width="215" height="198" rx="8"/>
+    <text class="sub" x="544" y="70">the prompt</text>
+    <text class="mono" x="544" y="92">--permission-mode</text>
+    <text class="mono" x="558" y="110">dontAsk</text>
+    <text class="mono" x="544" y="132">--allowedTools</text>
+    <text class="mono" x="558" y="150">Edit(./billing/**)</text>
+    <text class="mono" x="558" y="168">Bash(pytest *)</text>
+    <text class="mono" x="544" y="190">--max-turns 20</text>
+    <text class="mono" x="544" y="210">--max-budget-usd 2</text>
+    <text class="mono" x="544" y="230">--json-schema</text>
+  </g>
+  <path class="arrow" d="M 528 180 L 492 180"/>
+
+  <g class="grey">
+    <rect x="530" y="268" width="215" height="40" rx="8"/>
+    <text class="mono" x="637" y="293" text-anchor="middle">check_run.py</text>
+  </g>
+  <path class="arrow" d="M 637 310 L 637 336"/>
+  <g class="grey">
+    <rect x="530" y="338" width="215" height="48" rx="8"/>
+    <text class="title" x="637" y="358" text-anchor="middle">The job passes or fails</text>
+    <text class="sub" x="637" y="376" text-anchor="middle">exit status 0 or 1</text>
+  </g>
+</svg>
