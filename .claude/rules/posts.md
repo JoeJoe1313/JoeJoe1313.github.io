@@ -44,8 +44,12 @@ Status: published
   `\[ \]`**, including in captions. References to equations are math too: `$\eqref{eq:1}$`.
 - **Jinja2 runs in content,** so literal `{{ }}` and `{% %}` need escaping.
 - **Code blocks** name their language (`python`, `bash`, ...). Output may be in a plain block. No `$`
-  prompts.
-- **Tables:** for comparisons, with one row per difference that matters.
+  prompts. Keep lines to at most 76 characters: the column is 687px wide at 1300px, and a longer
+  line makes the block scroll sideways.
+- **Tables:** for comparisons, with one row per difference that matters. `custom.css` lets table
+  cells break a word anywhere, so a narrow column can split a word mid-way ("Enforceme / nt").
+  Reword a long single word, or wrap that column's cells in
+  `<span style="word-break: normal">...</span>` so they wrap only between words.
 
 ## Writing
 
@@ -152,5 +156,6 @@ files are no longer referenced, and don't delete them without asking.
    because `stork` can hang without it.
 3. Look at the rendered page, including each figure, at phone (500px), desktop (1300px), and wide
    (1920px) width. At 1300px a 760px figure fills the column, which hides an off-center image or a
-   caption that is too wide.
+   caption that is too wide. `.claude/skills/domain-notes/scripts/check_pages.py` measures the
+   common problems at all three widths and saves screenshots to look at.
 4. Report what you changed, what you verified and how, and what you couldn't check.

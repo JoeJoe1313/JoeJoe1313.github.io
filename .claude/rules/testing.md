@@ -18,7 +18,7 @@ paths:
 
 | You change | Type |
 | --- | --- |
-| `scripts/`, `.claude/hooks/` | `unit` |
+| `scripts/`, `.claude/hooks/`, scripts in `.claude/skills/` | `unit` |
 | A plugin written for this site (`plugins/reading_list/`) | `unit`, and `integration` if it depends on Pelican |
 | A third-party plugin, to change its behavior | `unit` for the change |
 | Code in `content/code/` that **supports a claim** in a post | `claim` |
@@ -62,6 +62,7 @@ around. Create the folder if it's missing:
 | --- | --- |
 | `scripts/sync_goodreads.py` | `tests/scripts/test_sync_goodreads.py` |
 | `.claude/hooks/format_python.py` | `tests/.claude/hooks/test_format_python.py` |
+| `.claude/skills/domain-notes/scripts/doc_to_text.py` | `tests/.claude/skills/domain-notes/scripts/test_doc_to_text.py` |
 | `plugins/reading_list/__init__.py` | `tests/plugins/test_reading_list.py` |
 | `content/code/<date-slug>/<name>.py` | `tests/content/code/<date-slug>/test_<name>.py` |
 | The site as a whole | `tests/test_site_build.py` |

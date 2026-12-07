@@ -29,6 +29,8 @@ There are two kinds of posts, plus standalone pages:
 │   ├── tech-notes.md         for content/tech-notes/
 │   ├── python.md             for Python code and dependencies
 │   └── testing.md            for code, tests, and CI
+├── .claude/skills/         Project skills, invoked as /<name>
+│   └── domain-notes/         A study-guide Claude Doc becomes a series of tech notes
 ├── .github/workflows/
 │   ├── main.yml              Lint, test, build, and deploy to GitHub Pages
 │   └── update-game.yml       Daily refresh of game.gif
