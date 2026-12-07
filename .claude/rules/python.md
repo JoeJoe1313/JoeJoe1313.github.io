@@ -43,7 +43,7 @@ All settings are in `pyproject.toml`: 88 columns, isort's black profile.
 
 | Code | black and isort | flake8 |
 | --- | --- | --- |
-| `scripts/`, `tests/`, `.claude/hooks/`, `plugins/reading_list/`, `pelicanconf.py`, `tasks.py` | Yes | Yes |
+| `scripts/`, `tests/`, `.claude/hooks/`, `.claude/skills/`, `plugins/reading_list/`, `pelicanconf.py`, `tasks.py` | Yes | Yes |
 | Third-party plugins | Yes | No |
 | `content/code/` | No | No |
 
