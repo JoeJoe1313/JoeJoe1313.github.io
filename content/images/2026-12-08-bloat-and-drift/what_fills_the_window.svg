@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">What one request of the audit contains, with and without each fix</title>
+  <desc id="desc">Three bars show what one request contains late in the audit. Without edits: the system prompt with the audit rules, the task, about 800 old tool calls with their results, the 5 latest tool results, and the next turn; the old results take most of the bar. With clearing: the same system prompt and task, the old tool calls with placeholders where their results were, the 5 latest results, and the next turn. After compaction: the same system prompt, one compaction block with the summary, and the next turn. The system prompt is unchanged in all three.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .head { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .green rect, rect.green { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .amber rect, rect.amber { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .purple rect, rect.purple { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .purple text { fill: #3c3489; }
+    .grey rect, rect.grey { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="360" fill="#ffffff"/>
+  <text class="head" x="20" y="28">One request late in the audit</text>
+
+  <!-- Without edits -->
+  <text class="title" x="20" y="88" fill="#2c2c2a">Without edits</text>
+  <g class="purple">
+    <rect x="170" y="60" width="70" height="46"/>
+    <text class="title" x="205" y="80" text-anchor="middle">System</text>
+    <text class="sub" x="205" y="98" text-anchor="middle">rules</text>
+  </g>
+  <g class="grey">
+    <rect x="240" y="60" width="50" height="46"/>
+    <text class="sub" x="265" y="88" text-anchor="middle">Task</text>
+  </g>
+  <g class="amber">
+    <rect x="290" y="60" width="330" height="46"/>
+    <text class="title" x="455" y="80" text-anchor="middle">About 800 old tool calls</text>
+    <text class="sub" x="455" y="98" text-anchor="middle">with their full results</text>
+  </g>
+  <g class="green">
+    <rect x="620" y="60" width="70" height="46"/>
+    <text class="sub" x="655" y="88" text-anchor="middle">5 latest</text>
+  </g>
+  <g class="green">
+    <rect x="690" y="60" width="50" height="46"/>
+    <text class="sub" x="715" y="88" text-anchor="middle">Next</text>
+  </g>
+
+  <!-- With clearing -->
+  <text class="title" x="20" y="178" fill="#2c2c2a">With clearing</text>
+  <g class="purple">
+    <rect x="170" y="150" width="70" height="46"/>
+    <text class="title" x="205" y="170" text-anchor="middle">System</text>
+    <text class="sub" x="205" y="188" text-anchor="middle">rules</text>
+  </g>
+  <g class="grey">
+    <rect x="240" y="150" width="50" height="46"/>
+    <text class="sub" x="265" y="178" text-anchor="middle">Task</text>
+  </g>
+  <g class="amber">
+    <rect x="290" y="150" width="170" height="46"/>
+    <text class="title" x="375" y="170" text-anchor="middle">Old tool calls</text>
+    <text class="sub" x="375" y="188" text-anchor="middle">results cleared</text>
+  </g>
+  <g class="green">
+    <rect x="460" y="150" width="70" height="46"/>
+    <text class="sub" x="495" y="178" text-anchor="middle">5 latest</text>
+  </g>
+  <g class="green">
+    <rect x="530" y="150" width="50" height="46"/>
+    <text class="sub" x="555" y="178" text-anchor="middle">Next</text>
+  </g>
+
+  <!-- After compaction -->
+  <text class="title" x="20" y="268" fill="#2c2c2a">After compaction</text>
+  <g class="purple">
+    <rect x="170" y="240" width="70" height="46"/>
+    <text class="title" x="205" y="260" text-anchor="middle">System</text>
+    <text class="sub" x="205" y="278" text-anchor="middle">rules</text>
+  </g>
+  <g class="amber">
+    <rect x="240" y="240" width="150" height="46"/>
+    <text class="title" x="315" y="260" text-anchor="middle">Compaction</text>
+    <text class="sub" x="315" y="278" text-anchor="middle">block: summary</text>
+  </g>
+  <g class="green">
+    <rect x="390" y="240" width="50" height="46"/>
+    <text class="sub" x="415" y="268" text-anchor="middle">Next</text>
+  </g>
+
+  <!-- Legend -->
+  <rect class="purple" x="170" y="320" width="14" height="14"/>
+  <text class="label" x="190" y="332">never edited</text>
+  <rect class="amber" x="300" y="320" width="14" height="14"/>
+  <text class="label" x="320" y="332">what each fix replaces</text>
+  <rect class="green" x="480" y="320" width="14" height="14"/>
+  <text class="label" x="500" y="332">recent work, kept as is</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">Answer blocks and the policy sentences they cite</title>
+  <desc id="desc">Left, the response content: a thinking block, then five text blocks. No to both has no citations. Minibar charges aren't reimbursable has one char_location citation, characters 497 to 569 of document 0. A full stop has none. Laundry is covered only for stays of five nights or more has one citation, characters 569 to 627. A final full stop has none. Right, section 4 of the policy document, Hotels, with three sentences. Arrows join each cited block to the sentence it cites.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .head { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .green rect, rect.green { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .amber rect, rect.amber { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .purple rect, rect.purple { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .purple text { fill: #3c3489; }
+    .grey rect, rect.grey { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="340" fill="#ffffff"/>
+  <text class="head" x="20" y="28">response.content</text>
+  <text class="head" x="440" y="28">Document 0: the policy</text>
+
+  <!-- Response blocks -->
+  <g class="grey">
+    <rect x="20" y="45" width="300" height="30" rx="6"/>
+    <text class="code" x="32" y="65">thinking</text>
+    <text class="label" x="308" y="65" text-anchor="end">no citations</text>
+  </g>
+  <g class="grey">
+    <rect x="20" y="83" width="300" height="30" rx="6"/>
+    <text class="sub" x="32" y="103">No to both.</text>
+    <text class="label" x="308" y="103" text-anchor="end">no citations</text>
+  </g>
+  <g class="green">
+    <rect x="20" y="121" width="300" height="50" rx="6"/>
+    <text class="sub" x="32" y="141">Minibar charges aren't reimbursable</text>
+    <text class="code" x="32" y="160">char_location 497–569</text>
+  </g>
+  <g class="grey">
+    <rect x="20" y="179" width="300" height="30" rx="6"/>
+    <text class="sub" x="32" y="199">.</text>
+    <text class="label" x="308" y="199" text-anchor="end">no citations</text>
+  </g>
+  <g class="green">
+    <rect x="20" y="217" width="300" height="68" rx="6"/>
+    <text class="sub" x="32" y="237">Laundry is covered only for stays</text>
+    <text class="sub" x="32" y="255">of five nights or more</text>
+    <text class="code" x="32" y="274">char_location 569–627</text>
+  </g>
+  <g class="grey">
+    <rect x="20" y="293" width="300" height="30" rx="6"/>
+    <text class="sub" x="32" y="313">.</text>
+    <text class="label" x="308" y="313" text-anchor="end">no citations</text>
+  </g>
+
+  <!-- Policy document -->
+  <g class="purple">
+    <rect x="440" y="45" width="300" height="278" rx="8"/>
+    <text class="title" x="456" y="72">4. Hotels</text>
+    <text class="sub" x="456" y="98">Book a standard room at or below</text>
+    <text class="sub" x="456" y="116">the city rate in Appendix B.</text>
+  </g>
+  <g class="green">
+    <rect x="450" y="132" width="280" height="56" rx="4"/>
+    <text class="sub" x="462" y="155">Minibar charges, in-room films, and</text>
+    <text class="sub" x="462" y="174">room upgrades are not reimbursable.</text>
+  </g>
+  <g class="green">
+    <rect x="450" y="212" width="280" height="56" rx="4"/>
+    <text class="sub" x="462" y="235">Laundry is reimbursable for stays</text>
+    <text class="sub" x="462" y="254">of five nights or more.</text>
+  </g>
+  <text class="sub" x="590" y="300" text-anchor="middle">Plain text is cited by whole sentences.</text>
+
+  <!-- Citations -->
+  <path class="arrow" d="M 320 146 L 448 160"/>
+  <path class="arrow" d="M 320 251 L 448 240"/>
+</svg>
