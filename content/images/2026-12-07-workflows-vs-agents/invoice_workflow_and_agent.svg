@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">The invoice workflow with an agent for mismatches</title>
+  <desc id="desc">Top row, the workflow: invoice INV-1042 goes to step 1, where Claude extracts the fields, then step 2, where your code checks the total against PO-77. If it matches, step 3, your code, posts it. If it differs, the invoice goes to an agent: Claude sends tool_use requests to your read-only tools get_deliveries and get_invoices, and gets tool_result replies, in a loop. On end_turn, Claude returns an explanation for a person to review. The loop also stops after 10 turns or on any other stop reason.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .head { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .green rect, rect.green { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .amber rect, rect.amber { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .grey rect, rect.grey { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="400" fill="#ffffff"/>
+
+  <!-- Workflow: the fixed path -->
+  <text class="head" x="20" y="32">Workflow: your code fixes the path</text>
+
+  <g class="grey">
+    <rect x="20" y="55" width="110" height="60" rx="8"/>
+    <text class="title" x="75" y="80" text-anchor="middle">Invoice</text>
+    <text class="sub" x="75" y="100" text-anchor="middle">INV-1042</text>
+  </g>
+  <path class="arrow" d="M 130 85 L 158 85"/>
+
+  <g class="green">
+    <rect x="160" y="55" width="150" height="60" rx="8"/>
+    <text class="title" x="235" y="80" text-anchor="middle">1. Extract fields</text>
+    <text class="sub" x="235" y="100" text-anchor="middle">Claude</text>
+  </g>
+  <path class="arrow" d="M 310 85 L 338 85"/>
+
+  <g class="green">
+    <rect x="340" y="55" width="160" height="60" rx="8"/>
+    <text class="title" x="420" y="80" text-anchor="middle">2. Check the total</text>
+    <text class="sub" x="420" y="100" text-anchor="middle">your code</text>
+  </g>
+  <path class="arrow" d="M 500 85 L 568 85"/>
+  <text class="label" x="535" y="76" text-anchor="middle">matches</text>
+
+  <g class="green">
+    <rect x="570" y="55" width="170" height="60" rx="8"/>
+    <text class="title" x="655" y="80" text-anchor="middle">3. Post it</text>
+    <text class="sub" x="655" y="100" text-anchor="middle">your code</text>
+  </g>
+
+  <!-- Branch to the agent -->
+  <path class="arrow" d="M 420 115 L 420 168"/>
+  <text class="label" x="430" y="147">differs</text>
+
+  <!-- Agent: the loop -->
+  <rect class="grey" x="170" y="170" width="570" height="215" rx="10" stroke-dasharray="6 4"/>
+  <text class="head" x="190" y="198">Agent: Claude picks the next step</text>
+
+  <g class="amber">
+    <rect x="190" y="220" width="160" height="60" rx="8"/>
+    <text class="title" x="270" y="245" text-anchor="middle">Claude</text>
+    <text class="sub" x="270" y="265" text-anchor="middle">calls a tool or stops</text>
+  </g>
+
+  <g class="amber">
+    <rect x="460" y="220" width="260" height="60" rx="8"/>
+    <text class="title" x="590" y="245" text-anchor="middle">Your read-only tools</text>
+    <text class="code" x="590" y="265" text-anchor="middle">get_deliveries, get_invoices</text>
+  </g>
+
+  <path class="arrow" d="M 350 236 L 458 236"/>
+  <text class="code" x="405" y="228" text-anchor="middle" fill="#5f5e5a">tool_use</text>
+  <path class="arrow" d="M 460 264 L 352 264"/>
+  <text class="code" x="405" y="282" text-anchor="middle" fill="#5f5e5a">tool_result</text>
+
+  <path class="arrow" d="M 270 280 L 270 313"/>
+  <text class="code" x="280" y="302" fill="#5f5e5a">end_turn</text>
+
+  <g class="grey">
+    <rect x="190" y="315" width="230" height="50" rx="8"/>
+    <text class="title" x="305" y="345" text-anchor="middle">Explanation for a person</text>
+  </g>
+
+  <text class="label" x="460" y="335">Also stops after 10 turns,</text>
+  <text class="label" x="460" y="353">or on any other stop reason</text>
+</svg>
