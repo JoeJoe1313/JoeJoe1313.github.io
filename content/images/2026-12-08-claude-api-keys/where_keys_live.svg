@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Where the inbox assistant's keys live</title>
+  <desc id="desc">The clerk's browser runs the web front end and holds no key. It sends requests with the user's session to your backend, which checks the user, enforces a quota per user, picks the model and max_tokens, logs usage per user, and holds the Developer API key for production. The backend calls the Claude API in the inbox-assistant-prod workspace. A dashed path straight from the browser to the Claude API is crossed out, because anyone can read a key in the page. Below, admin tooling on your machines holds the Admin API key and calls the Admin API, which manages keys, workspaces, and usage reports and can't call Claude.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+    <marker id="arrow-faint" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#888780"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .rejected { stroke: #888780; stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; marker-end: url(#arrow-faint); }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .purple rect { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .purple text { fill: #3c3489; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="420" fill="#ffffff"/>
+
+  <!-- Rejected path: browser straight to the Claude API -->
+  <path class="rejected" d="M 110 110 L 110 46 L 650 46 L 650 88"/>
+  <path d="M 371 37 L 389 55 M 389 37 L 371 55" stroke="#854f0b" stroke-width="2.5"/>
+  <text class="label" x="380" y="24" text-anchor="middle">not this: anyone can read a key in the page</text>
+
+  <!-- Browser -->
+  <g class="amber">
+    <rect x="20" y="110" width="180" height="96" rx="8"/>
+    <text class="title" x="110" y="140" text-anchor="middle">Clerk's browser</text>
+    <text class="sub" x="110" y="162" text-anchor="middle">web front end</text>
+    <text class="sub" x="110" y="184" text-anchor="middle">no key</text>
+  </g>
+
+  <!-- Backend -->
+  <g class="green">
+    <rect x="260" y="80" width="240" height="160" rx="8"/>
+    <text class="title" x="380" y="104" text-anchor="middle">Your backend</text>
+    <text class="sub" x="380" y="126" text-anchor="middle">checks the user</text>
+    <text class="sub" x="380" y="145" text-anchor="middle">enforces a quota per user</text>
+    <text class="sub" x="380" y="164" text-anchor="middle">picks model and max_tokens</text>
+    <text class="sub" x="380" y="183" text-anchor="middle">logs usage per user</text>
+  </g>
+  <g class="purple">
+    <rect x="285" y="198" width="190" height="30" rx="6"/>
+    <text class="sub" x="380" y="218" text-anchor="middle">Developer API key (prod)</text>
+  </g>
+
+  <!-- Claude API -->
+  <g class="grey">
+    <rect x="560" y="90" width="180" height="140" rx="8"/>
+    <text class="title" x="650" y="116" text-anchor="middle">Claude API</text>
+    <rect x="578" y="134" width="144" height="74" rx="6"/>
+    <text class="sub" x="650" y="164" text-anchor="middle">workspace</text>
+    <text class="sub" x="650" y="184" text-anchor="middle">inbox-assistant-prod</text>
+  </g>
+
+  <path class="arrow" d="M 200 158 L 258 158"/>
+  <text class="label" x="229" y="148" text-anchor="middle">session</text>
+  <path class="arrow" d="M 500 160 L 558 160"/>
+  <text class="label" x="529" y="150" text-anchor="middle">key</text>
+
+  <!-- Admin row -->
+  <g class="green">
+    <rect x="260" y="296" width="240" height="104" rx="8"/>
+    <text class="title" x="380" y="322" text-anchor="middle">Admin tooling</text>
+    <text class="sub" x="380" y="343" text-anchor="middle">run by organization admins</text>
+  </g>
+  <g class="purple">
+    <rect x="285" y="356" width="190" height="30" rx="6"/>
+    <text class="sub" x="380" y="376" text-anchor="middle">Admin API key</text>
+  </g>
+  <g class="grey">
+    <rect x="560" y="296" width="180" height="104" rx="8"/>
+    <text class="title" x="650" y="322" text-anchor="middle">Admin API</text>
+    <text class="sub" x="650" y="343" text-anchor="middle">keys, workspaces,</text>
+    <text class="sub" x="650" y="362" text-anchor="middle">usage reports</text>
+    <text class="sub" x="650" y="384" text-anchor="middle">can't call Claude</text>
+  </g>
+  <path class="arrow" d="M 500 348 L 558 348"/>
+
+  <!-- Legend -->
+  <rect x="20" y="300" width="14" height="14" rx="3" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+  <text class="label" x="42" y="312">the user's device</text>
+  <rect x="20" y="324" width="14" height="14" rx="3" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+  <text class="label" x="42" y="336">your machines</text>
+  <rect x="20" y="348" width="14" height="14" rx="3" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+  <text class="label" x="42" y="360">a secret key</text>
+  <rect x="20" y="372" width="14" height="14" rx="3" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+  <text class="label" x="42" y="384">Anthropic's APIs</text>
+</svg>

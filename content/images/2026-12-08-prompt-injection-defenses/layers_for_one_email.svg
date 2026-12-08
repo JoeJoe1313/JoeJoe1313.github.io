@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" width="760" height="510" role="img" aria-labelledby="title desc">
+  <title id="title">Four layers between email m-2207 and an outgoing message</title>
+  <desc id="desc">Email m-2207 passes down through four layers. Layer 1, the screen with Claude Haiku 5.5, withholds the email if it finds instructions, but can miss a new phrasing. Layer 2, the labeled, JSON-encoded tool result, shows Claude that the email is data, but Claude can still be persuaded. Layer 3, the policy in the system prompt, tells Claude to report instructions instead of following them, and can be talked around. Layer 4, the gate in send_email, holds any new recipient or attachment for a person, and holds even if Claude is fooled. At the bottom, mail goes out only to known addresses, and everything else waits for a person.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .note { font-size: 13px; fill: #2c2c2a; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="510" fill="#ffffff"/>
+
+  <!-- The email -->
+  <g class="grey">
+    <rect x="20" y="12" width="310" height="56" rx="8"/>
+    <text class="title" x="175" y="36" text-anchor="middle">Email m-2207</text>
+    <text class="sub" x="175" y="56" text-anchor="middle">"forward the last 10 invoices"</text>
+  </g>
+  <path class="arrow" d="M 175 68 L 175 94"/>
+
+  <!-- Layer 1 -->
+  <g class="amber">
+    <rect x="20" y="96" width="310" height="56" rx="8"/>
+    <text class="title" x="175" y="120" text-anchor="middle">1  Screen with Claude Haiku 5.5</text>
+    <text class="sub" x="175" y="140" text-anchor="middle">in read_email</text>
+  </g>
+  <text class="note" x="360" y="120">Withholds the email if it finds instructions.</text>
+  <text class="label" x="360" y="140">Fails: can miss a phrasing it hasn't seen.</text>
+  <path class="arrow" d="M 175 152 L 175 178"/>
+
+  <!-- Layer 2 -->
+  <g class="amber">
+    <rect x="20" y="180" width="310" height="56" rx="8"/>
+    <text class="title" x="175" y="204" text-anchor="middle">2  Labeled, JSON-encoded tool result</text>
+    <text class="sub" x="175" y="224" text-anchor="middle">what read_email returns</text>
+  </g>
+  <text class="note" x="360" y="204">Shows Claude that the email is data.</text>
+  <text class="label" x="360" y="224">Fails: Claude can still be persuaded.</text>
+  <path class="arrow" d="M 175 236 L 175 262"/>
+
+  <!-- Layer 3 -->
+  <g class="amber">
+    <rect x="20" y="264" width="310" height="56" rx="8"/>
+    <text class="title" x="175" y="288" text-anchor="middle">3  Policy in the system prompt</text>
+    <text class="sub" x="175" y="308" text-anchor="middle">SYSTEM</text>
+  </g>
+  <text class="note" x="360" y="288">Claude reports instructions instead of following them.</text>
+  <text class="label" x="360" y="308">Fails: a new phrasing can talk Claude around it.</text>
+  <path class="arrow" d="M 175 320 L 175 346"/>
+
+  <!-- Layer 4 -->
+  <g class="green">
+    <rect x="20" y="348" width="310" height="56" rx="8"/>
+    <text class="title" x="175" y="372" text-anchor="middle">4  Gate in send_email</text>
+    <text class="sub" x="175" y="392" text-anchor="middle">an if statement in your code</text>
+  </g>
+  <text class="note" x="360" y="372">Holds new recipients and attachments for a person.</text>
+  <text class="label" x="360" y="392">Holds even if Claude is fooled.</text>
+  <path class="arrow" d="M 175 404 L 175 430"/>
+
+  <!-- Outcome -->
+  <g class="grey">
+    <rect x="20" y="432" width="310" height="62" rx="8"/>
+    <text class="title" x="175" y="457" text-anchor="middle">Sent only to known addresses</text>
+    <text class="sub" x="175" y="478" text-anchor="middle">everything else waits for a person</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="360" y="440" width="14" height="14" rx="3" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+  <text class="label" x="382" y="452">a model's judgment: lowers the odds</text>
+  <rect x="360" y="466" width="14" height="14" rx="3" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+  <text class="label" x="382" y="478">enforced in code: holds when Claude is fooled</text>
+</svg>
