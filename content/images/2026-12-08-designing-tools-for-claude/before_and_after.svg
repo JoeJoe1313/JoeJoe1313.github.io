@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">The same question with vague and with clear tool definitions</title>
+  <desc id="desc">Dana asks where order ORD-8871 is. Before, with get_order and search_orders: get_order returns Error: not found, search_orders with the query 8871 returns every field of every match, and the context fills with records with no clear next step. After, with orders_get and orders_search: orders_get returns an error with a hint to use orders_search; orders_search with Dana's email and status shipped returns one order, ORD-8817; orders_get for ORD-8817 returns status, carrier, tracking, items, and total; Claude answers with the status and tracking number.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .code { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .head { font-size: 15px; font-weight: 600; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="400" fill="#ffffff"/>
+
+  <!-- The question -->
+  <g class="grey">
+    <rect x="200" y="12" width="360" height="40" rx="8"/>
+    <text class="title" x="380" y="37" text-anchor="middle">Dana: “Where is my order ORD-8871?”</text>
+  </g>
+  <path class="arrow" d="M 290 54 L 195 98"/>
+  <path class="arrow" d="M 470 54 L 565 98"/>
+
+  <!-- Column headers -->
+  <text class="head" x="25" y="88" fill="#633806">Before</text>
+  <text class="head" x="395" y="88" fill="#085041">After</text>
+
+  <!-- Before column -->
+  <g class="amber">
+    <rect x="25" y="100" width="340" height="54" rx="8"/>
+    <text class="code" x="195" y="122" text-anchor="middle">get_order("ORD-8871")</text>
+    <text class="sub" x="195" y="142" text-anchor="middle">Error: not found</text>
+  </g>
+  <path class="arrow" d="M 195 156 L 195 178"/>
+  <g class="amber">
+    <rect x="25" y="180" width="340" height="54" rx="8"/>
+    <text class="code" x="195" y="202" text-anchor="middle">search_orders(query="8871")</text>
+    <text class="sub" x="195" y="222" text-anchor="middle">every field of every matching order</text>
+  </g>
+  <path class="arrow" d="M 195 236 L 195 258"/>
+  <g class="amber">
+    <rect x="25" y="260" width="340" height="54" rx="8" stroke-dasharray="5 4"/>
+    <text class="title" x="195" y="282" text-anchor="middle">The context fills with records</text>
+    <text class="sub" x="195" y="302" text-anchor="middle">and nothing says what to try next</text>
+  </g>
+
+  <!-- After column -->
+  <g class="green">
+    <rect x="395" y="100" width="340" height="54" rx="8"/>
+    <text class="code" x="565" y="122" text-anchor="middle">orders_get("ORD-8871")</text>
+    <text class="sub" x="565" y="142" text-anchor="middle">is_error, with a hint: use orders_search</text>
+  </g>
+  <path class="arrow" d="M 565 156 L 565 178"/>
+  <g class="green">
+    <rect x="395" y="180" width="340" height="54" rx="8"/>
+    <text class="code" x="565" y="202" text-anchor="middle">orders_search(email, status="shipped")</text>
+    <text class="sub" x="565" y="222" text-anchor="middle">1 of 1 matches: ORD-8817, shipped</text>
+  </g>
+  <path class="arrow" d="M 565 236 L 565 258"/>
+  <g class="green">
+    <rect x="395" y="260" width="340" height="54" rx="8"/>
+    <text class="code" x="565" y="282" text-anchor="middle">orders_get("ORD-8817")</text>
+    <text class="sub" x="565" y="302" text-anchor="middle">status, carrier, tracking, items, total</text>
+  </g>
+  <path class="arrow" d="M 565 316 L 565 338"/>
+  <g class="green">
+    <rect x="395" y="340" width="340" height="44" rx="8"/>
+    <text class="title" x="565" y="367" text-anchor="middle">Answer: shipped, with the tracking number</text>
+  </g>
+</svg>

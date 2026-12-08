@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">One MCP server, run over stdio and over Streamable HTTP</title>
+  <desc id="desc">On an engineer's machine, Claude Code starts orders_server.py as a subprocess and talks to it over stdio. In your infrastructure, the same server runs over Streamable HTTP at https://orders.example.com/mcp, and an authorization server issues OAuth tokens for it. Claude Code can also reach the shared server over HTTP. At Anthropic, the MCP connector of the Messages API reaches the shared server over HTTPS, with a token you supply, for tools only. The connector can't reach the stdio server on the engineer's machine.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .code { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .zone { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .label { font-size: 13px; fill: #2c2c2a; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .purple rect { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .purple text { fill: #3c3489; }
+    .grey rect { fill: #ffffff; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="400" fill="#ffffff"/>
+
+  <!-- Zones -->
+  <rect x="15" y="15" width="320" height="185" rx="10" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+  <text class="zone" x="35" y="40">An engineer's machine</text>
+  <rect x="15" y="225" width="320" height="160" rx="10" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+  <text class="zone" x="35" y="250">Anthropic</text>
+  <rect x="425" y="15" width="320" height="370" rx="10" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+  <text class="zone" x="445" y="40">Your infrastructure</text>
+
+  <!-- Engineer's machine -->
+  <g class="grey">
+    <rect x="35" y="55" width="280" height="40" rx="8"/>
+    <text class="title" x="175" y="80" text-anchor="middle">Claude Code</text>
+  </g>
+  <path class="arrow" d="M 175 97 L 175 121"/>
+  <text class="label" x="185" y="114">stdio</text>
+  <g class="green">
+    <rect x="35" y="123" width="280" height="56" rx="8"/>
+    <text class="code" x="175" y="146" text-anchor="middle">orders_server.py</text>
+    <text class="sub" x="175" y="166" text-anchor="middle">a subprocess, mcp.run()</text>
+  </g>
+
+  <!-- Anthropic -->
+  <g class="grey">
+    <rect x="35" y="295" width="280" height="74" rx="8"/>
+    <text class="title" x="175" y="318" text-anchor="middle">MCP connector</text>
+    <text class="sub" x="175" y="338" text-anchor="middle">in the Messages API, beta</text>
+    <text class="sub" x="175" y="357" text-anchor="middle">tools only, with a token you supply</text>
+  </g>
+  <!-- Can't reach stdio -->
+  <path d="M 250 293 L 250 183" stroke="#5f5e5a" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+  <path d="M 243 231 L 257 245 M 257 231 L 243 245" stroke="#5f5e5a" stroke-width="2" fill="none"/>
+  <text class="label" x="236" y="280" text-anchor="end">can't reach stdio</text>
+
+  <!-- Your infrastructure -->
+  <g class="green">
+    <rect x="445" y="90" width="280" height="80" rx="8"/>
+    <text class="title" x="585" y="115" text-anchor="middle">orders MCP server</text>
+    <text class="code" x="585" y="136" text-anchor="middle">orders.example.com/mcp</text>
+    <text class="sub" x="585" y="156" text-anchor="middle">Streamable HTTP</text>
+  </g>
+  <g class="purple">
+    <rect x="445" y="290" width="280" height="56" rx="8"/>
+    <text class="title" x="585" y="313" text-anchor="middle">Authorization server</text>
+    <text class="sub" x="585" y="333" text-anchor="middle">issues OAuth tokens</text>
+  </g>
+  <path class="arrow" d="M 585 288 L 585 172"/>
+  <text class="label" x="595" y="235">tokens issued for</text>
+  <text class="label" x="595" y="252">this server</text>
+
+  <!-- Client arrows to the shared server -->
+  <path class="arrow" d="M 317 75 L 443 112"/>
+  <text class="label" x="350" y="76">HTTP</text>
+  <path class="arrow" d="M 317 320 L 443 160"/>
+  <text class="label" x="441" y="236">HTTPS</text>
+</svg>
