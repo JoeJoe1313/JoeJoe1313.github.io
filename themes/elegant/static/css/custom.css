@@ -757,19 +757,6 @@ div.blog-archives div.archive-series {
     color: #d14;
 }
 
-.archive-series-name {
-    font-weight: 700;
-}
-
-.archive-series-count {
-    padding: 0 0.5rem;
-    border-radius: 0.65rem;
-    background: #f6eeee;
-    color: #6b2a2a;
-    font-size: 0.8em;
-    white-space: nowrap;
-}
-
 div.blog-archives .archive-series time {
     float: none;
     margin-left: auto;
@@ -797,18 +784,19 @@ div.blog-archives .archive-series time {
     color: var(--mutedTextColor, dimgray);
 }
 
-/* On a phone, the name has the first line, and the count and date share the second. */
+/* On a phone, as in the other rows, the date goes on its own line, under the name. */
 @media (max-width: 767px) {
+    .archive-series summary {
+        padding: 0.3rem 0;
+    }
+
     .archive-series-name {
         flex: 1 1 calc(100% - 1.5rem);
     }
 
-    .archive-series-count {
-        margin-left: 1.25rem;
-    }
-
+    /* The width of the chevron, with its margins, border, and gap: the date lines up with the name. */
     div.blog-archives .archive-series time {
-        margin-left: 0;
+        margin-left: calc(1.25rem + 2px);
     }
 
     .archive-series-parts li time {
