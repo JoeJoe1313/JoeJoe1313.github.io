@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lissajous knots and a spherical Lissajous curve in 3D</title>
+<style>
+  body {
+    margin: 0;
+    background: #fff;
+    color: #253b50;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 6px 10px 10px; }
+  canvas { display: block; width: 100%; max-width: 440px; aspect-ratio: 1; margin: 0 auto; touch-action: none; cursor: grab; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 6px; }
+  button {
+    font: inherit;
+    padding: 4px 12px;
+    border: 1px solid #8a96a3;
+    border-radius: 6px;
+    background: #fff;
+    color: #253b50;
+    cursor: pointer;
+  }
+  button[aria-pressed="true"] { background: #2476aa; border-color: #2476aa; color: #fff; }
+  #formula { text-align: center; margin-top: 6px; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+<canvas id="view" role="img" aria-label="A Lissajous knot or a spherical Lissajous curve, drawn as a tube that can be rotated. Nearer parts are darker and pass in front of farther parts."></canvas>
+<div class="row" id="curves"></div>
+<div class="row">
+  <button id="top" type="button">View from above</button>
+  <button id="oblique" type="button">Oblique view</button>
+  <span>Drag to rotate</span>
+</div>
+<div id="formula" aria-live="polite"></div>
+</main>
+<script>
+  const CURVES = {
+    "5₂": { n: [3, 2, 7], phi: [0.7, 0.2, 0] },
+    "6₁": { n: [3, 2, 5], phi: [1.5, 0.2, 0] },
+    "Square knot": { n: [3, 5, 7], phi: [0.7, 1.0, 0] },
+    "10₅₈": { n: [3, 4, 7], phi: [0.1, 0.7, 0] },
+    "Spherical (5, 4)": { sphere: [5, 4, 0] },
+  };
+  const SAMPLES = 900;
+  const canvas = document.getElementById("view"), ctx = canvas.getContext("2d");
+  let name = decodeURIComponent(location.hash.slice(1)) || "5₂";
+  if (!(name in CURVES)) name = "5₂";
+  let yaw = 0.6, pitch = 0.45, spinning = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let points = [];
+
+  function build() {
+    const c = CURVES[name];
+    points = [];
+    for (let k = 0; k < SAMPLES; k++) {
+      const t = (2 * Math.PI * k) / SAMPLES;
+      if (c.sphere) {
+        const [m1, m2, alpha] = c.sphere, phi = m1 * t - alpha * Math.PI;
+        points.push([Math.sin(m2 * t) * Math.cos(phi), Math.sin(m2 * t) * Math.sin(phi), Math.cos(m2 * t)]);
+      } else points.push(c.n.map((n, i) => Math.cos(n * t + c.phi[i])));
+    }
+    const f = (v) => (v ? ` + ${v}` : "");
+    document.getElementById("formula").innerHTML = c.sphere
+      ? `<i>x</i> = sin(${c.sphere[1]}<i>t</i>) cos(${c.sphere[0]}<i>t</i>), <i>y</i> = sin(${c.sphere[1]}<i>t</i>) sin(${c.sphere[0]}<i>t</i>), <i>z</i> = cos(${c.sphere[1]}<i>t</i>)`
+      : ["x", "y", "z"].map((v, i) => `<i>${v}</i> = cos(${c.n[i]}<i>t</i>${f(c.phi[i])})`).join(", ");
+    document.querySelectorAll("#curves button").forEach((b) => b.setAttribute("aria-pressed", b.textContent === name));
+  }
+
+  function resize() {
+    const size = canvas.clientWidth, ratio = window.devicePixelRatio || 1;
+    canvas.width = size * ratio; canvas.height = size * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  // Rotate by yaw about z, then tilt by pitch. Screen x, screen y, and depth toward
+  // the viewer are right-handed, so a knot is never shown as its mirror image.
+  // pitch = 0 looks along +y; pitch = pi/2 looks down from +z with y up.
+  function project([x, y, z]) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = cy * x - sy * y, y1 = sy * x + cy * y;
+    return [x1, sp * y1 + cp * z, sp * z - cp * y1];
+  }
+
+  function draw() {
+    const size = canvas.clientWidth, mid = size / 2;
+    const scale = (size * 0.46) / (CURVES[name].sphere ? 1 : Math.sqrt(3)); // the cube's half-diagonal is sqrt(3)
+    ctx.clearRect(0, 0, size, size);
+    if (CURVES[name].sphere) {
+      ctx.beginPath(); ctx.arc(mid, mid, scale, 0, 2 * Math.PI);
+      ctx.strokeStyle = "#dce2e8"; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+    const p = points.map(project);
+    const order = p.map((_, i) => i).sort((i, j) => p[i][2] + p[(i + 1) % p.length][2] - p[j][2] - p[(j + 1) % p.length][2]);
+    const width = Math.max(3, size / 120);
+    for (const i of order) {
+      const a = p[i], b = p[(i + 1) % p.length], depth = (a[2] + b[2]) / 2;
+      const ax = mid + scale * a[0], ay = mid - scale * a[1], bx = mid + scale * b[0], by = mid - scale * b[1];
+      ctx.lineCap = "butt"; ctx.strokeStyle = "#fff"; ctx.lineWidth = width * 2.6;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+      const light = Math.round(70 - 28 * (depth + 1)); // farther is lighter
+      ctx.lineCap = "round"; ctx.strokeStyle = `hsl(203 65% ${light}%)`; ctx.lineWidth = width;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+    }
+  }
+
+  function loop() {
+    if (spinning) { yaw += 0.004; draw(); }
+    requestAnimationFrame(loop);
+  }
+
+  const row = document.getElementById("curves");
+  for (const key of Object.keys(CURVES)) {
+    const button = document.createElement("button");
+    button.type = "button"; button.textContent = key;
+    button.addEventListener("click", () => { name = key; build(); draw(); });
+    row.appendChild(button);
+  }
+  let drag = null;
+  canvas.addEventListener("pointerdown", (e) => { drag = [e.clientX, e.clientY]; spinning = false; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    yaw += (e.clientX - drag[0]) * 0.01;
+    pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, pitch + (e.clientY - drag[1]) * 0.01));
+    drag = [e.clientX, e.clientY]; draw();
+  });
+  canvas.addEventListener("pointerup", () => { drag = null; });
+  document.getElementById("top").addEventListener("click", () => { spinning = false; yaw = 0; pitch = Math.PI / 2; draw(); });
+  document.getElementById("oblique").addEventListener("click", () => { yaw = 0.6; pitch = 0.45; draw(); });
+  window.addEventListener("resize", () => { resize(); draw(); });
+  build(); resize(); draw(); loop();
+</script>
+</body>
+</html>
