@@ -122,6 +122,9 @@ How content is processed:
   from `content/pages/`. Everything is written to a flat `{slug}.html`.
 - `STATIC_PATHS` controls which folders are copied: `images`, `code`, and `theme/images`.
 - The theme lists tech notes separately, by their `tech-notes` tag.
+- In the Articles and Tech Notes listings, a series with two or more posts there is one entry, at
+  the date of its newest part, and opens to its parts in reading order. The `series_entries` filter
+  in `plugins/series/` does the grouping.
 
 ## Plugins
 

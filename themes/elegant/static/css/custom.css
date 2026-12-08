@@ -715,6 +715,108 @@ header.page-header h1,
     margin-bottom: 1em;
 }
 
+/* A series is one entry in a listing; its parts open below it, in reading order. */
+div.blog-archives div.archive-series {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.archive-series summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.6rem;
+    min-height: 2.75rem;
+    list-style: none;
+    color: #800000;
+    cursor: pointer;
+}
+
+.archive-series summary::-webkit-details-marker {
+    display: none;
+}
+
+.archive-series summary::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin: 0 0.15rem 0 0.1rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s;
+}
+
+.archive-series details[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+.archive-series summary:hover .archive-series-name,
+.archive-series summary:focus-visible .archive-series-name {
+    color: #d14;
+}
+
+.archive-series-name {
+    font-weight: 700;
+}
+
+.archive-series-count {
+    padding: 0 0.5rem;
+    border-radius: 0.65rem;
+    background: #f6eeee;
+    color: #6b2a2a;
+    font-size: 0.8em;
+    white-space: nowrap;
+}
+
+div.blog-archives .archive-series time {
+    float: none;
+    margin-left: auto;
+}
+
+.archive-series-parts {
+    margin: 0 0 0.4rem;
+    padding: 0 0 0 1.25rem;
+    list-style: none;
+}
+
+.archive-series-parts li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6rem;
+    padding: 0.3rem 0.2rem 0.3rem 0;
+    border-top: 1px dotted #ddd;
+}
+
+.archive-series-index {
+    flex: 0 0 1rem;
+    text-align: right;
+    font-size: 0.85em;
+    color: var(--mutedTextColor, dimgray);
+}
+
+/* On a phone, the name has the first line, and the count and date share the second. */
+@media (max-width: 767px) {
+    .archive-series-name {
+        flex: 1 1 calc(100% - 1.5rem);
+    }
+
+    .archive-series-count {
+        margin-left: 1.25rem;
+    }
+
+    div.blog-archives .archive-series time {
+        margin-left: 0;
+    }
+
+    .archive-series-parts li time {
+        flex-basis: 100%;
+        padding-left: 1.6rem;
+    }
+}
+
 .post-breadcrumb {
     display: flex;
     flex-wrap: wrap;

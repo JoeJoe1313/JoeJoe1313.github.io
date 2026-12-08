@@ -8,7 +8,8 @@ manage the series in the template.
 """
 
 from collections import defaultdict
-from operator import itemgetter
+from dataclasses import dataclass
+from operator import attrgetter, itemgetter
 
 from pelican import signals
 
@@ -100,7 +101,54 @@ def onGeneratorsFinalized(generators):
         generator.context["page_series"] = ordered_pages_all
 
 
+@dataclass
+class SeriesEntry:
+    """One series in a posts listing: the parts the listing holds, in reading order."""
+
+    name: str
+    series_parts: list
+
+    @property
+    def newest(self):
+        return max(self.series_parts, key=attrgetter("date"))
+
+    @property
+    def date(self):
+        return self.newest.date
+
+    @property
+    def locale_date(self):
+        return self.newest.locale_date
+
+
+def series_entries(posts):
+    """Show each series in a listing as one entry, the `series_entries` filter.
+
+    A series with at least two parts in `posts` becomes a `SeriesEntry`, at the
+    place of its newest part, and its other parts leave the list. Other posts,
+    and a series with only one part in `posts`, stay as they are.
+    """
+    posts = list(posts)
+    listed = {id(post) for post in posts}
+    entries = []
+    for post in posts:
+        series = getattr(post, "series", None)
+        parts = [p for p in series["all"] if id(p) in listed] if series else []
+        if len(parts) < 2:
+            entries.append(post)
+            continue
+        entry = SeriesEntry(series["name"], parts)
+        if entry.newest is post:
+            entries.append(entry)
+    return entries
+
+
+def add_filters(generator):
+    generator.env.filters["series_entries"] = series_entries
+
+
 def register():
+    signals.generator_init.connect(add_filters)
     signals.article_generator_finalized.connect(aggregate_series)
     signals.page_generator_finalized.connect(aggregate_series_pages)
     signals.all_generators_finalized.connect(onGeneratorsFinalized)
