@@ -23,7 +23,17 @@
                 <time itemprop="dateCreated" datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
             </div>
             {% if RECENT_ARTICLE_SUMMARY %}
-            <p>{{ article.summary|striptags|truncate(180)|e }}</p>
+            {# render_math adds the MathJax script to a summary with math. Keep it out of the text. #}
+            {% set text, _, script = article.summary.partition("<script type='text/javascript'>") %}
+            {% set card = text|striptags|truncate(180) %}
+            {# Don't cut a formula in half: end the card before it. #}
+            {% if card.count('\\(') > card.count('\\)') %}
+            {% set card = (card.rsplit('\\(', 1)[0]|trim) ~ '...' %}
+            {% endif %}
+            <p>{{ card|e }}</p>
+            {% if script and '\\(' in card %}
+            <script type='text/javascript'>{{ script }}
+            {% endif %}
             {% endif %}
         </div>
         {% endfor %}

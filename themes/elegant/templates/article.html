@@ -6,7 +6,7 @@
 
 {% block head_description %}
 {% if article.summary %}
-{{ article.summary|striptags|e }}
+{{ article.summary.partition("<script type='text/javascript'>")[0]|striptags|e }}
 {% endif %}
 {% endblock head_description %}
 
