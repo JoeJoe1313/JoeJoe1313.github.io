@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">Converters between four tools, with and without a shared format</title>
+  <desc id="desc">On the left, dbt, Snowflake, Databricks, and Tableau are each connected to the other three by a two-way arrow. That is 6 pairs with 2 directions each, so 12 converters. On the right, each of the four tools is connected only to an Ossie file in the middle. That is 4 tools with 2 directions each, so 8 converters.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .head { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .both { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-start: url(#arrow); marker-end: url(#arrow); }
+    .purple rect { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .purple text { fill: #3c3489; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="320" fill="#ffffff"/>
+
+  <!-- Left: a converter for every pair -->
+  <text class="head" x="20" y="28">A converter for every pair of tools</text>
+  <path class="both" d="M 132 70 L 258 70"/>
+  <path class="both" d="M 132 240 L 258 240"/>
+  <path class="both" d="M 75 92 L 75 218"/>
+  <path class="both" d="M 315 92 L 315 218"/>
+  <path class="both" d="M 120 92 L 270 218"/>
+  <path class="both" d="M 270 92 L 120 218"/>
+  <g class="grey">
+    <rect x="20" y="50" width="110" height="40" rx="8"/>
+    <text class="title" x="75" y="75" text-anchor="middle">dbt</text>
+    <rect x="260" y="50" width="110" height="40" rx="8"/>
+    <text class="title" x="315" y="75" text-anchor="middle">Snowflake</text>
+    <rect x="20" y="220" width="110" height="40" rx="8"/>
+    <text class="title" x="75" y="245" text-anchor="middle">Databricks</text>
+    <rect x="260" y="220" width="110" height="40" rx="8"/>
+    <text class="title" x="315" y="245" text-anchor="middle">Tableau</text>
+  </g>
+  <text class="label" x="195" y="296" text-anchor="middle">6 pairs, 2 directions each: 12 converters</text>
+
+  <!-- Right: a shared format in the middle -->
+  <text class="head" x="390" y="28">One shared format</text>
+  <path class="both" d="M 462 92 L 512 128"/>
+  <path class="both" d="M 668 92 L 618 128"/>
+  <path class="both" d="M 462 218 L 512 182"/>
+  <path class="both" d="M 668 218 L 618 182"/>
+  <g class="purple">
+    <rect x="500" y="130" width="130" height="50"/>
+    <text class="title" x="565" y="151" text-anchor="middle">Ossie file</text>
+    <text class="sub" x="565" y="169" text-anchor="middle">YAML or JSON</text>
+  </g>
+  <g class="grey">
+    <rect x="390" y="50" width="110" height="40" rx="8"/>
+    <text class="title" x="445" y="75" text-anchor="middle">dbt</text>
+    <rect x="630" y="50" width="110" height="40" rx="8"/>
+    <text class="title" x="685" y="75" text-anchor="middle">Snowflake</text>
+    <rect x="390" y="220" width="110" height="40" rx="8"/>
+    <text class="title" x="445" y="245" text-anchor="middle">Databricks</text>
+    <rect x="630" y="220" width="110" height="40" rx="8"/>
+    <text class="title" x="685" y="245" text-anchor="middle">Tableau</text>
+  </g>
+  <text class="label" x="565" y="296" text-anchor="middle">4 tools, 2 directions each: 8 converters</text>
+</svg>

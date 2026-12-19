@@ -166,7 +166,7 @@ Written definitions help even without an engine. In a [preprint from the same mo
 - **A wrong definition is wrong everywhere.** One edit to `revenue` changes every report. Keep the definitions in Git, review changes, and compare the numbers before and after.
 - **An agent can still pick the wrong metric.** If `revenue` and `gross_revenue` both exist, the name alone may not be enough. Write descriptions that say what is included and what isn't.
 - **Not every layer writes the SQL itself.** As of December 2026, Snowflake's documentation says that Cortex Agents read the semantic view and generate SQL against the physical tables directly. There, the definitions guide the agent but don't replace its SQL.
-- **Definitions don't move easily between tools.** Each tool has its own format. [Apache Ossie](https://ossie.apache.org/), formerly Open Semantic Interchange, is a shared format still in the Apache Incubator, and dbt 1.12 [reads only versions 0.1.0 and 0.1.1](https://docs.getdbt.com/docs/build/ossie-semantic-models) of it.
+- **Definitions don't move easily between tools.** Each tool has its own format. [Apache Ossie]({filename}/tech-notes/2026-12-19-apache-ossie.md), formerly Open Semantic Interchange, is a shared format that aims to fix this, but it is still young and tools support different versions of it.
 
 ## When is it worth it?
 
