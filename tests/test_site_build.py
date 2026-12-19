@@ -1,6 +1,7 @@
 """The strict build. It needs Stork, which CI installs only in the build job."""
 
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -14,8 +15,8 @@ POST = """---
 Title: A Post
 Date: {date}
 Category: Python
-Tags: python
-Slug: a-post
+Tags: {tags}
+Slug: {slug}
 Status: published
 ---
 
@@ -36,18 +37,33 @@ def build(content, output):
     )
 
 
+def make_content(tmp_path):
+    """An empty content folder that has the real pages and images."""
+    content = tmp_path / "content"
+    for name in ("articles", "tech-notes", "study-notes"):
+        (content / name).mkdir(parents=True)
+    for name in ("code", "data", "images", "pages", "theme"):
+        (content / name).symlink_to(ROOT / "content" / name)
+    return content
+
+
+def write_post(folder, slug, tags="python", body="Some text.", date="2025-01-01 07:00"):
+    text = POST.format(date=date, tags=tags, slug=slug, body=body)
+    (folder / f"2025-01-01-{slug}.md").write_text(text, encoding="utf-8")
+
+
+def listed_posts(page):
+    """The slugs that start with `in-` among the links of a page."""
+    return set(re.findall(r'href="/(in-[a-z-]+)\.html"', page.read_text("utf-8")))
+
+
 @pytest.fixture
 def build_post(tmp_path):
     """Build a small site that has one post and the real pages and images."""
 
     def run(body="Some text.", date="2025-01-01 07:00"):
-        content = tmp_path / "content"
-        (content / "articles").mkdir(parents=True)
-        (content / "tech-notes").mkdir()
-        for name in ("code", "data", "images", "pages", "theme"):
-            (content / name).symlink_to(ROOT / "content" / name)
-        post = content / "articles" / "2025-01-01-a-post.md"
-        post.write_text(POST.format(date=date, body=body), encoding="utf-8")
+        content = make_content(tmp_path)
+        write_post(content / "articles", "a-post", body=body, date=date)
         return build(content, tmp_path / "output")
 
     return run
@@ -77,6 +93,21 @@ def test_valid_post_builds(build_post, tmp_path):
 )
 def test_missing_file_fails_the_build(build_post, body):
     assert build_post(body=body).returncode != 0
+
+
+def test_each_kind_of_post_is_listed_only_on_its_own_tab(tmp_path):
+    content, output = make_content(tmp_path), tmp_path / "output"
+    write_post(content / "articles", "in-articles")
+    write_post(content / "tech-notes", "in-tech-notes", tags="python, tech-notes")
+    write_post(content / "study-notes", "in-study-notes", tags="python, study-notes")
+
+    result = build(content, output)
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert listed_posts(output / "archives.html") == {"in-articles"}
+    assert listed_posts(output / "tech-notes.html") == {"in-tech-notes"}
+    assert listed_posts(output / "study-notes.html") == {"in-study-notes"}
+    assert listed_posts(output / "index.html") == {"in-articles", "in-tech-notes"}
 
 
 def test_invalid_date_fails_the_build(build_post):

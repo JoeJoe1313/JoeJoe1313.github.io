@@ -9,12 +9,13 @@ Guidance for Claude Code (claude.ai/code) when working in this repository.
 `https://joejoe1313.github.io`. There is no server or database. The topics are mathematics,
 machine learning, and computer science.
 
-There are two kinds of posts, plus standalone pages:
+There are three kinds of posts, plus standalone pages:
 
 | Kind | Folder | What it is |
 | --- | --- | --- |
 | Article | `content/articles/` | Long-form post: derivations, experiments, walkthroughs |
 | Tech note | `content/tech-notes/` | Short explanation of one concept, tagged `tech-notes` |
+| Study note | `content/study-notes/` | Like a tech note, but part of a series from a study guide, tagged `study-notes` |
 | Page | `content/pages/` | `about` and `interests` |
 
 ## Project structure
@@ -26,17 +27,18 @@ There are two kinds of posts, plus standalone pages:
 ├── .claude/rules/          Path-scoped rules, loaded when matching files are touched
 │   ├── posts.md              for all posts
 │   ├── articles.md           for content/articles/
-│   ├── tech-notes.md         for content/tech-notes/
+│   ├── tech-notes.md         for content/tech-notes/ and content/study-notes/
 │   ├── python.md             for Python code and dependencies
 │   └── testing.md            for code, tests, and CI
 ├── .claude/skills/         Project skills, invoked as /<name>
-│   └── domain-notes/         A study-guide Claude Doc becomes a series of tech notes
+│   └── domain-notes/         A study-guide Claude Doc becomes a series of study notes
 ├── .github/workflows/
 │   ├── main.yml              Lint, test, build, and deploy to GitHub Pages
 │   └── update-game.yml       Daily refresh of game.gif
 ├── content/                Everything that gets published
 │   ├── articles/             YYYY-MM-DD-<slug>.md
 │   ├── tech-notes/           YYYY-MM-DD-<slug>.md
+│   ├── study-notes/          YYYY-MM-DD-<slug>.md
 │   ├── pages/                about.md, interests.md
 │   ├── images/<date-slug>/   Images for one post (books/ holds book covers)
 │   ├── code/<date-slug>/     Code and notebooks for one post
@@ -107,9 +109,9 @@ file is opened. **Before creating a new post, read them yourself**, since there 
 
 | File | Covers | Applies to |
 | --- | --- | --- |
-| `.claude/rules/posts.md` | Front matter, links, math, writing, figures, checks | Articles and tech notes |
+| `.claude/rules/posts.md` | Front matter, links, math, writing, figures, checks | All posts |
 | `.claude/rules/articles.md` | Kinds, structure, voice, mathematics, code, references | `content/articles/` |
-| `.claude/rules/tech-notes.md` | Structure and voice of short notes | `content/tech-notes/` |
+| `.claude/rules/tech-notes.md` | Structure and voice of short notes | `content/tech-notes/`, `content/study-notes/` |
 | `.claude/rules/python.md` | Environment, dependencies, formatting | Python code, `pyproject.toml`, `Makefile` |
 | `.claude/rules/testing.md` | When to test, what type, and how | Code, tests, `Makefile`, `main.yml` |
 
@@ -118,11 +120,12 @@ what every task needs: the structure, the build, deployment, plugins, and theme.
 
 How content is processed:
 
-- Pelican reads posts from `content/articles/` and `content/tech-notes/` (`ARTICLE_PATHS`) and pages
-  from `content/pages/`. Everything is written to a flat `{slug}.html`.
+- Pelican reads posts from `content/articles/`, `content/tech-notes/`, and `content/study-notes/`
+  (`ARTICLE_PATHS`) and pages from `content/pages/`. Everything is written to a flat `{slug}.html`.
 - `STATIC_PATHS` controls which folders are copied: `images`, `code`, and `theme/images`.
-- The theme lists tech notes separately, by their `tech-notes` tag.
-- In the Articles and Tech Notes listings, a series with two or more posts there is one entry, at
+- The theme lists tech notes and study notes on their own tabs, by their `tech-notes` or `study-notes`
+  tag. A post with neither tag is an article. The homepage shows recent articles and tech notes only.
+- In the Articles, Tech Notes, and Study Notes listings, a series with two or more posts there is one entry, at
   the date of its newest part, and opens to its parts in reading order. The `series_entries` filter
   in `plugins/series/` does the grouping.
 
@@ -147,8 +150,8 @@ Plugins live in `plugins/` and do nothing until listed in `PLUGINS` in `pelicanc
 ## Theme
 
 `themes/elegant/` is set by `THEME`. `templates/base.html` is the layout, and
-`templates/_includes/` holds the shared parts. `tech_notes.html` is the tech notes listing, rendered
-through `DIRECT_TEMPLATES`.
+`templates/_includes/` holds the shared parts. `tech_notes.html` and `study_notes.html` are
+the listings of the two kinds of notes, rendered through `DIRECT_TEMPLATES`.
 
 ## Deployment
 

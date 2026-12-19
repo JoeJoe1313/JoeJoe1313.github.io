@@ -2,11 +2,12 @@
 paths:
   - "content/articles/**/*.md"
   - "content/tech-notes/**/*.md"
+  - "content/study-notes/**/*.md"
 ---
 
 # Rules for all posts
 
-> Shared by articles and tech notes. What differs is in `.claude/rules/articles.md` and
+> Shared by articles, tech notes, and study notes. What differs is in `.claude/rules/articles.md` and
 > `.claude/rules/tech-notes.md`. Builds, deployment, plugins, and theme are in `CLAUDE.md`. Each rule
 > lives in one file only. Paths are from the repository root.
 

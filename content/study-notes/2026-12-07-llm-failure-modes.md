@@ -2,7 +2,7 @@
 Title: LLM Failure Modes
 Date: 2026-12-07 20:00
 Category: Computer Science
-Tags: cs, ai, llm, testing, tech-notes
+Tags: cs, ai, llm, testing, study-notes
 Slug: llm-failure-modes
 Status: published
 Series: CCDV-F Domain 4: Eval, Testing, and Debugging
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 4: Eval, Testing, and Debugging
 
 **A failure mode is a recognizable way an LLM's output goes wrong, such as hallucination, refusal, or under-acting, and naming the mode tells you which fix to try first.** See Anthropic's guides to [reducing hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations), [increasing output consistency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency), and [stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons).
 
-The examples continue the support desk from [Code Graders vs. Model Graders]({filename}/tech-notes/2026-12-07-code-graders-vs-model-graders.md), where Claude Opus 5.5 writes replies to tickets and streams them into the chat. API behavior is as of December 2026.
+The examples continue the support desk from [Code Graders vs. Model Graders]({filename}/study-notes/2026-12-07-code-graders-vs-model-graders.md), where Claude Opus 5.5 writes replies to tickets and streams them into the chat. API behavior is as of December 2026.
 
 ## Why not start with the prompt?
 
@@ -30,7 +30,7 @@ Only if both answers are yes did the output itself go wrong.
 
 ## How do I find the layer that failed?
 
-Ask the two questions of the logs. For each reply, the desk logs what [Agent Traces]({filename}/tech-notes/2026-12-07-agent-traces.md) describes, including the status, `stop_reason`, `stop_details`, the IDs of the documents put in the request (`context`), and the names of the tools Claude called (`tool_calls`). `triage` checks them in order:
+Ask the two questions of the logs. For each reply, the desk logs what [Agent Traces]({filename}/study-notes/2026-12-07-agent-traces.md) describes, including the status, `stop_reason`, `stop_details`, the IDs of the documents put in the request (`context`), and the names of the tools Claude called (`tool_calls`). `triage` checks them in order:
 
 ```python
 POLICY_ID = "returns-policy-v3"
@@ -73,7 +73,7 @@ TKT-2075  model: read the reply
 
 Only the last two are about the model's output:
 
-- **`TKT-2049`**: the stream broke before the event that carries the stop reason. [Streaming Responses]({filename}/tech-notes/2026-12-07-streaming-responses.md) shows how to detect and resume it.
+- **`TKT-2049`**: the stream broke before the event that carries the stop reason. [Streaming Responses]({filename}/study-notes/2026-12-07-streaming-responses.md) shows how to detect and resume it.
 - **`TKT-2051`**: the reply hit `max_tokens`. On Claude Opus 5.5, `max_tokens` is "a hard limit on total output (thinking plus response text)", per the [effort docs](https://platform.claude.com/docs/en/build-with-claude/effort). Raise it, or lower the effort.
 - **`TKT-2056`**: a prompt change had asked for a `<thinking>` section in the reply. The [refusals docs](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) list that as a cause of `reasoning_extraction` refusals, and say to "change the prompt rather than retry the request".
 - **`TKT-2063`**: retrieval returned the shipping FAQ instead of the returns policy. The fix is in retrieval.
@@ -97,14 +97,14 @@ The fixes come from Anthropic's docs:
 
 - **Hallucination.** The guide's first technique is to "explicitly give Claude permission to admit uncertainty". It also suggests restricting Claude to the provided documents and having it support each claim with a quote.
 - **Refusal.** A refused request "usually" succeeds on another Claude model, and "re-sending a refused request to the same model usually earns another refusal" ([refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)).
-- **Under-acting.** The [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) says current models "benefit from explicit direction to use specific tools", and the effort docs say "lower effort also means fewer and terser tool calls". Claude Opus 5.5 defaults to `medium` effort. When a step must always happen, [Workflows vs. Agents]({filename}/tech-notes/2026-12-07-workflows-vs-agents.md) shows how to put it in code.
+- **Under-acting.** The [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) says current models "benefit from explicit direction to use specific tools", and the effort docs say "lower effort also means fewer and terser tool calls". Claude Opus 5.5 defaults to `medium` effort. When a step must always happen, [Workflows vs. Agents]({filename}/study-notes/2026-12-07-workflows-vs-agents.md) shows how to put it in code.
 - **Context loss.** Anthropic's [context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) post calls it *context rot*: "as the number of tokens in the context window increases, the model's ability to accurately recall information from that context decreases". Agent Traces covers clearing old tool results and compaction.
 - **Format drift.** [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) "guarantee schema compliance in most cases". The exceptions are a refusal, a reply cut off by `max_tokens`, and the capitalization of enum values.
 - **Inconsistency.** The consistency guide's techniques include precise output formats and examples, which it calls "more effective than abstract instructions".
 
 ## How do I know a fix worked?
 
-Change one thing, then rerun the failing ticket several times, because one good run proves little when outputs vary. Then rerun the whole eval, since a prompt change can move a failure to other tickets, and add the ticket as a case, so the [eval gate]({filename}/tech-notes/2026-12-07-versioning-prompts-and-models.md) catches it if it comes back.
+Change one thing, then rerun the failing ticket several times, because one good run proves little when outputs vary. Then rerun the whole eval, since a prompt change can move a failure to other tickets, and add the ticket as a case, so the [eval gate]({filename}/study-notes/2026-12-07-versioning-prompts-and-models.md) catches it if it comes back.
 
 For a behavior that must hold every time, count runs that all pass. If each run passes with probability $p$, independently, then over $k$ runs:
 

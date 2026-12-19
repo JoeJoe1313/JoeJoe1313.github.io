@@ -2,7 +2,7 @@
 Title: Grounding with Citations
 Date: 2026-12-08 00:15
 Category: Computer Science
-Tags: cs, ai, llm, api, tech-notes
+Tags: cs, ai, llm, api, study-notes
 Slug: grounding-with-citations
 Status: published
 Series: CCDV-F Domain 6: Prompt and Context Engineering
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 6: Prompt and Context Engineering
 
 **Grounding makes Claude answer only from documents that you supply, and the Claude API's citations feature returns, with each claim, the exact passage of those documents that supports it.** See [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) and [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) in the Claude docs.
 
-The examples continue the expense assistant from [Full Context vs. Retrieval]({filename}/tech-notes/2026-12-08-full-context-vs-retrieval.md), with Claude Opus 5.5 and the Python SDK `anthropic` 2.18.0.
+The examples continue the expense assistant from [Full Context vs. Retrieval]({filename}/study-notes/2026-12-08-full-context-vs-retrieval.md), with Claude Opus 5.5 and the Python SDK `anthropic` 2.18.0.
 
 ## What problem does it solve?
 
@@ -123,16 +123,16 @@ A document citation also has `document_index`, which counts the documents in the
 
 ## Can I get JSON with citations?
 
-Not in one request. If a request enables citations and also sets `output_config.format` for [structured outputs]({filename}/tech-notes/2026-12-08-structured-outputs.md), the API returns a 400 error, because citations need to interleave with the text. The citations docs suggest asking for one line per field, in the form `field: value`, and parsing the lines in code. Then check that each field has a value and at least one citation, because the API guarantees neither. The other way is two requests: a cited answer first, then a structured extraction from it.
+Not in one request. If a request enables citations and also sets `output_config.format` for [structured outputs]({filename}/study-notes/2026-12-08-structured-outputs.md), the API returns a 400 error, because citations need to interleave with the text. The citations docs suggest asking for one line per field, in the form `field: value`, and parsing the lines in code. Then check that each field has a value and at least one citation, because the API guarantees neither. The other way is two requests: a cited answer first, then a structured extraction from it.
 
 ## What should I watch out for?
 
-- **A citation shows where a passage is, not that it supports the claim.** Claude can cite a real sentence that says something else. In your evals, check each cited claim against its `cited_text`, with a string match or a model grader, as in [Code Graders vs. Model Graders]({filename}/tech-notes/2026-12-07-code-graders-vs-model-graders.md).
+- **A citation shows where a passage is, not that it supports the claim.** Claude can cite a real sentence that says something else. In your evals, check each cited claim against its `cited_text`, with a string match or a model grader, as in [Code Graders vs. Model Graders]({filename}/study-notes/2026-12-07-code-graders-vs-model-graders.md).
 - **An eval with only answerable questions can't catch guessing.** Add questions whose answers are deliberately missing from the documents, like the e-scooter ride, and measure how often Claude says so.
 - **A prompt that asks for JSON only suppresses citations.** The request succeeds, but the docs warn that the reply may contain few or no citations. Ask for prose or `field: value` lines instead.
 - **One request, one setting.** A request can't mix documents with citations on and off, and all its search results must use the same setting too.
 - **Only text in the document body is cited.** Claude can't cite images, including images in PDFs, or the `title` and `context` fields.
-- **Streamed citations arrive as separate events.** In a [stream]({filename}/tech-notes/2026-12-07-streaming-responses.md), each `citations_delta` event adds one citation to the current text block. Collect them before you show the sources.
+- **Streamed citations arrive as separate events.** In a [stream]({filename}/study-notes/2026-12-07-streaming-responses.md), each `citations_delta` event adds one citation to the current text block. Collect them before you show the sources.
 
 ## When is it worth it?
 

@@ -2,7 +2,7 @@
 Title: Streaming Responses
 Date: 2026-12-07 11:00
 Category: Computer Science
-Tags: cs, ai, llm, api, tech-notes
+Tags: cs, ai, llm, api, study-notes
 Slug: streaming-responses
 Status: published
 Series: CCDV-F Domain 2: Applications and Integration
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 2: Applications and Integration
 
 **Streaming sends a Claude API response as a series of server-sent events while Claude writes it, so your app can show the first words long before the last one exists.** See [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) in the Claude docs.
 
-The examples continue the support desk from [Realtime vs. Batch Requests]({filename}/tech-notes/2026-12-07-realtime-vs-batch-requests.md), with Claude Opus 5.5 and the Python SDK `anthropic` 2.17.0.
+The examples continue the support desk from [Realtime vs. Batch Requests]({filename}/study-notes/2026-12-07-realtime-vs-batch-requests.md), with Claude Opus 5.5 and the Python SDK `anthropic` 2.17.0.
 
 ## What problem does streaming solve?
 
@@ -105,7 +105,7 @@ In three ways, and only the first is retried for you ([Handle an error in a stre
 - **With an error event.** Once the stream has started, the API has already answered with status 200, so it sends a failure as an `error` event, such as `overloaded_error`. The SDK raises `APIStatusError` and doesn't retry.
 - **With a dropped connection.** No event arrives. In `anthropic` 2.17.0, the SDK raises `APIConnectionError`, and doesn't retry either.
 
-The offline runs showed all three. In the last two cases, the customer has already seen part of the reply. [API Errors and Retries]({filename}/tech-notes/2026-12-07-api-errors-and-retries.md) shows how to keep that text and ask Claude to continue from it.
+The offline runs showed all three. In the last two cases, the customer has already seen part of the reply. [API Errors and Retries]({filename}/study-notes/2026-12-07-api-errors-and-retries.md) shows how to keep that text and ask Claude to continue from it.
 
 ## What should I watch out for?
 

@@ -2,7 +2,7 @@
 Title: Versioning Prompts and Models
 Date: 2026-12-07 14:00
 Category: Computer Science
-Tags: cs, ai, llm, api, tech-notes
+Tags: cs, ai, llm, api, study-notes
 Slug: versioning-prompts-and-models
 Status: published
 Series: CCDV-F Domain 2: Applications and Integration
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 2: Applications and Integration
 
 **Versioning prompts and models means keeping everything that shapes Claude's output, the model ID, the prompt, and settings such as effort, in files under version control, so that every environment runs the same thing and every change passes review and an eval first.** See [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) and the [models overview](https://platform.claude.com/docs/en/models/overview) in the Claude docs.
 
-The examples continue the support desk from [Realtime vs. Batch Requests]({filename}/tech-notes/2026-12-07-realtime-vs-batch-requests.md), with Claude Opus 5.5 and the Python SDK `anthropic` 2.17.0. They rewrite its `label_params` to read a config file.
+The examples continue the support desk from [Realtime vs. Batch Requests]({filename}/study-notes/2026-12-07-realtime-vs-batch-requests.md), with Claude Opus 5.5 and the Python SDK `anthropic` 2.17.0. They rewrite its `label_params` to read a config file.
 
 ## What problem does it solve?
 
@@ -127,7 +127,7 @@ delivery  1.00  baseline 1.00
 other     0.80  baseline 0.80
 ```
 
-When a change improves a label on purpose, update `baseline.json` in the same pull request, so the reviewer sees the new numbers. For thousands of cases, send them as a [batch]({filename}/tech-notes/2026-12-07-realtime-vs-batch-requests.md) at half price, since nobody waits for the result.
+When a change improves a label on purpose, update `baseline.json` in the same pull request, so the reviewer sees the new numbers. For thousands of cases, send them as a [batch]({filename}/study-notes/2026-12-07-realtime-vs-batch-requests.md) at half price, since nobody waits for the result.
 
 <figure style="margin: 1.5rem auto; max-width: 760px">
 <img src="{static}/images/2026-12-07-versioning-prompts-and-models/one_config_every_environment.svg" width="760" height="300" class="zoomable" style="display: block; margin: 0 auto" alt="A pull request that changes config/labeler.toml goes to the eval gate, which compares each label's accuracy with the baseline and blocks the merge if any label drops. After the merge, the one config file, with the model, effort, max_tokens, and prompt, is read by development, staging, and production alike. Each environment has only its own API key and workspace.">

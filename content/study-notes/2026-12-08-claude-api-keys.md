@@ -2,7 +2,7 @@
 Title: Claude API Keys
 Date: 2026-12-08 09:00
 Category: Computer Science
-Tags: cs, ai, llm, api, tech-notes
+Tags: cs, ai, llm, api, study-notes
 Slug: claude-api-keys
 Status: published
 Series: CCDV-F Domain 7: Security and Safety
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 7: Security and Safety
 
 **A Claude API key is a secret that lets whoever holds it call Claude, or manage your organization, at your expense, so it belongs only on machines you control, and you should be able to shut it off within minutes when it leaks.** See [Developer API keys](https://platform.claude.com/docs/en/manage-claude/api-keys) and [Admin API keys and tokens](https://platform.claude.com/docs/en/manage-claude/admin-api-keys) in the Claude docs.
 
-The examples continue the inbox assistant from [Layered Defenses Against Prompt Injection]({filename}/tech-notes/2026-12-08-prompt-injection-defenses.md), with the Python SDK `anthropic` 2.18.0.
+The examples continue the inbox assistant from [Layered Defenses Against Prompt Injection]({filename}/study-notes/2026-12-08-prompt-injection-defenses.md), with the Python SDK `anthropic` 2.18.0.
 
 ## What problem does it solve?
 
@@ -32,11 +32,11 @@ On your backend, which the front end calls (**Figure 1**). The backend is also w
 <figcaption style="text-align: center; font-size: 0.9em; color: #5f5e5a"><strong>Figure 1.</strong> The browser never holds a key, and the two kinds of key never sit in the same place. A leaked Developer API key can run up a bill; a leaked Admin API key can change who has access.</figcaption>
 </figure>
 
-The SDK reads the key from `ANTHROPIC_API_KEY`, so load it into the environment from a secrets manager. The docs say to keep keys "out of source control, client-side code, and prompts". If an agent works in the same repository, keep the key out of the files it can read too: [Claude Code Permissions]({filename}/tech-notes/2026-12-07-claude-code-permissions.md) shows deny rules for `.env`.
+The SDK reads the key from `ANTHROPIC_API_KEY`, so load it into the environment from a secrets manager. The docs say to keep keys "out of source control, client-side code, and prompts". If an agent works in the same repository, keep the key out of the files it can read too: [Claude Code Permissions]({filename}/study-notes/2026-12-07-claude-code-permissions.md) shows deny rules for `.env`.
 
 Some setups need no long-lived key at all. On your own computer, `ant auth login` gives the SDK a short-lived token. On a server or in CI with an identity provider, [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) does the same. An iOS or macOS app can use App Attest to call Claude "with no key inside the app" ([Authentication](https://platform.claude.com/docs/en/manage-claude/authentication)).
 
-Give each environment its own [workspace](https://platform.claude.com/docs/en/manage-claude/workspaces) and key, with lower limits outside production, as [Versioning Prompts and Models]({filename}/tech-notes/2026-12-07-versioning-prompts-and-models.md) describes. A leaked dev key then reaches only the dev workspace.
+Give each environment its own [workspace](https://platform.claude.com/docs/en/manage-claude/workspaces) and key, with lower limits outside production, as [Versioning Prompts and Models]({filename}/study-notes/2026-12-07-versioning-prompts-and-models.md) describes. A leaked dev key then reaches only the dev workspace.
 
 ## Which key is which?
 

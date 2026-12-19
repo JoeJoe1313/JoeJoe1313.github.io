@@ -2,7 +2,7 @@
 Title: Agent Traces
 Date: 2026-12-07 09:00
 Category: Computer Science
-Tags: cs, ai, llm, agents, tech-notes
+Tags: cs, ai, llm, agents, study-notes
 Slug: agent-traces
 Status: published
 Series: CCDV-F Domain 1: Agents and Workflows
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 1: Agents and Workflows
 
 **An agent trace is the record of one run, turn by turn: which tools Claude called with which inputs, what came back, and why each response stopped.** An agent picks its own path, so when a run fails, the trace is where you see why. Anthropic describes the same problem in [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system): users reported agents "not finding obvious information", and adding full production tracing is what let the team see why.
 
-A *turn* here is one request to Claude and its response. The examples use the invoice agent from [Workflows vs. Agents]({filename}/tech-notes/2026-12-07-workflows-vs-agents.md), with Claude Opus 5.5 and the Python SDK `anthropic` 2.17.0.
+A *turn* here is one request to Claude and its response. The examples use the invoice agent from [Workflows vs. Agents]({filename}/study-notes/2026-12-07-workflows-vs-agents.md), with Claude Opus 5.5 and the Python SDK `anthropic` 2.17.0.
 
 ## What problem does a trace solve?
 

@@ -2,7 +2,7 @@
 Title: Prompt Caching
 Date: 2026-12-07 23:00
 Category: Computer Science
-Tags: cs, ai, llm, api, tech-notes
+Tags: cs, ai, llm, api, study-notes
 Slug: prompt-caching
 Status: published
 Series: CCDV-F Domain 5: Model Selection and Optimization
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 5: Model Selection and Optimization
 
 **Prompt caching lets the Claude API keep the processed start of a prompt, so that later requests beginning with exactly the same content read it at a fraction of the input price instead of paying for it again.** See [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) in the Claude docs.
 
-The examples continue the support desk from [Diagnosing API Costs]({filename}/tech-notes/2026-12-07-diagnosing-api-costs.md), where the reply bot sends the same 25,000-token system prompt, the support rules and the returns policy manual, with each of its 4,000 daily replies. They use Claude Opus 5.5 and the Python SDK `anthropic` 2.18.0. Prices are as of December 2026.
+The examples continue the support desk from [Diagnosing API Costs]({filename}/study-notes/2026-12-07-diagnosing-api-costs.md), where the reply bot sends the same 25,000-token system prompt, the support rules and the returns policy manual, with each of its 4,000 daily replies. They use Claude Opus 5.5 and the Python SDK `anthropic` 2.18.0. Prices are as of December 2026.
 
 ## What problem does it solve?
 
@@ -32,7 +32,7 @@ SYSTEM = [
 ]
 ```
 
-Then pass `system=SYSTEM` in `reply` from [Streaming Responses]({filename}/tech-notes/2026-12-07-streaming-responses.md), and log each reply's usage with `log_usage` from Diagnosing API Costs:
+Then pass `system=SYSTEM` in `reply` from [Streaming Responses]({filename}/study-notes/2026-12-07-streaming-responses.md), and log each reply's usage with `log_usage` from Diagnosing API Costs:
 
 ```python
 import anthropic

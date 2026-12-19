@@ -2,7 +2,7 @@
 Title: Layered Defenses Against Prompt Injection
 Date: 2026-12-08 08:00
 Category: Computer Science
-Tags: cs, ai, llm, agents, tech-notes
+Tags: cs, ai, llm, agents, study-notes
 Slug: prompt-injection-defenses
 Status: published
 Series: CCDV-F Domain 7: Security and Safety
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 7: Security and Safety
 
 **A layered defense against prompt injection combines several independent controls, some that help Claude recognize untrusted content and some in code that hold even when Claude is fooled, so that an attack has to get past all of them.** The layers here follow Anthropic's advice on indirect injection in [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks).
 
-The examples continue the inbox assistant from [Direct vs. Indirect Prompt Injection]({filename}/tech-notes/2026-12-08-direct-vs-indirect-prompt-injection.md), with Claude Opus 5.5 as the assistant, Claude Haiku 5.5 as the screen, and the Python SDK `anthropic` 2.18.0.
+The examples continue the inbox assistant from [Direct vs. Indirect Prompt Injection]({filename}/study-notes/2026-12-08-direct-vs-indirect-prompt-injection.md), with Claude Opus 5.5 as the assistant, Claude Haiku 5.5 as the screen, and the Python SDK `anthropic` 2.18.0.
 
 ## What problem does it solve?
 
@@ -107,7 +107,7 @@ If the screen in the next section fires, Claude gets the sender but not the text
 
 ## How do I screen what the tools return?
 
-Before Claude sees an email, a small model checks it for instructions. The prompt and the schema follow Anthropic's example, and [structured outputs]({filename}/tech-notes/2026-12-08-structured-outputs.md) make the verdict a value your code can branch on:
+Before Claude sees an email, a small model checks it for instructions. The prompt and the schema follow Anthropic's example, and [structured outputs]({filename}/study-notes/2026-12-08-structured-outputs.md) make the verdict a value your code can branch on:
 
 ```python
 SCREEN_PROMPT = """A tool returned this content to an AI assistant:
@@ -164,7 +164,7 @@ def send_email(to: str, subject: str, body: str, attachments: list) -> str:
     return f"Sent to {address}."
 ```
 
-The approval screen should show exactly what would happen: the recipient, the subject, the body, and every attachment. Run both tools in an ordinary tool loop, with `SYSTEM` as the system prompt, such as the one in [Workflows vs. Agents]({filename}/tech-notes/2026-12-07-workflows-vs-agents.md).
+The approval screen should show exactly what would happen: the recipient, the subject, the body, and every attachment. Run both tools in an ordinary tool loop, with `SYSTEM` as the system prompt, such as the one in [Workflows vs. Agents]({filename}/study-notes/2026-12-07-workflows-vs-agents.md).
 
 ## What happens to email m-2207?
 

@@ -2,7 +2,7 @@
 Title: Structured Outputs
 Date: 2026-12-08 00:30
 Category: Computer Science
-Tags: cs, ai, llm, api, tech-notes
+Tags: cs, ai, llm, api, study-notes
 Slug: structured-outputs
 Status: published
 Series: CCDV-F Domain 6: Prompt and Context Engineering
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 6: Prompt and Context Engineering
 
 **Structured outputs constrain Claude's reply to a JSON schema that you supply, so the reply parses and has the fields and types your code expects, and strict tool use does the same for the arguments of a tool call.** See [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) in the Claude docs.
 
-The examples continue the expense assistant from [Grounding with Citations]({filename}/tech-notes/2026-12-08-grounding-with-citations.md), with Claude Opus 5.5, the Python SDK `anthropic` 2.18.0, and Pydantic 2.14.4.
+The examples continue the expense assistant from [Grounding with Citations]({filename}/study-notes/2026-12-08-grounding-with-citations.md), with Claude Opus 5.5, the Python SDK `anthropic` 2.18.0, and Pydantic 2.14.4.
 
 ## What problem does it solve?
 
@@ -123,9 +123,9 @@ Both share the schema limits, counted across all strict schemas in a request: at
 
 - **`parse()` raises before you can read the stop reason.** The SDK's shortcut, `client.messages.parse(output_format=Receipt)`, validates while it parses. In the offline run it raised a Pydantic `ValidationError` for both a refusal and a cut-off reply, so the code never saw `stop_reason`. Use `create` with `output_config`, as above, when you need to tell the cases apart.
 - **A required field with no way out invites invention.** If `date` couldn't be `null`, a receipt without a date would still get one. Allow `null`, or add a status field, for every value that can be missing.
-- **Citations and structured outputs don't mix.** A request with both returns a 400 error. [Grounding with Citations]({filename}/tech-notes/2026-12-08-grounding-with-citations.md) describes the line-per-field alternative.
+- **Citations and structured outputs don't mix.** A request with both returns a 400 error. [Grounding with Citations]({filename}/study-notes/2026-12-08-grounding-with-citations.md) describes the line-per-field alternative.
 - **Asking for reasoning in a field can cause a refusal.** The docs warn that a property for the model's step-by-step reasoning can trigger a `reasoning_extraction` refusal. Ask for a short explanation instead.
-- **The first request with a new schema is slower.** The API compiles the grammar and caches it for 24 hours from its last use. Changing the schema's structure compiles it again, and changing `output_config.format` also invalidates the [prompt cache]({filename}/tech-notes/2026-12-07-prompt-caching.md) for that conversation.
+- **The first request with a new schema is slower.** The API compiles the grammar and caches it for 24 hours from its last use. Changing the schema's structure compiles it again, and changing `output_config.format` also invalidates the [prompt cache]({filename}/study-notes/2026-12-07-prompt-caching.md) for that conversation.
 - **Required fields come first.** The reply lists required properties before optional ones, each in schema order. Make every field required if the order matters.
 
 ## Which should I use?

@@ -1,11 +1,12 @@
 ---
 paths:
   - "content/tech-notes/**/*.md"
+  - "content/study-notes/**/*.md"
 ---
 
 # Tech note rules
 
-> Only what is specific to tech notes. Front matter, math, figures, writing, and checks are in
+> Only what is specific to tech notes and study notes. Front matter, math, figures, writing, and checks are in
 > `.claude/rules/posts.md`. The reference note is `content/tech-notes/2026-12-01-git-worktrees.md`.
 > Paths are from the repository root.
 
@@ -16,6 +17,10 @@ tutorials, and opinion pieces belong in `content/articles/`.
 
 `Category` is `Computer Science`, and `Tags` must include `tech-notes`. The theme uses that tag to
 separate notes from articles.
+
+A **study note** follows the same rules, with three differences: it is in `content/study-notes/`, its
+tag is `study-notes` instead of `tech-notes`, and it always has a `Series`, named after the study guide
+it comes from. Never use both tags, or the note is listed on both tabs.
 
 ## Structure
 

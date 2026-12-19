@@ -2,7 +2,7 @@
 Title: Bloat and Drift in Long Agent Sessions
 Date: 2026-12-08 00:45
 Category: Computer Science
-Tags: cs, ai, llm, agents, tech-notes
+Tags: cs, ai, llm, agents, study-notes
 Slug: bloat-and-drift
 Status: published
 Series: CCDV-F Domain 6: Prompt and Context Engineering
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 6: Prompt and Context Engineering
 
 **In a long agent session, *bloat* is a context window filling up with material the agent no longer needs, mostly old tool results, and *drift* is the agent losing hold of a rule or decision from early in the session; both make the agent worse as the session goes on, and they need different fixes.** See [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) and [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) in the Claude docs.
 
-The examples continue the expense assistant from [Structured Outputs]({filename}/tech-notes/2026-12-08-structured-outputs.md), with Claude Opus 5.5 and the Python SDK `anthropic` 2.18.0. Context editing and compaction are in beta as of December 2026.
+The examples continue the expense assistant from [Structured Outputs]({filename}/study-notes/2026-12-08-structured-outputs.md), with Claude Opus 5.5 and the Python SDK `anthropic` 2.18.0. Context editing and compaction are in beta as of December 2026.
 
 ## Why tell them apart?
 
@@ -20,7 +20,7 @@ From outside, both look like "the agent got worse over time". The first is bloat
 
 ## How do I tell which one it is?
 
-Read the session's trace, as in [Agent Traces]({filename}/tech-notes/2026-12-07-agent-traces.md). Two numbers settle most cases: the input size of each turn, which is `input_tokens` plus the two cache fields in `usage`, and the first turn where a rule should have applied and didn't.
+Read the session's trace, as in [Agent Traces]({filename}/study-notes/2026-12-07-agent-traces.md). Two numbers settle most cases: the input size of each turn, which is `input_tokens` plus the two cache fields in `usage`, and the first turn where a rule should have applied and didn't.
 
 | What you see | Likely cause | First fix |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ A reply cut off by a full window has `stop_reason` set to `model_context_window_
 
 ## How do I remove old tool results?
 
-Start at the source: `get_receipt` can return the fields that [Structured Outputs]({filename}/tech-notes/2026-12-08-structured-outputs.md) extracts, instead of the receipt's full text. Then let the API clear what's left. With *context editing*, the API replaces the oldest tool results with a placeholder once the input passes a threshold. It edits on the server, before Claude sees the request, and your code keeps the full history.
+Start at the source: `get_receipt` can return the fields that [Structured Outputs]({filename}/study-notes/2026-12-08-structured-outputs.md) extracts, instead of the receipt's full text. Then let the API clear what's left. With *context editing*, the API replaces the oldest tool results with a placeholder once the input passes a threshold. It edits on the server, before Claude sees the request, and your code keeps the full history.
 
 ```python
 import anthropic
@@ -118,7 +118,7 @@ def compact(messages: list) -> list:
 
 ## What about subagents and fresh sessions?
 
-A reading-heavy side task fits a subagent: it reads 40 receipts in its own context window and returns a short summary, so the main agent's context stays small. The context engineering post puts such summaries at 1,000 to 2,000 tokens, and [Skills vs. Subagents]({filename}/tech-notes/2026-12-07-skills-vs-subagents.md) shows the pattern in Claude Code.
+A reading-heavy side task fits a subagent: it reads 40 receipts in its own context window and returns a short summary, so the main agent's context stays small. The context engineering post puts such summaries at 1,000 to 2,000 tokens, and [Skills vs. Subagents]({filename}/study-notes/2026-12-07-skills-vs-subagents.md) shows the pattern in Claude Code.
 
 When the task has changed, or the history is mostly failed attempts, a summary keeps the noise. Start a fresh session with a short handoff note: the goal, the decisions so far, the current state, and the next step. Anthropic's [prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) suggest considering a fresh context window over compaction, because current models are good at recovering state from files.
 

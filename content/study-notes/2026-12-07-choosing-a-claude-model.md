@@ -2,7 +2,7 @@
 Title: Choosing a Claude Model
 Date: 2026-12-07 21:00
 Category: Computer Science
-Tags: cs, ai, llm, api, tech-notes
+Tags: cs, ai, llm, api, study-notes
 Slug: choosing-a-claude-model
 Status: published
 Series: CCDV-F Domain 5: Model Selection and Optimization
@@ -10,11 +10,11 @@ Series: CCDV-F Domain 5: Model Selection and Optimization
 
 **Choosing a Claude model means setting two dials for each task, the model tier and the effort level, and keeping the cheapest pair that still passes your eval.** See [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) and the [models overview](https://platform.claude.com/docs/en/models/overview) in the Claude docs.
 
-The examples continue the support desk from [Versioning Prompts and Models]({filename}/tech-notes/2026-12-07-versioning-prompts-and-models.md), whose labeler reads its model and effort from `config/labeler.toml`. They use the Python SDK `anthropic` 2.18.0. Prices and defaults are as of December 2026.
+The examples continue the support desk from [Versioning Prompts and Models]({filename}/study-notes/2026-12-07-versioning-prompts-and-models.md), whose labeler reads its model and effort from `config/labeler.toml`. They use the Python SDK `anthropic` 2.18.0. Prices and defaults are as of December 2026.
 
 ## What problem does it solve?
 
-The desk labels about 6,000 tickets a day as billing, delivery, damaged, or other. Since [Realtime vs. Batch Requests]({filename}/tech-notes/2026-12-07-realtime-vs-batch-requests.md), it has done this with Claude Opus 5.5 at low effort, the model that also writes the replies. Nobody chose that model for labeling. It was simply the one the team already used.
+The desk labels about 6,000 tickets a day as billing, delivery, damaged, or other. Since [Realtime vs. Batch Requests]({filename}/study-notes/2026-12-07-realtime-vs-batch-requests.md), it has done this with Claude Opus 5.5 at low effort, the model that also writes the replies. Nobody chose that model for labeling. It was simply the one the team already used.
 
 Labeling and replying are different tasks. A label is one word from a fixed list, needed within seconds, and code can check it. A reply is read by a customer and has to follow the returns policy. A model that suits one task is likely to cost too much for the other, or not be good enough. Anthropic's guide to [optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence) puts it in one line: for "high-volume work with outputs you can check", try Claude Haiku 5.5 first.
 
@@ -144,4 +144,4 @@ A reply such as "damaged, and late", or one cut off at `max_tokens`, goes to Opu
 
 Start from the task, not the model. For high-volume work whose output code can check, such as labels, start with Claude Haiku 5.5, sweep its effort, and send failures up a tier. For open-ended work, start with Claude Opus 5.5 at its default effort, where Anthropic suggests most workloads start, and step effort or tier down only where your eval holds. Use Claude Fable 5.2 for demanding reasoning and long-horizon agents, or when Opus 5.5 at higher effort still falls short.
 
-For the support desk, the labeler moves to Haiku 5.5 at medium effort, and the replies stay on Opus 5.5 until an eval shows that a cheaper pair holds. [Diagnosing API Costs]({filename}/tech-notes/2026-12-07-diagnosing-api-costs.md) shows that the replies are where the money goes.
+For the support desk, the labeler moves to Haiku 5.5 at medium effort, and the replies stay on Opus 5.5 until an eval shows that a cheaper pair holds. [Diagnosing API Costs]({filename}/study-notes/2026-12-07-diagnosing-api-costs.md) shows that the replies are where the money goes.

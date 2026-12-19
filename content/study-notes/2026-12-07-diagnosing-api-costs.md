@@ -2,7 +2,7 @@
 Title: Diagnosing API Costs
 Date: 2026-12-07 22:00
 Category: Computer Science
-Tags: cs, ai, llm, api, tech-notes
+Tags: cs, ai, llm, api, study-notes
 Slug: diagnosing-api-costs
 Status: published
 Series: CCDV-F Domain 5: Model Selection and Optimization
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 5: Model Selection and Optimization
 
 **Diagnosing API costs means pricing each part of every response's `usage`, finding the part that dominates the bill, and choosing the lever that cuts that part.** See [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) and Anthropic's guide to [optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence) in the Claude docs.
 
-The examples continue the support desk from [Choosing a Claude Model]({filename}/tech-notes/2026-12-07-choosing-a-claude-model.md), with the Python SDK `anthropic` 2.18.0. Prices are as of December 2026.
+The examples continue the support desk from [Choosing a Claude Model]({filename}/study-notes/2026-12-07-choosing-a-claude-model.md), with the Python SDK `anthropic` 2.18.0. Prices are as of December 2026.
 
 ## What problem does it solve?
 
@@ -99,7 +99,7 @@ Nine dollars in ten pay for the input of the replies. The labeler barely shows, 
 
 ## What is in that input?
 
-A reply's input is the system prompt plus the conversation. Count the system prompt alone with the [token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) endpoint, which is free and takes the same body as a message. `SUPPORT_RULES` is the reply bot's system prompt from [Streaming Responses]({filename}/tech-notes/2026-12-07-streaming-responses.md), which by now holds the full returns policy manual:
+A reply's input is the system prompt plus the conversation. Count the system prompt alone with the [token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) endpoint, which is free and takes the same body as a message. `SUPPORT_RULES` is the reply bot's system prompt from [Streaming Responses]({filename}/study-notes/2026-12-07-streaming-responses.md), which by now holds the full returns policy manual:
 
 ```python
 count = client.messages.count_tokens(
@@ -116,7 +116,7 @@ In this example the API's response is scripted:
 25006
 ```
 
-So about 25,000 of every reply's 26,500 input tokens are the rules and the manual, the same text on every request. Sending it 4,000 times a day at the full input price is the cost driver, and the lever for it is caching: the API keeps the processed prefix, and later requests read it at 0.05 times the input price on Opus 5.5. [Prompt Caching]({filename}/tech-notes/2026-12-07-prompt-caching.md) shows how.
+So about 25,000 of every reply's 26,500 input tokens are the rules and the manual, the same text on every request. Sending it 4,000 times a day at the full input price is the cost driver, and the lever for it is caching: the API keeps the processed prefix, and later requests read it at 0.05 times the input price on Opus 5.5. [Prompt Caching]({filename}/study-notes/2026-12-07-prompt-caching.md) shows how.
 
 <figure style="margin: 1.5rem auto; max-width: 760px">
 <img src="{static}/images/2026-12-07-diagnosing-api-costs/spend_before_and_after.svg" width="760" height="256" class="zoomable" style="display: block; margin: 0 auto" alt="Two bars of the desk's daily spend on one scale. Before caching, $472: the policy manual sent as uncached input costs $400, the conversation $24, and the output $48. After caching the manual, $95: the manual costs $22.40, of which $19.90 is cache reads and $2.50 cache writes, the conversation still costs $24, and the output $48, now the largest part.">
@@ -130,7 +130,7 @@ So about 25,000 of every reply's 26,500 input tokens are the rules and the manua
 | High `input_tokens`, both cache fields 0, the same text in every request | No caching, or a prefix too short to cache, under 512 tokens on current models | Cache the stable prefix |
 | Cache writes on most requests, few reads | Something before the breakpoint changes per request, such as a timestamp, or the gaps outlast the cache | Move what changes after the breakpoint, or use the 1-hour cache |
 | Output dominates | High effort, long answers, or an agent loop that runs too many turns | Lower effort where the eval holds, ask for shorter answers, cap the turns |
-| Many requests nobody waits for, such as a nightly eval | Realtime requests for offline work | [Message Batches]({filename}/tech-notes/2026-12-07-realtime-vs-batch-requests.md), at half price |
+| Many requests nobody waits for, such as a nightly eval | Realtime requests for offline work | [Message Batches]({filename}/study-notes/2026-12-07-realtime-vs-batch-requests.md), at half price |
 | More tokens for the same text after moving from Claude 4.6 or older | The newer tokenizer, which gives about 30% more tokens | Count again with `count_tokens`, and compare cost per task |
 | A cheap request, but an expensive day | Retries after failures or `max_tokens` cut-offs | Divide the cost by completed tasks, not requests |
 
@@ -146,4 +146,4 @@ So about 25,000 of every reply's 26,500 input tokens are the rules and the manua
 
 Before you change any setting to save money. Log usage from the first request, price it by part, and fix the largest part first: repeated input with caching, offline work with batches, output with effort and shorter answers, and the tier last, and only with an eval. Then price the log again, because the largest part moves.
 
-For the desk, the largest part is the policy manual, sent 4,000 times a day, so the next step is [Prompt Caching]({filename}/tech-notes/2026-12-07-prompt-caching.md).
+For the desk, the largest part is the policy manual, sent 4,000 times a day, so the next step is [Prompt Caching]({filename}/study-notes/2026-12-07-prompt-caching.md).

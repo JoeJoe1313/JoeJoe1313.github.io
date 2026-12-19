@@ -14,7 +14,7 @@
                 </summary>
                 <ol class="archive-series-parts">
                     {% for part in entry.series_parts %}
-                    <li itemscope{% if posts_view == 'notes' %} id="{{ part.slug }}-ref"{% endif %}>
+                    <li itemscope{% if posts_view in ('notes', 'study') %} id="{{ part.slug }}-ref"{% endif %}>
                         <span class="archive-series-index">{{ part.series.index }}</span>
                         <a href="{{ SITEURL }}/{{ part.url }}">
                             {{ part.title }}
@@ -29,7 +29,7 @@
             </details>
         </div>
         {% else %}
-        <div itemscope{% if posts_view == 'notes' %} id="{{ entry.slug }}-ref"{% endif %}>
+        <div itemscope{% if posts_view in ('notes', 'study') %} id="{{ entry.slug }}-ref"{% endif %}>
             <a href="{{ SITEURL }}/{{ entry.url }}">
                 {{ entry.title }}
                 {% if entry.subtitle %}

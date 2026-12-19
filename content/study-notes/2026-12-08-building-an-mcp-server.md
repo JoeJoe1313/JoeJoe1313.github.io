@@ -2,7 +2,7 @@
 Title: Building an MCP Server
 Date: 2026-12-08 10:00
 Category: Computer Science
-Tags: cs, ai, llm, mcp, tech-notes
+Tags: cs, ai, llm, mcp, study-notes
 Slug: building-an-mcp-server
 Status: published
 Series: CCDV-F Domain 8: Tools and MCP
@@ -14,7 +14,7 @@ The examples use the Python SDK `mcp` 2.3.0, which supports the 2026-07-28 revis
 
 ## What problem does it solve?
 
-The support assistant from the [earlier notes]({filename}/tech-notes/2026-12-08-designing-tools-for-claude.md) runs on the Claude API, with `orders_get` as a client tool. Now the engineers want the same lookup in Claude Code, to answer "why is ORD-8817 stuck?" while they debug. Copying the tool into each client means one definition per client, kept in step by hand.
+The support assistant from the [earlier notes]({filename}/study-notes/2026-12-08-designing-tools-for-claude.md) runs on the Claude API, with `orders_get` as a client tool. Now the engineers want the same lookup in Claude Code, to answer "why is ORD-8817 stuck?" while they debug. Copying the tool into each client means one definition per client, kept in step by hand.
 
 An MCP server holds the definitions and the code in one place. Every client that speaks MCP lists the server's tools and calls them, and a fix to `orders_get` reaches all of them at once.
 
@@ -32,7 +32,7 @@ In Claude Code, you attach the policy with `@orders:orders://policies/returns` a
 
 ## How do I write one?
 
-The SDK turns decorated functions into primitives. `order_tools` holds `orders_get` and `FixableError` from the [first note]({filename}/tech-notes/2026-12-08-designing-tools-for-claude.md).
+The SDK turns decorated functions into primitives. `order_tools` holds `orders_get` and `FixableError` from the [first note]({filename}/study-notes/2026-12-08-designing-tools-for-claude.md).
 
 ```python
 from mcp.server import MCPServer
@@ -78,10 +78,10 @@ if __name__ == "__main__":
     mcp.run()  # stdio, so never print() to stdout
 ```
 
-- **The docstring becomes the description, and the type hints become the input schema.** Write the docstring as you would any [tool description]({filename}/tech-notes/2026-12-08-designing-tools-for-claude.md#how-do-i-write-the-definitions). The SDK also checks each call's arguments against the type hints: a call without `order_id` came back as an error result.
+- **The docstring becomes the description, and the type hints become the input schema.** Write the docstring as you would any [tool description]({filename}/study-notes/2026-12-08-designing-tools-for-claude.md#how-do-i-write-the-definitions). The SDK also checks each call's arguments against the type hints: a call without `order_id` came back as an error result.
 - **`ToolError` becomes a result with `isError` set.** The client passes it to Claude as a failed call with your message, so the hint about `orders_search` still reaches Claude.
 - **`readOnlyHint` tells clients that the tool changes nothing.** Claude Code runs read-only calls in parallel with other read-only calls, and can repeat one to an HTTP server after a dropped connection. It is a hint from the server, not a guarantee, so the code behind it must not write.
-- **`instructions` reach Claude.** Say what the server is for, which helps most when clients load tools through [tool search]({filename}/tech-notes/2026-12-08-tool-search.md).
+- **`instructions` reach Claude.** Say what the server is for, which helps most when clients load tools through [tool search]({filename}/study-notes/2026-12-08-tool-search.md).
 - **`mcp.run()` uses stdio.** The client starts the server as a subprocess and talks to it over stdin and stdout.
 
 In an offline test, a Python MCP client listed `orders_get`, read the policy, filled in the template, and called the tool. The call for `ORD-8871` returned `isError: true` with this text:
@@ -119,7 +119,7 @@ Everything after `--` is the command that starts the server. The project scope w
 }
 ```
 
-Claude Code names the tool `mcp__orders__orders_get`, which is also the name that [permission rules]({filename}/tech-notes/2026-12-07-claude-code-permissions.md) and [hooks]({filename}/tech-notes/2026-12-05-claude-code-hooks.md) match. In an offline run of Claude Code 2.1.337 against a stand-in for the API, `claude -p` started the server from `.mcp.json`, called `mcp__orders__orders_get`, and passed the server's `instructions` to Claude.
+Claude Code names the tool `mcp__orders__orders_get`, which is also the name that [permission rules]({filename}/study-notes/2026-12-07-claude-code-permissions.md) and [hooks]({filename}/tech-notes/2026-12-05-claude-code-hooks.md) match. In an offline run of Claude Code 2.1.337 against a stand-in for the API, `claude -p` started the server from `.mcp.json`, called `mcp__orders__orders_get`, and passed the server's `instructions` to Claude.
 
 ## stdio or Streamable HTTP?
 
@@ -176,16 +176,16 @@ The `mcp_toolset` entry turns all of the server's tools off and enables `orders_
 
 - **A `print()` in a stdio server breaks it.** The specification says a stdio server must write nothing to stdout except MCP messages. Log with the `logging` module, which writes to stderr by default.
 - **Don't pass the user's token through.** A server that calls other APIs must not forward the token it received. The specification requires a separate token, issued for the upstream API.
-- **Large results hit client limits.** Claude Code warns when an MCP tool's output passes 10,000 tokens, and by default saves anything over 25,000 to a file instead of the conversation. Return pages and filters, as in the [first note]({filename}/tech-notes/2026-12-08-designing-tools-for-claude.md#what-should-a-tool-return).
-- **A repository's `.mcp.json` starts programs.** Interactive Claude Code asks before it uses project servers, but `claude -p` and the Agent SDK load them without asking. See [Claude Code in CI]({filename}/tech-notes/2026-12-07-claude-code-in-ci.md).
+- **Large results hit client limits.** Claude Code warns when an MCP tool's output passes 10,000 tokens, and by default saves anything over 25,000 to a file instead of the conversation. Return pages and filters, as in the [first note]({filename}/study-notes/2026-12-08-designing-tools-for-claude.md#what-should-a-tool-return).
+- **A repository's `.mcp.json` starts programs.** Interactive Claude Code asks before it uses project servers, but `claude -p` and the Agent SDK load them without asking. See [Claude Code in CI]({filename}/study-notes/2026-12-07-claude-code-in-ci.md).
 - **Avoid the deprecated parts of the specification.** The 2026-07-28 revision deprecates the older HTTP+SSE transport, dynamic client registration (in favor of Client ID Metadata Documents), and the roots, sampling, and logging features. They still work for at least 12 months, but new servers shouldn't depend on them.
 
 ## When is an MCP server worth it?
 
 When more than one client needs the same system. For the shop, the support agent and every engineer's Claude Code use the order lookup, so one server with read-only tools pays for itself. The other options fit other cases:
 
-- **A built-in tool** when the capability is generic and Anthropic already runs it, such as web search ([Client Tools vs. Server Tools]({filename}/tech-notes/2026-12-08-client-tools-vs-server-tools.md)).
+- **A built-in tool** when the capability is generic and Anthropic already runs it, such as web search ([Client Tools vs. Server Tools]({filename}/study-notes/2026-12-08-client-tools-vs-server-tools.md)).
 - **A client tool** in your own application when only that application needs it, or when it needs approval logic you control, such as a refund.
-- **A skill** when Claude can already reach the system but doesn't know your procedure, such as the format of a weekly report ([Skills vs. Subagents]({filename}/tech-notes/2026-12-07-skills-vs-subagents.md)). A skill can tell Claude which MCP tools to call and in which order.
+- **A skill** when Claude can already reach the system but doesn't know your procedure, such as the format of a weekly report ([Skills vs. Subagents]({filename}/study-notes/2026-12-07-skills-vs-subagents.md)). A skill can tell Claude which MCP tools to call and in which order.
 
 A rule such as "never touch production" is none of these. It belongs in permission rules or a hook, which enforce it in code.

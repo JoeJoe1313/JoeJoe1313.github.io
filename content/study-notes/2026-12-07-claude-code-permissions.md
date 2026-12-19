@@ -2,7 +2,7 @@
 Title: Claude Code Permissions
 Date: 2026-12-07 15:00
 Category: Computer Science
-Tags: cs, ai, agents, claude-code, tech-notes
+Tags: cs, ai, agents, claude-code, study-notes
 Slug: claude-code-permissions
 Status: published
 Series: CCDV-F Domain 3: Claude Code
@@ -12,7 +12,7 @@ Series: CCDV-F Domain 3: Claude Code
 
 ## What problem do they solve?
 
-The invoice workflow from [Workflows vs. Agents]({filename}/tech-notes/2026-12-07-workflows-vs-agents.md) lives in a Python repository, `billing/`. The function `match_invoice()` in `billing/match.py` checks an invoice against its purchase order, the tests in `tests/test_match.py` run with `pytest`, and `.env` holds the key for the accounting system. The team wants the same three things in every Claude Code session there: run the tests without asking, never push, and never read `.env`.
+The invoice workflow from [Workflows vs. Agents]({filename}/study-notes/2026-12-07-workflows-vs-agents.md) lives in a Python repository, `billing/`. The function `match_invoice()` in `billing/match.py` checks an invoice against its purchase order, the tests in `tests/test_match.py` run with `pytest`, and `.env` holds the key for the accounting system. The team wants the same three things in every Claude Code session there: run the tests without asking, never push, and never read `.env`.
 
 You could write that in `CLAUDE.md`, and Claude would usually follow it. But as [Claude Code Memory]({filename}/tech-notes/2026-12-05-claude-code-memory.md) explains, `CLAUDE.md` is context, not enforcement. Permission rules are different: in the documentation's words, they "are enforced by Claude Code, not by the model". Nothing in a prompt or in `CLAUDE.md` changes them.
 
@@ -83,7 +83,7 @@ don't ask mode.
 
 The `Read(./.env)` rule blocked the Read tool, `cat .env`, and a Write to `.env`, each with its own message, such as `File is covered by a Read deny rule in your permission settings and cannot be written.`
 
-In a `claude -p` run with `--output-format json`, the result lists every denied call in `permission_denials`, which the [next note in this series]({filename}/tech-notes/2026-12-07-claude-code-in-ci.md) uses to check a CI job.
+In a `claude -p` run with `--output-format json`, the result lists every denied call in `permission_denials`, which the [next note in this series]({filename}/study-notes/2026-12-07-claude-code-in-ci.md) uses to check a CI job.
 
 ## What should I watch out for?
 

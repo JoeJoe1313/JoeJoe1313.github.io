@@ -2,7 +2,7 @@
 Title: Designing Tools for Claude
 Date: 2026-12-08 09:15
 Category: Computer Science
-Tags: cs, ai, llm, agents, tech-notes
+Tags: cs, ai, llm, agents, study-notes
 Slug: designing-tools-for-claude
 Status: published
 Series: CCDV-F Domain 8: Tools and MCP
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 8: Tools and MCP
 
 **A tool definition is part of the prompt: Claude picks a tool and its arguments from the names, descriptions, and schemas you write, and then reads whatever the tool returns as context for its next step.** The Claude docs page [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) calls the description "by far the most important factor in tool performance", and Anthropic's [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents) covers the rest of the design.
 
-The examples use the Python SDK `anthropic` 2.18.0 and Claude Opus 5.5. The loop that sends tool results back is the one from [Workflows vs. Agents]({filename}/tech-notes/2026-12-07-workflows-vs-agents.md).
+The examples use the Python SDK `anthropic` 2.18.0 and Claude Opus 5.5. The loop that sends tool results back is the one from [Workflows vs. Agents]({filename}/study-notes/2026-12-07-workflows-vs-agents.md).
 
 ## Why does Claude pick the wrong tool?
 
@@ -89,7 +89,7 @@ Each choice here answers a failure from the first version:
 - **The schema rules out bad calls.** `status` is an `enum`, so Claude can't ask for `"in transit"`, and `email` is required, so no search returns every order in the shop.
 - **`input_examples` show the formats.** Each example must match the schema, and each costs about 100 input tokens, or about 200 with nested objects. Add them for format-sensitive inputs such as dates.
 
-If a malformed argument would be costly, also set `"strict": true` on the tool, which guarantees that every call matches the schema. See [Structured Outputs]({filename}/tech-notes/2026-12-08-structured-outputs.md).
+If a malformed argument would be costly, also set `"strict": true` on the tool, which guarantees that every call matches the schema. See [Structured Outputs]({filename}/study-notes/2026-12-08-structured-outputs.md).
 
 Before you add a tool, check whether an existing one could take a parameter instead. The docs recommend fewer, more capable tools, because overlapping tools are what make the choice ambiguous.
 
@@ -203,12 +203,12 @@ Read the transcript of a failing run before you change anything. Each symptom be
 
 ## What should I watch out for?
 
-- **More tools rarely fix a wrong choice.** Each tool you add is one more to choose from, and the docs report that selection accuracy drops past 30 to 50 tools. Merge or remove overlapping tools first. For a large set, see [Tool Search]({filename}/tech-notes/2026-12-08-tool-search.md).
+- **More tools rarely fix a wrong choice.** Each tool you add is one more to choose from, and the docs report that selection accuracy drops past 30 to 50 tools. Merge or remove overlapping tools first. For a large set, see [Tool Search]({filename}/study-notes/2026-12-08-tool-search.md).
 - **Forcing a tool fails on the newest models.** `tool_choice` set to `any` or `tool` returns a 400 error on Claude Opus 5.5, Sonnet 5.5, Fable 5.2, Fable 5.1, Mythos 5.2, and Mythos 5.1. Use the default `auto` with a clear instruction, `strict: true`, or structured outputs.
 - **A tool result isn't a channel for your rules.** Claude treats instructions inside a tool result as possibly untrusted third-party content, and might ask the user to confirm them. A hint about calling the tool differently is fine. Rules such as "always offer free shipping" belong in the system prompt.
 - **Every `tool_use` needs its `tool_result`.** The API rejects a request in which one is missing, so return failures and timeouts as results with `is_error`, never by skipping them.
-- **A tool with side effects needs a gate in code.** A description that says "ask first" is a request. Put a check in front of anything that refunds, sends, or deletes, as in [Layered Defenses Against Prompt Injection]({filename}/tech-notes/2026-12-08-prompt-injection-defenses.md).
+- **A tool with side effects needs a gate in code.** A description that says "ask first" is a request. Put a check in front of anything that refunds, sends, or deletes, as in [Layered Defenses Against Prompt Injection]({filename}/study-notes/2026-12-08-prompt-injection-defenses.md).
 
 ## Which fix should I try first?
 
-Fix the definitions before anything else, in this order: say when to use each tool and when not to, merge or remove tools that overlap, tighten the schema with enums, required fields, and `strict: true`, and add `input_examples`. Only then add a line about tool use to the system prompt. Shape every result so that it holds only what the next step needs and says what it left out, and make every error say what to do next. A bigger model or a longer tool list is rarely the first fix, and an [eval]({filename}/tech-notes/2026-12-07-code-graders-vs-model-graders.md) on real transcripts tells you whether a change helped.
+Fix the definitions before anything else, in this order: say when to use each tool and when not to, merge or remove tools that overlap, tighten the schema with enums, required fields, and `strict: true`, and add `input_examples`. Only then add a line about tool use to the system prompt. Shape every result so that it holds only what the next step needs and says what it left out, and make every error say what to do next. A bigger model or a longer tool list is rarely the first fix, and an [eval]({filename}/study-notes/2026-12-07-code-graders-vs-model-graders.md) on real transcripts tells you whether a change helped.

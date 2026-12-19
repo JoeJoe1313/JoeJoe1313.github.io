@@ -2,7 +2,7 @@
 Title: Claude Code in CI
 Date: 2026-12-07 16:00
 Category: Computer Science
-Tags: cs, ai, agents, claude-code, tech-notes
+Tags: cs, ai, agents, claude-code, study-notes
 Slug: claude-code-in-ci
 Status: published
 Series: CCDV-F Domain 3: Claude Code
@@ -12,7 +12,7 @@ Series: CCDV-F Domain 3: Claude Code
 
 ## What problem does it solve?
 
-The `billing/` repository from [Claude Code Permissions]({filename}/tech-notes/2026-12-07-claude-code-permissions.md) has a nightly test run. When a test fails, the team wants Claude Code to try a fix before anyone is at work, so that a person only has to review it in the morning. [Agent Runtimes]({filename}/tech-notes/2026-12-07-agent-runtimes.md) showed `claude -p` in a few lines. On a CI runner, four things matter that don't at your terminal:
+The `billing/` repository from [Claude Code Permissions]({filename}/study-notes/2026-12-07-claude-code-permissions.md) has a nightly test run. When a test fails, the team wants Claude Code to try a fix before anyone is at work, so that a person only has to review it in the morning. [Agent Runtimes]({filename}/study-notes/2026-12-07-agent-runtimes.md) showed `claude -p` in a few lines. On a CI runner, four things matter that don't at your terminal:
 
 - **Nobody answers prompts.** A call that needs approval must be decided in advance.
 - **The job needs few powers.** Editing `billing/` and running `pytest` is enough.
@@ -110,7 +110,7 @@ In the scripted run, Claude first tried to change the failing test instead of th
 | <code style="white-space: nowrap">result</code> | Claude's final text |
 | <code style="white-space: nowrap">total_cost_usd</code> | The estimated cost of the run |
 
-With `--max-turns 2`, the same run stopped with `error_max_turns` and `is_error` set to `true`, `claude` exited with status 1, and the check failed. To watch a run as it happens, use `--output-format stream-json --verbose`, which prints every message as a JSON line, as in [Agent Traces]({filename}/tech-notes/2026-12-07-agent-traces.md).
+With `--max-turns 2`, the same run stopped with `error_max_turns` and `is_error` set to `true`, `claude` exited with status 1, and the check failed. To watch a run as it happens, use `--output-format stream-json --verbose`, which prints every message as a JSON line, as in [Agent Traces]({filename}/study-notes/2026-12-07-agent-traces.md).
 
 ## What should I watch out for?
 

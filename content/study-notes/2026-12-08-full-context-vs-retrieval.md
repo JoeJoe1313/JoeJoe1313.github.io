@@ -2,7 +2,7 @@
 Title: Full Context vs. Retrieval
 Date: 2026-12-08 00:00
 Category: Computer Science
-Tags: cs, ai, llm, api, tech-notes
+Tags: cs, ai, llm, api, study-notes
 Slug: full-context-vs-retrieval
 Status: published
 Series: CCDV-F Domain 6: Prompt and Context Engineering
@@ -20,7 +20,7 @@ The two sources call for opposite designs. The policy is small, changes rarely, 
 
 ## What does full context look like?
 
-You put the whole document in the request, before the question, and mark it for [prompt caching]({filename}/tech-notes/2026-12-07-prompt-caching.md). Later requests that start with the same tools and document then read it from the cache instead of paying the full input price again.
+You put the whole document in the request, before the question, and mark it for [prompt caching]({filename}/study-notes/2026-12-07-prompt-caching.md). Later requests that start with the same tools and document then read it from the cache instead of paying the full input price again.
 
 ```python
 import anthropic
@@ -90,7 +90,7 @@ def search_claims(query: str) -> list[dict]:
     ]
 ```
 
-When Claude calls `search_claims`, the tool loop from [Workflows vs. Agents]({filename}/tech-notes/2026-12-07-workflows-vs-agents.md) runs it and returns the list as the `content` of the `tool_result`. A tool result that contains a search result must contain only search results. I checked the shape of both requests offline, with Claude's replies scripted, so the live API wasn't called.
+When Claude calls `search_claims`, the tool loop from [Workflows vs. Agents]({filename}/study-notes/2026-12-07-workflows-vs-agents.md) runs it and returns the list as the `content` of the `tool_result`. A tool result that contains a search result must contain only search results. I checked the shape of both requests offline, with Claude's replies scripted, so the live API wasn't called.
 
 How good the answers are now depends on the search. In the Contextual Retrieval post, two changes cut the share of searches that missed the right chunk in the top 20 from 5.7% to 2.9%: adding a short description of where each chunk sits in its document before indexing it, and combining embeddings with BM25, a keyword ranking. Reranking the matches brought it to 1.9%. Keyword search matters here because embeddings find similar meaning and can miss an exact identifier such as 88213.
 

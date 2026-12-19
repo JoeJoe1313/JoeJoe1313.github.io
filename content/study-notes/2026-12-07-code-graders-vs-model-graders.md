@@ -2,7 +2,7 @@
 Title: Code Graders vs. Model Graders
 Date: 2026-12-07 18:00
 Category: Computer Science
-Tags: cs, ai, llm, testing, tech-notes
+Tags: cs, ai, llm, testing, study-notes
 Slug: code-graders-vs-model-graders
 Status: published
 Series: CCDV-F Domain 4: Eval, Testing, and Debugging
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 4: Eval, Testing, and Debugging
 
 **A grader scores one property of an LLM's output: a code grader decides it with a rule your code runs, and a model grader asks a model to judge it against a rubric.** Anthropic's [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) and [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) (January 2026) describe both, along with grading by people.
 
-The examples continue the support desk from [Versioning Prompts and Models]({filename}/tech-notes/2026-12-07-versioning-prompts-and-models.md). Claude Opus 5.5 writes the replies, Claude Sonnet 5.5 grades them, and the code uses the Python SDK `anthropic` 2.18.0.
+The examples continue the support desk from [Versioning Prompts and Models]({filename}/study-notes/2026-12-07-versioning-prompts-and-models.md). Claude Opus 5.5 writes the replies, Claude Sonnet 5.5 grades them, and the code uses the Python SDK `anthropic` 2.18.0.
 
 ## Why isn't one grader enough?
 
@@ -107,7 +107,7 @@ The choices behind it:
 - **A fixed answer.** [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) through `messages.parse` limit `verdict` to three values, and `unknown` gives the judge a way out instead of a guess.
 - **Thinking first.** The guide recommends a grader "with thinking on, so that it reasons before it produces an evaluation score". Claude Sonnet 5.5 thinks by default, so `Verdict` asks only for a quoted sentence as evidence, not for the reasoning.
 - **A different model.** The guide's examples note that it's "generally best practice to evaluate with a different model from the one used to generate the evaluated output".
-- **A pinned setup.** The judge is a measuring instrument, so its model and effort are fixed in code, like any other [versioned setting]({filename}/tech-notes/2026-12-07-versioning-prompts-and-models.md).
+- **A pinned setup.** The judge is a measuring instrument, so its model and effort are fixed in code, like any other [versioned setting]({filename}/study-notes/2026-12-07-versioning-prompts-and-models.md).
 
 ## What does a grade look like?
 
@@ -152,7 +152,7 @@ Every rule passed. The judge failed the reply on faithfulness and quoted "and we
 
 ## Where do people fit?
 
-People are the third kind of grader, and the slowest. Anthropic's guide calls human grading "most flexible and high quality, but slow and expensive", and advises against it where something else works. Use people to label a sample of replies, so you can check the judge against them, which [Calibrating an LLM Judge]({filename}/tech-notes/2026-12-07-calibrating-an-llm-judge.md) shows, and to read a few graded replies after every run.
+People are the third kind of grader, and the slowest. Anthropic's guide calls human grading "most flexible and high quality, but slow and expensive", and advises against it where something else works. Use people to label a sample of replies, so you can check the judge against them, which [Calibrating an LLM Judge]({filename}/study-notes/2026-12-07-calibrating-an-llm-judge.md) shows, and to read a few graded replies after every run.
 
 ## What should I watch out for?
 

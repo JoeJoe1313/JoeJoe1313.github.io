@@ -2,7 +2,7 @@
 Title: Direct vs. Indirect Prompt Injection
 Date: 2026-12-08 07:00
 Category: Computer Science
-Tags: cs, ai, llm, agents, tech-notes
+Tags: cs, ai, llm, agents, study-notes
 Slug: direct-vs-indirect-prompt-injection
 Status: published
 Series: CCDV-F Domain 7: Security and Safety
@@ -79,7 +79,7 @@ Answer five questions for each agent:
 4. **What could a full hijack do, and can it be undone?** A wrong summary can be corrected. Ten invoices sent to a stranger can't be recalled.
 5. **Where are the approval points, and does code enforce them?** A sentence in the system prompt is not an approval point.
 
-For the inbox assistant, the answers are: email subjects and bodies; `send_email`; the team's whole mailbox and invoice archive; a leak that can't be undone; and no approval point at all. [Layered Defenses Against Prompt Injection]({filename}/tech-notes/2026-12-08-prompt-injection-defenses.md) adds one.
+For the inbox assistant, the answers are: email subjects and bodies; `send_email`; the team's whole mailbox and invoice archive; a leak that can't be undone; and no approval point at all. [Layered Defenses Against Prompt Injection]({filename}/study-notes/2026-12-08-prompt-injection-defenses.md) adds one.
 
 ## What should I watch out for?
 

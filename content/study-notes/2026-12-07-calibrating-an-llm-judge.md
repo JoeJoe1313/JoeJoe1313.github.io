@@ -2,7 +2,7 @@
 Title: Calibrating an LLM Judge
 Date: 2026-12-07 19:00
 Category: Computer Science
-Tags: cs, ai, llm, testing, tech-notes
+Tags: cs, ai, llm, testing, study-notes
 Slug: calibrating-an-llm-judge
 Status: published
 Series: CCDV-F Domain 4: Eval, Testing, and Debugging
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 4: Eval, Testing, and Debugging
 
 **Calibrating an LLM judge means measuring how often its verdicts match people's on the same outputs, and revising its rubric until they match often enough for the decisions you base on it.** Anthropic's [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) says of grading with a model: "Test to ensure reliability first, then scale." [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) adds that such graders "should be closely calibrated with human experts".
 
-The examples continue from [Code Graders vs. Model Graders]({filename}/tech-notes/2026-12-07-code-graders-vs-model-graders.md) and call its `judge` function, which runs Claude Sonnet 5.5. They use the Python SDK `anthropic` 2.18.0.
+The examples continue from [Code Graders vs. Model Graders]({filename}/study-notes/2026-12-07-code-graders-vs-model-graders.md) and call its `judge` function, which runs Claude Sonnet 5.5. They use the Python SDK `anthropic` 2.18.0.
 
 ## Why not trust the judge's score?
 
@@ -125,7 +125,7 @@ Now both sides pass 30 replies, $p_e = (30 \cdot 30 + 10 \cdot 10) / 40^2 = 0.62
 - **A judge comparing two replies favors a position.** When the judge picks the better of two replies, run each pair in both orders, and count a win only when both orders agree.
 - **A set with one label can't calibrate anything.** If the judge and the people pass every reply, $p_e = 1$ and kappa is undefined, so `agreement` raises `ZeroDivisionError`. Include failing and borderline replies on purpose.
 - **Read the errors, not only the verdicts.** `calibrate` counts refusals, replies cut off by `max_tokens`, and output that fails validation. The [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs) docs also say they "don't guarantee the capitalization of string `enum` and `const` values", so a `"Pass"` fails validation and is counted there. A rising count is a problem with the judge, not with the replies.
-- **A changed judge is a new instrument.** Keep the 40 labelled replies, and calibrate again whenever the judge's model, effort, or rubric changes, in the same pull request, as in [Versioning Prompts and Models]({filename}/tech-notes/2026-12-07-versioning-prompts-and-models.md).
+- **A changed judge is a new instrument.** Keep the 40 labelled replies, and calibrate again whenever the judge's model, effort, or rubric changes, in the same pull request, as in [Versioning Prompts and Models]({filename}/study-notes/2026-12-07-versioning-prompts-and-models.md).
 
 ## When is the judge good enough?
 

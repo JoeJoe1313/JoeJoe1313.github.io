@@ -2,7 +2,7 @@
 Title: Client Tools vs. Server Tools
 Date: 2026-12-08 09:30
 Category: Computer Science
-Tags: cs, ai, llm, api, tech-notes
+Tags: cs, ai, llm, api, study-notes
 Slug: client-tools-vs-server-tools
 Status: published
 Series: CCDV-F Domain 8: Tools and MCP
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 8: Tools and MCP
 
 **A client tool runs in your application, so your code executes each call and sends back the result, while a server tool runs on Anthropic's infrastructure, which executes the call and puts the result into Claude's response.** See [Server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools) and the [Tool reference](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference) in the Claude docs.
 
-The examples use the Python SDK `anthropic` 2.18.0 and Claude Opus 5.5, and build on the order tools from [Designing Tools for Claude]({filename}/tech-notes/2026-12-08-designing-tools-for-claude.md).
+The examples use the Python SDK `anthropic` 2.18.0 and Claude Opus 5.5, and build on the order tools from [Designing Tools for Claude]({filename}/study-notes/2026-12-08-designing-tools-for-claude.md).
 
 ## Why does it matter where a tool runs?
 
@@ -69,7 +69,7 @@ WEB_SEARCH = {
 TOOLS = [ORDERS_GET, ORDERS_SEARCH, WEB_SEARCH]
 ```
 
-The loop is the usual tool loop with one more case, `pause_turn`. `client` is an `anthropic.Anthropic()` client, and `run_tool` comes from the [previous note]({filename}/tech-notes/2026-12-08-designing-tools-for-claude.md).
+The loop is the usual tool loop with one more case, `pause_turn`. `client` is an `anthropic.Anthropic()` client, and `run_tool` comes from the [previous note]({filename}/study-notes/2026-12-08-designing-tools-for-claude.md).
 
 ```python
 MAX_REQUESTS = 10
@@ -134,7 +134,7 @@ Anthropic provides tools of both kinds. The server tools are web search, web fet
 - **`pause_turn` isn't an error.** A loop that treats every stop other than `end_turn` as a failure throws away work the server tools already did. Resend the response, and cap the continuations as you would any retry.
 - **Server tool errors arrive with HTTP status 200.** When web search exceeds `max_uses`, the result block holds an error object with the code `max_uses_exceeded` instead of a list of results, and your code doesn't raise.
 - **Anthropic-defined client tools run on your machine.** The bash tool runs whatever command Claude asks for wherever your loop runs. The docs say to run such a session in a container or a virtual machine, as a user with the fewest permissions that can do the work.
-- **Web results are untrusted input.** A page can carry instructions written by someone else, as described in [Direct vs. Indirect Prompt Injection]({filename}/tech-notes/2026-12-08-direct-vs-indirect-prompt-injection.md). Use `allowed_domains` or `blocked_domains` on the tool to limit where it can reach.
+- **Web results are untrusted input.** A page can carry instructions written by someone else, as described in [Direct vs. Indirect Prompt Injection]({filename}/study-notes/2026-12-08-direct-vs-indirect-prompt-injection.md). Use `allowed_domains` or `blocked_domains` on the tool to limit where it can reach.
 
 ## Which should I use?
 

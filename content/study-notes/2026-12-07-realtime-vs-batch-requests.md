@@ -2,7 +2,7 @@
 Title: Realtime vs. Batch Requests
 Date: 2026-12-07 10:00
 Category: Computer Science
-Tags: cs, ai, llm, api, tech-notes
+Tags: cs, ai, llm, api, study-notes
 Slug: realtime-vs-batch-requests
 Status: published
 Series: CCDV-F Domain 2: Applications and Integration
@@ -136,6 +136,6 @@ The limits come from [Rate limits](https://platform.claude.com/docs/en/api/rate-
 
 ## Which should I use?
 
-Ask who is waiting for the answer. If a person or a synchronous system needs it now, send a realtime request, and [stream it]({filename}/tech-notes/2026-12-07-streaming-responses.md) when the answer is long. If nobody needs it for hours, put it in a batch: you pay half, and the work stays off the rate limits that your realtime traffic needs.
+Ask who is waiting for the answer. If a person or a synchronous system needs it now, send a realtime request, and [stream it]({filename}/study-notes/2026-12-07-streaming-responses.md) when the answer is long. If nobody needs it for hours, put it in a batch: you pay half, and the work stays off the rate limits that your realtime traffic needs.
 
 For the support desk, that means chat tickets are labeled in realtime, and the night's email tickets go out as one batch at the end of the day. When the batch ends, the expired and server-error tickets go in the next batch, and the rest go to a person.

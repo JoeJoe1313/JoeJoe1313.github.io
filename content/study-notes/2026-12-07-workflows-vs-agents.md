@@ -2,7 +2,7 @@
 Title: Workflows vs. Agents
 Date: 2026-12-07 07:00
 Category: Computer Science
-Tags: cs, ai, llm, agents, tech-notes
+Tags: cs, ai, llm, agents, study-notes
 Slug: workflows-vs-agents
 Status: published
 Series: CCDV-F Domain 1: Agents and Workflows

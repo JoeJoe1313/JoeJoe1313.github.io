@@ -2,7 +2,7 @@
 Title: API Errors and Retries
 Date: 2026-12-07 12:00
 Category: Computer Science
-Tags: cs, ai, llm, api, tech-notes
+Tags: cs, ai, llm, api, study-notes
 Slug: api-errors-and-retries
 Status: published
 Series: CCDV-F Domain 2: Applications and Integration
@@ -10,7 +10,7 @@ Series: CCDV-F Domain 2: Applications and Integration
 
 **A failed Claude API call needs one of three responses, fixing the request, retrying it after a wait, or falling back to something else, and the error's type tells you which.** See [Claude API errors](https://platform.claude.com/docs/en/api/errors) and [Handle errors](https://platform.claude.com/docs/en/api/handle-errors) in the Claude docs.
 
-The examples continue the support desk from [Realtime vs. Batch Requests]({filename}/tech-notes/2026-12-07-realtime-vs-batch-requests.md) and [Streaming Responses]({filename}/tech-notes/2026-12-07-streaming-responses.md), with Claude Opus 5.5 and the Python SDK `anthropic` 2.17.0. `label_params` and `text_of` come from the first note, and `reply` from the second.
+The examples continue the support desk from [Realtime vs. Batch Requests]({filename}/study-notes/2026-12-07-realtime-vs-batch-requests.md) and [Streaming Responses]({filename}/study-notes/2026-12-07-streaming-responses.md), with Claude Opus 5.5 and the Python SDK `anthropic` 2.17.0. `label_params` and `text_of` come from the first note, and `reply` from the second.
 
 ## Why not retry every error?
 

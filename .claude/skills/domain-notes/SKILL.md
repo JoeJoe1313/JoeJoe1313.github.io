@@ -1,16 +1,16 @@
 ---
 name: domain-notes
-description: Turn a study-guide Claude Doc, such as a CCDV-F exam domain guide given as a claude.ai/artifact link, into a series of tech notes for this blog. Reads the doc, picks a few one-concept notes, checks every fact against primary sources, tests the code offline, draws one SVG per note, puts the notes in a series named after the doc, and checks the build at three widths. Use this whenever the user hands over an artifact link and asks for tech notes, notes for a domain, a series from a doc, or "the same as Domain 1", even if they don't say "series" or name this skill.
+description: Turn a study-guide Claude Doc, such as a CCDV-F exam domain guide given as a claude.ai/artifact link, into a series of study notes for this blog. Reads the doc, picks a few one-concept notes, checks every fact against primary sources, tests the code offline, draws one SVG per note, puts the notes in a series named after the doc, and checks the build at three widths. Use this whenever the user hands over an artifact link and asks for study notes, tech notes, notes for a domain, a series from a doc, or "the same as Domain 1", even if they don't say "series" or name this skill.
 ---
 
 # Domain notes
 
-Turn one study-guide doc into a short series of tech notes (usually three) that stand on their
+Turn one study-guide doc into a short series of study notes (usually three) that stand on their
 own for a developer who has never seen the guide. The model to match is the Domain 1 series:
 
-- `content/tech-notes/2026-12-07-workflows-vs-agents.md`
-- `content/tech-notes/2026-12-07-agent-runtimes.md`
-- `content/tech-notes/2026-12-07-agent-traces.md`
+- `content/study-notes/2026-12-07-workflows-vs-agents.md`
+- `content/study-notes/2026-12-07-agent-runtimes.md`
+- `content/study-notes/2026-12-07-agent-traces.md`
 
 The conventions for posts live in `.claude/rules/` (posts, tech notes, Python, testing), and this
 skill doesn't repeat them. It holds the workflow around them: what to take from the doc, how to
@@ -61,7 +61,7 @@ exist in a domain:
 Fewer is fine for a thin domain, and four for a wide one. A guide covers more than a series can,
 so leave topics out on purpose and list them in the final report.
 
-**Don't repeat existing notes.** Look through `content/tech-notes/` first. Where a concept is
+**Don't repeat existing notes.** Look through `content/tech-notes/` and `content/study-notes/` first. Where a concept is
 already covered (Claude Code hooks, rules, memory, MCP, `uv`, pytest markers, and so on), link to
 that note instead of explaining it again, and don't pick it as a new note.
 
@@ -71,7 +71,7 @@ workflow in the first note, a month-end check in the second, a failing run in th
 notes link to earlier ones with `{filename}`, so the series reads as one story.
 
 **Leave the exam out of the notes.** Blueprint weights, item formats, exam cues, practice
-questions, and self-checks don't belong in a public tech note, which must make sense to a reader
+questions, and self-checks don't belong in a public note, which must make sense to a reader
 who never heard of the exam. The series name is the only place the exam appears.
 
 **Front matter for each note:**
@@ -80,7 +80,7 @@ who never heard of the exam. The series name is the only place the exam appears.
 Title: <Title Case>
 Date: <today> 07:00        (then 08:00, 09:00, ... in reading order)
 Category: Computer Science
-Tags: <reuse existing tags>, tech-notes
+Tags: <reuse existing tags>, study-notes
 Slug: <slug>
 Status: published
 Series: <the doc's title>

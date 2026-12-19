@@ -2,7 +2,7 @@
 Title: Skills vs. Subagents
 Date: 2026-12-07 17:00
 Category: Computer Science
-Tags: cs, ai, agents, claude-code, tech-notes
+Tags: cs, ai, agents, claude-code, study-notes
 Slug: skills-vs-subagents
 Status: published
 Series: CCDV-F Domain 3: Claude Code
@@ -12,7 +12,7 @@ Series: CCDV-F Domain 3: Claude Code
 
 ## Why does the difference matter?
 
-Two tasks come up every week in the `billing/` repository from [Claude Code Permissions]({filename}/tech-notes/2026-12-07-claude-code-permissions.md):
+Two tasks come up every week in the `billing/` repository from [Claude Code Permissions]({filename}/study-notes/2026-12-07-claude-code-permissions.md):
 
 - **Preparing a release.** Run the tests, set the version in `pyproject.toml`, add a section to `CHANGELOG.md`, and show the diff. The steps never change, and you want to watch each one and correct it.
 - **Answering "who calls `match_invoice()`, and does each caller handle `False`?"** Claude has to search the repository and read every caller. You want the answer, not the files.

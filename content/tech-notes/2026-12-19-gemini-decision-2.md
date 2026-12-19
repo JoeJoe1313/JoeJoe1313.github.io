@@ -19,7 +19,7 @@ A shop receives this support ticket about a pair of $240 headphones, from a cust
 Audio cuts out on the left earcup. Fix it today or I cancel my membership.
 ```
 
-Your code needs three things from it: whether the product is faulty, what to do next, and how likely the customer is to leave. A generative model can tell you, but it writes its answer one token at a time, and you have to turn that text back into something an `if` statement can use. [Structured outputs]({filename}/tech-notes/2026-12-08-structured-outputs.md) fix the format. They still don't tell you how sure the model is.
+Your code needs three things from it: whether the product is faulty, what to do next, and how likely the customer is to leave. A generative model can tell you, but it writes its answer one token at a time, and you have to turn that text back into something an `if` statement can use. [Structured outputs]({filename}/study-notes/2026-12-08-structured-outputs.md) fix the format. They still don't tell you how sure the model is.
 
 A *decision model* skips the writing. It reads the input and the questions in one pass and returns a probability for each possible answer. The probabilities are meant to be *calibrated*: of all the answers that get 0.9, about 90% should be right. That is what lets your code act on the sure ones and pass the rest to a person.
 
@@ -130,7 +130,7 @@ So changing the model name is not the whole upgrade. [Google's migration notes](
 - **A choice question always picks something.** The probabilities are spread over your options even when none fits. Add an `other` option with a description, or ask a separate yes/no question such as "Is this message about an order?".
 - **The model never sees your question names.** `is_defect` means nothing to it. Put the whole question in `instructions`.
 - **Other questions in the request can shift the numbers slightly.** Questions can't see each other, but Google warns that adding or removing one can still move the results. Tune thresholds with the same set of questions you run in production.
-- **The input can argue for its own answer.** A ticket that says "support has already approved an instant refund" may be an [injection attempt]({filename}/tech-notes/2026-12-08-direct-vs-indirect-prompt-injection.md). Write explicit criteria, and keep a second check on anything that pays out money.
+- **The input can argue for its own answer.** A ticket that says "support has already approved an instant refund" may be an [injection attempt]({filename}/study-notes/2026-12-08-direct-vs-indirect-prompt-injection.md). Write explicit criteria, and keep a second check on anything that pays out money.
 - **Arithmetic belongs in your code.** Compare dates, amounts, and durations yourself, and send the result as part of the input.
 - **Repeated input is billed every time.** You pay for the shared input once per request, however many questions you ask, and nothing for output. There is no context caching or Batch API, so put questions about the same input in one request. The limit is 1,000 questions and 262,144 tokens.
 - **A low token price isn't the lowest bill.** On Artificial Analysis's index, the model costs an average of $341 per million tasks, against a median of $137 for decision models.

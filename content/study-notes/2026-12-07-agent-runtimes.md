@@ -2,7 +2,7 @@
 Title: Agent Runtimes
 Date: 2026-12-07 08:00
 Category: Computer Science
-Tags: cs, ai, llm, agents, tech-notes
+Tags: cs, ai, llm, agents, study-notes
 Slug: agent-runtimes
 Status: published
 Series: CCDV-F Domain 1: Agents and Workflows
@@ -14,7 +14,7 @@ This note describes `claude-agent-sdk` 0.2.190, which includes Claude Code 2.1.3
 
 ## What problem does the choice solve?
 
-In [Workflows vs. Agents]({filename}/tech-notes/2026-12-07-workflows-vs-agents.md), the agent that investigates a mismatched invoice is a short loop on the Messages API with two read-only tools. At that size, writing the loop yourself is easy.
+In [Workflows vs. Agents]({filename}/study-notes/2026-12-07-workflows-vs-agents.md), the agent that investigates a mismatched invoice is a short loop on the Messages API with two read-only tools. At that size, writing the loop yourself is easy.
 
 At month end, the finance team wants more: check every invoice in `invoices/2026-11/` against `orders.csv`, add up the line items with Python, and write `report.md`. Now the agent has to read files, run commands, and write a file, and the run can take an hour with nobody watching. The loop barely changes. What grows is everything around it: file and shell tools, rules for what the agent may touch, limits, and a place to run. The three runtimes differ in how much of that they give you, and in where it runs.
 
