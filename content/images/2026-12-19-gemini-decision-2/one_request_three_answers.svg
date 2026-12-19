@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img" aria-labelledby="t d">
+  <title id="t">One request with three questions, and the probabilities that come back</title>
+  <desc id="d">A support ticket is the shared input. Three separate questions read it: a yes/no question, a choice, and a score. Each returns probabilities instead of text.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; fill: #2c2c2a; }
+    .head { font-size: 15px; font-weight: 600; }
+    .title { font-size: 14px; font-weight: 600; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .muted { fill: #5f5e5a; }
+    .p { fill: #3c3489; }
+    .g { fill: #085041; }
+    .top { font-weight: 600; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#888780"/></marker>
+  </defs>
+  <rect width="760" height="390" fill="#ffffff"/>
+  <text x="20" y="28" class="head">Shared input</text>
+  <text x="222" y="28" class="head">Questions</text>
+  <text x="436" y="28" class="head">Answers</text>
+  <rect x="20" y="120" width="158" height="134" rx="8" fill="#eeedfe" stroke="#534ab7"/>
+  <text x="34" y="144" class="title p">Ticket</text>
+  <text x="34" y="168" class="p">Headphones, $240</text>
+  <text x="34" y="190" class="p">Gold tier</text>
+  <text x="34" y="212" class="p">“Audio cuts out on</text>
+  <text x="34" y="234" class="p">the left earcup…”</text>
+  <rect x="222" y="44" width="166" height="66" rx="8" fill="#f7f6f2" stroke="#888780"/>
+  <text x="305" y="72.0" class="title" text-anchor="middle">Yes/no</text>
+  <text x="305" y="92.0" text-anchor="middle">Hardware defect?</text>
+  <rect x="436" y="44" width="304" height="66" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+  <path d="M388 77.0 H430" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="450" y="81.5" class="code g top">yes</text>
+  <rect x="622" y="71.5" width="70" height="11" rx="2" fill="#ffffff" stroke="#0f6e56" stroke-width="0.75"/>
+  <rect x="622" y="71.5" width="65.8" height="11" rx="2" fill="#0f6e56"/>
+  <text x="730" y="81.5" class="g top" text-anchor="end">0.94</text>
+  <rect x="222" y="126" width="166" height="122" rx="8" fill="#f7f6f2" stroke="#888780"/>
+  <text x="305" y="182.0" class="title" text-anchor="middle">Choice</text>
+  <text x="305" y="202.0" text-anchor="middle">Which resolution?</text>
+  <rect x="436" y="126" width="304" height="122" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+  <path d="M388 187.0 H430" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="450" y="152.5" class="code g top">human_escalation</text>
+  <rect x="622" y="142.5" width="70" height="11" rx="2" fill="#ffffff" stroke="#0f6e56" stroke-width="0.75"/>
+  <rect x="622" y="142.5" width="53.2" height="11" rx="2" fill="#0f6e56"/>
+  <text x="730" y="152.5" class="g top" text-anchor="end">0.76</text>
+  <text x="450" y="178.5" class="code g">replacement_shipment</text>
+  <rect x="622" y="168.5" width="70" height="11" rx="2" fill="#ffffff" stroke="#0f6e56" stroke-width="0.75"/>
+  <rect x="622" y="168.5" width="12.6" height="11" rx="2" fill="#0f6e56"/>
+  <text x="730" y="178.5" class="g" text-anchor="end">0.18</text>
+  <text x="450" y="204.5" class="code g">troubleshooting_flow</text>
+  <rect x="622" y="194.5" width="70" height="11" rx="2" fill="#ffffff" stroke="#0f6e56" stroke-width="0.75"/>
+  <rect x="622" y="194.5" width="2.8" height="11" rx="2" fill="#0f6e56"/>
+  <text x="730" y="204.5" class="g" text-anchor="end">0.04</text>
+  <text x="450" y="230.5" class="code g">instant_refund</text>
+  <rect x="622" y="220.5" width="70" height="11" rx="2" fill="#ffffff" stroke="#0f6e56" stroke-width="0.75"/>
+  <rect x="622" y="220.5" width="1.4" height="11" rx="2" fill="#0f6e56"/>
+  <text x="730" y="230.5" class="g" text-anchor="end">0.02</text>
+  <rect x="222" y="264" width="166" height="122" rx="8" fill="#f7f6f2" stroke="#888780"/>
+  <text x="305" y="320.0" class="title" text-anchor="middle">Score</text>
+  <text x="305" y="340.0" text-anchor="middle">How likely to churn?</text>
+  <rect x="436" y="264" width="304" height="122" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+  <path d="M388 325.0 H430" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="450" y="290.5" class="g">0  No churn signal</text>
+  <rect x="622" y="280.5" width="70" height="11" rx="2" fill="#ffffff" stroke="#0f6e56" stroke-width="0.75"/>
+  <text x="730" y="290.5" class="g" text-anchor="end">0.00</text>
+  <text x="450" y="316.5" class="g">1  Mild frustration</text>
+  <rect x="622" y="306.5" width="70" height="11" rx="2" fill="#ffffff" stroke="#0f6e56" stroke-width="0.75"/>
+  <text x="730" y="316.5" class="g" text-anchor="end">0.00</text>
+  <text x="450" y="342.5" class="g">2  Mentions alternatives</text>
+  <rect x="622" y="332.5" width="70" height="11" rx="2" fill="#ffffff" stroke="#0f6e56" stroke-width="0.75"/>
+  <rect x="622" y="332.5" width="0.7" height="11" rx="2" fill="#0f6e56"/>
+  <text x="730" y="342.5" class="g" text-anchor="end">0.01</text>
+  <text x="450" y="368.5" class="g top">3  Threatens to cancel</text>
+  <rect x="622" y="358.5" width="70" height="11" rx="2" fill="#ffffff" stroke="#0f6e56" stroke-width="0.75"/>
+  <rect x="622" y="358.5" width="69.3" height="11" rx="2" fill="#0f6e56"/>
+  <text x="730" y="368.5" class="g top" text-anchor="end">0.99</text>
+  <path d="M178 187 H200 V77.0 H216" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M178 187 H216" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M178 187 H200 V325.0 H216" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
