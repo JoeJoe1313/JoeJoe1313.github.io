@@ -92,6 +92,11 @@
                 {{ recent_posts('recent-posts', 'Recent Articles', regular_articles[:RECENT_ARTICLES_COUNT], ARCHIVES_URL, 'All articles') }}
                 {{ recent_posts('recent-tech-notes', 'Recent Tech Notes', (posts.notes|sort(attribute='date', reverse=true))[:RECENT_ARTICLES_COUNT], TECH_NOTES_URL, 'All tech notes') }}
             </div>
+            {# A grid of its own, so that the second row of headings isn't as tall as a card. #}
+            <div class="home-post-columns">
+                {{ recent_posts('recent-math-notes', 'Recent Math Notes', (posts.math|sort(attribute='date', reverse=true))[:RECENT_ARTICLES_COUNT], MATH_NOTES_URL, 'All math notes') }}
+                {{ recent_posts('recent-study-notes', 'Recent Study Notes', (posts.study|sort(attribute='date', reverse=true))[:RECENT_ARTICLES_COUNT], STUDY_NOTES_URL, 'All study notes') }}
+            </div>
         </div>
     </div>
 </div>

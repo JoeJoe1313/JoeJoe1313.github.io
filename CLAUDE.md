@@ -128,7 +128,8 @@ How content is processed:
   `content/math-notes/` (`ARTICLE_PATHS`) and pages from `content/pages/`. Everything is written to a flat `{slug}.html`.
 - `STATIC_PATHS` controls which folders are copied: `images`, `code`, and `theme/images`.
 - The theme lists tech notes, study notes, and math notes on their own tabs, by their `tech-notes`,
-  `study-notes`, or `math-notes` tag. A post with none of these tags is an article. The homepage shows recent articles and tech notes only.
+  `study-notes`, or `math-notes` tag. A post with none of these tags is an article. The homepage shows
+  the most recent posts of each kind.
 - In the Articles, Tech Notes, Study Notes, and Math Notes listings, a series with two or more posts there is one entry, at
   the date of its newest part, and opens to its parts in reading order. The `series_entries` filter
   in `plugins/series/` does the grouping.

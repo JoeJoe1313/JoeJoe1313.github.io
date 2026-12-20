@@ -109,7 +109,12 @@ def test_each_kind_of_post_is_listed_only_on_its_own_tab(tmp_path):
     assert listed_posts(output / "tech-notes.html") == {"in-tech-notes"}
     assert listed_posts(output / "study-notes.html") == {"in-study-notes"}
     assert listed_posts(output / "math-notes.html") == {"in-math-notes"}
-    assert listed_posts(output / "index.html") == {"in-articles", "in-tech-notes"}
+    assert listed_posts(output / "index.html") == {
+        "in-articles",
+        "in-tech-notes",
+        "in-math-notes",
+        "in-study-notes",
+    }
 
 
 def test_invalid_date_fails_the_build(build_post):
