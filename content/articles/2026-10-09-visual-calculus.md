@@ -401,7 +401,8 @@ The cross-product argument works for a space curve too. There the tangent sweep 
 
 The proof is short, but it is reassuring to measure the areas directly. The [geometry module]({static}/code/2026-10-09-visual-calculus/mamikon.py) builds every example in this post as two arrays: the points of tangency, and the free ends of the segments. It measures the tangent sweep as a polygon, with the shoelace formula, and the tangent cluster as a fan of thin triangles from the common point. Neither measurement uses the theorem.
 
-> **Note:** The code needs only NumPy. It was run with Python 3.12 and NumPy 2.5.
+!!! note
+    The code needs only NumPy. It was run with Python 3.12 and NumPy 2.5.
 
 Running it,
 

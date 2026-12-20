@@ -99,7 +99,8 @@ $$
 
 For 3:2, they are $\delta = \pi/4$ and $\delta = 3\pi/4$, modulo $\pi$. For the 1:1 ellipse, $\eqref{eq:2}$ gives $\delta = 0$ modulo $\pi$, which is the flattened diagonal we found above. Increasing $m$ by one changes $\delta$ by $a\pi/b$, and since $a$ and $b$ are coprime, these steps reach every multiple of $\pi/b$. So there are $b$ collapsing phases in every interval of length $\pi$, spaced $\pi/b$ apart. Halfway between two of them is the phase $\delta = \pi/2 - (a-1)\pi/(2b)$, which is the one used for every curve in **Figure 2**.
 
-> **Note:** Two popular choices of phase collapse more often than one might expect. By $\eqref{eq:2}$, $\delta = 0$ collapses whenever $a$ and $b$ are both odd, and $\delta = \pi/2$ whenever $a$ is even. For example, $a = 2$, $b = 1$, $\delta = \pi/2$ is not a figure eight but the parabola $x = \cos 2t = 1 - 2\sin^2 t = 1 - 2y^2$.
+!!! note
+    Two popular choices of phase collapse more often than one might expect. By $\eqref{eq:2}$, $\delta = 0$ collapses whenever $a$ and $b$ are both odd, and $\delta = \pi/2$ whenever $a$ is even. For example, $a = 2$, $b = 1$, $\delta = \pi/2$ is not a figure eight but the parabola $x = \cos 2t = 1 - 2\sin^2 t = 1 - 2y^2$.
 
 ## Where the Curve Crosses Itself
 
@@ -276,7 +277,8 @@ square knot 3 [] tau -1
 
 The 7-crossing diagrams simplify to 5 and 6 crossings, and SnapPy recognizes their complements as those of $5_2$ and $6_1$. The square knot splits into two knots with 3 crossings each. SnapPy's `identify` can't name them, because a trefoil's complement isn't hyperbolic, but a nontrivial knot with 3 crossings is a trefoil, and the opposite signs of the Ozsváth–Szabó invariant $\tau$, which SnapPy computes from knot Floer homology, show that the two trefoils have opposite handedness. That is the square knot and not the granny knot, which is two trefoils of the same handedness.
 
-> **Note:** The last line is the fourth example in [Wikipedia's list](https://en.wikipedia.org/wiki/Lissajous_knot), $(n_x, n_y, n_z) = (3, 4, 7)$ with phases $(0.1, 0.7, 0)$, which the list calls the knot $8_{21}$. SnapPy identifies this curve as $10_{58}$ instead. This used SnapPy 3.3.2.
+!!! note
+    The last line is the fourth example in [Wikipedia's list](https://en.wikipedia.org/wiki/Lissajous_knot), $(n_x, n_y, n_z) = (3, 4, 7)$ with phases $(0.1, 0.7, 0)$, which the list calls the knot $8_{21}$. SnapPy identifies this curve as $10_{58}$ instead. This used SnapPy 3.3.2.
 
 Lissajous knots are also very symmetric. Replacing $t$ by $t + \pi$ multiplies each coordinate by $(-1)^{n}$, where $n$ is its frequency. If all three frequencies are odd, as for the square knot, this maps every point $(x, y, z)$ of the knot to $(-x, -y, -z)$, so the knot is symmetric under reflection through the origin. Otherwise exactly one frequency is even, since they are pairwise coprime, and if it is $n_x$, the knot is symmetric under the rotation $(x, y, z) \mapsto (x, -y, -z)$ by $180°$ about the $x$-axis. Symmetries like these rule many knots out. As Wikipedia summarizes, neither the trefoil nor the figure-eight knot is a Lissajous knot, and no torus knot is. Lamm showed that there are nevertheless [infinitely many Lissajous knots](https://doi.org/10.1007/BF02677455). You can turn all four knots in **Figure 9**. **View from above** shows the shadow from **Figure 8**.
 
@@ -378,7 +380,8 @@ The follow-up paper adds reconfiguration: agents can be added, removed, or repla
 <figcaption style="text-align: center; font-size: 0.9em; color: #5f5e5a"><strong>Figure 13.</strong> Five agents on the 3:2 curve, and the ellipse they lie on</figcaption>
 </figure>
 
-> **Note:** All the numbers in this post come from [lissajous.py]({static}/code/2026-12-08-lissajous-curves/lissajous.py), which needs only NumPy. The [figure script]({static}/code/2026-12-08-lissajous-curves/lissajous_figures.py) draws Figures 2–8 and 10–12 with Matplotlib 3.11, and the SnapPy check above used SnapPy 3.3.2. Figures 1, 9 and 13 are single HTML pages with no dependencies.
+!!! note
+    All the numbers in this post come from [lissajous.py]({static}/code/2026-12-08-lissajous-curves/lissajous.py), which needs only NumPy. The [figure script]({static}/code/2026-12-08-lissajous-curves/lissajous_figures.py) draws Figures 2–8 and 10–12 with Matplotlib 3.11, and the SnapPy check above used SnapPy 3.3.2. Figures 1, 9 and 13 are single HTML pages with no dependencies.
 
 # Conclusion
 

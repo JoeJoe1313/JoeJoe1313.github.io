@@ -56,7 +56,7 @@ separate an overview from the start of the work.
 - Explain the reasoning, not only the result. Prefer understanding to memorizing.
 - **Bold** for a term when it is introduced, and for the name of a result ("the **cosine addition
   formula**"). Bullets that explain items start with a bold label: `- **Real part**: ...`.
-- Short asides go in a blockquote: `> **Note:** ...`.
+- Short asides go in a note: `!!! note`.
 
 ## Mathematics
 
@@ -87,7 +87,7 @@ $$
 - Build code up in small blocks. One sentence before each block says what it does. Explain anything
   that isn't obvious after it.
 - Show the output after the code ("would result in:"), in a plain fenced block or as a screenshot.
-- Say which package versions are needed when it matters, in a `> **Note:**`.
+- Say which package versions are needed when it matters, in a note.
 - Link the full notebook or repository.
 - **Report results honestly**: what came out right, what is wrong or missing, and the limits of the
   test. Compare outputs side by side, under the same conditions.

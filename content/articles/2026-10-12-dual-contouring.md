@@ -436,7 +436,8 @@ python content/code/2026-10-12-dual-contouring/make_figures.py
 python content/code/2026-10-12-dual-contouring/test_dual_contouring.py
 ```
 
-> **Note:** The figures were generated with Python 3.12, NumPy 2.5, Matplotlib 3.11, and Plotly 7.2.
+!!! note
+    The figures were generated with Python 3.12, NumPy 2.5, Matplotlib 3.11, and Plotly 7.2.
 
 The first command prints the size of every example mesh in this post:
 

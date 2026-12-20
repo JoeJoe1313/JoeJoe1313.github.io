@@ -817,6 +817,77 @@ div.blog-archives .archive-series time {
     margin-top: 0;
 } */
 
+/* Notes and warnings (!!! note, !!! warning): the figure palette's neutral and amber boxes. */
+.article-content .admonition {
+    --note-fill: #f7f6f2;
+    --note-border: #dddcd5;
+    --note-title: #800000;
+    margin: 1.75rem 0;
+    padding: 1rem 1.25rem 1.1rem;
+    background: var(--note-fill);
+    border: 1px solid var(--note-border);
+    border-radius: 8px;
+    color: #333;
+    font-size: 0.95em;
+}
+
+.article-content .admonition.warning {
+    --note-fill: #faeeda;
+    --note-border: #ead0a8;
+    --note-title: #633806;
+}
+
+.article-content .admonition p {
+    margin: 0.6rem 0 0;
+    font-size: inherit;
+    line-height: 1.6;
+}
+
+.article-content .admonition .admonition-title {
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: var(--note-title);
+    font-weight: 700;
+}
+
+.article-content .admonition .admonition-title::before {
+    content: none;
+}
+
+.article-content .admonition .admonition-title + p {
+    margin-top: 0.15rem;
+}
+
+/* The theme gives links in a box the color of its text, with !important. */
+.article-content .admonition p a:not(.ampl) {
+    color: #800000 !important;
+}
+
+.article-content .admonition p a:not(.ampl):hover,
+.article-content .admonition p a:not(.ampl):focus {
+    color: #d14 !important;
+}
+
+/* Quotes: a thin rule and an indent, without the fill and the large marks. */
+.article-content blockquote {
+    width: auto;
+    margin: 1.75rem 0;
+    padding: 0 0 0 1.25rem;
+    background: none;
+    border: 0;
+    border-left: 2px solid #b4b2a9;
+}
+
+.article-content blockquote::before,
+.article-content blockquote::after {
+    content: none;
+}
+
+.article-content blockquote p {
+    margin: 0.6rem 0;
+}
+
 .article-content table {
     border: 1px solid #ddd;
     border-collapse: collapse;

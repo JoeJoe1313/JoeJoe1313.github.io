@@ -48,7 +48,8 @@ with open(".env") as f:
 
 We want to test Claude Code, and not what Claude decides to do. So Claude's side of every session is scripted: `claude -p` talks to a [small local server](https://github.com/JoeJoe1313/JoeJoe1313.github.io/blob/master/.claude/skills/domain-notes/scripts/mock_messages_server.py) that answers like the API and always asks for the same commands. Claude Code then treats them like any others, and really runs the ones it allows. All shell commands were allowed up front, so when something is blocked, we know that a guardrail did it.
 
-> **Note:** The tests ran with Claude Code 2.1.353 on macOS. The sandbox works differently on Linux, so details may differ there.
+!!! note
+    The tests ran with Claude Code 2.1.353 on macOS. The sandbox works differently on Linux, so details may differ there.
 
 # Deny Rules Read the Text
 

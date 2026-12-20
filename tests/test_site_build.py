@@ -95,6 +95,17 @@ def test_missing_file_fails_the_build(build_post, body):
     assert build_post(body=body).returncode != 0
 
 
+@pytest.mark.parametrize("kind", ["note", "warning"])
+def test_note_becomes_a_box(build_post, tmp_path, kind):
+    """Without the Markdown extension, the build passes and shows `!!!` as text."""
+    result = build_post(body=f"First.\n\n!!! {kind}\n    Some text.")
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    page = (tmp_path / "output" / "a-post.html").read_text("utf-8")
+    assert f'<div class="admonition {kind}">' in page
+    assert "!!!" not in page
+
+
 def test_each_kind_of_post_is_listed_only_on_its_own_tab(tmp_path):
     content, output = make_content(tmp_path), tmp_path / "output"
     write_post(content / "articles", "in-articles")

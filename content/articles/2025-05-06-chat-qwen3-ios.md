@@ -33,7 +33,8 @@ In order to deploy custom apps to your iPhone, you need to enable **Developer Mo
 - Toggle Developer Mode to **On**
 Restart your iPhone when prompted
 
-> **NOTE:** It is important to note that your device’s security is reduced in Developer Mode.
+!!! note
+    It is important to note that your device’s security is reduced in Developer Mode.
 
 # Apple’s MLX Swift Examples Repository
 

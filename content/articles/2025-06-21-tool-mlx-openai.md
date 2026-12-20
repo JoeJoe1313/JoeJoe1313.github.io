@@ -13,7 +13,8 @@ Building intelligent applications that can interact with real-world data require
 
 Medium post can be found [here](https://medium.com/@levchevajoana/a-job-postings-tool-a-guide-to-mlx-lm-server-and-tool-use-with-the-openai-client-edb9a5d75b4c).
 
-> **Note**: The [PR](https://github.com/ml-explore/mlx-lm/pull/217) for enabling tool use in the mlx-lm server using the openai client is still not merged.
+!!! note
+    The [PR](https://github.com/ml-explore/mlx-lm/pull/217) for enabling tool use in the mlx-lm server using the openai client is still not merged.
 
 # The MLX-LM Server
 
@@ -39,7 +40,8 @@ class APIHandler(BaseHTTPRequestHandler):
 
 the server sets up the endpoints `/v1/chat/completions` and `/v1/models`. When a request hits the `/v1/chat/completions` endpoint, the server processes the prompt, parameters, and, most importantly for our use case, any tool definitions. This compatibility with the OpenAI client takes away the complexity of model loading and inference, providing a clean, **standardized** interface for client applications.
 
-> **Warning!** `mlx_lm.server` is not recommended for production as it only implements basic security checks.
+!!! warning
+    `mlx_lm.server` is not recommended for production as it only implements basic security checks.
 
 # The Bridge: The OpenAI Client
 

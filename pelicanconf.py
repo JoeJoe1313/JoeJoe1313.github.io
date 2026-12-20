@@ -72,6 +72,7 @@ PLUGINS = [
 
 MARKDOWN = {
     "extension_configs": {
+        "markdown.extensions.admonition": {},
         "markdown.extensions.codehilite": {
             "css_class": "highlight",
             "guess_lang": False,

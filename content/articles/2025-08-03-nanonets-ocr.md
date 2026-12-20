@@ -24,7 +24,8 @@ Unlike conventional OCR systems that only extract plain text, Nanonets-OCR-s und
 
 **Training:** The model was trained on over 250,000 pages comprising research papers, financial documents, legal documents, healthcare documents, tax forms, receipts, and invoices. It uses **Qwen2.5-VL-3B** as the base model, fine-tuned on both synthetic and manually annotated datasets.
 
-> **Note:** The team seems to be experimenting with a 7B version version of the model based on Qwen2.5-VL-7B. Refer to the following [comment](https://huggingface.co/nanonets/Nanonets-OCR-s/discussions/2#684ddb4c8f8fe9eacccd2e65).
+!!! note
+    The team seems to be experimenting with a 7B version version of the model based on Qwen2.5-VL-7B. Refer to the following [comment](https://huggingface.co/nanonets/Nanonets-OCR-s/discussions/2#684ddb4c8f8fe9eacccd2e65).
 
 ---
 
@@ -55,7 +56,8 @@ For testing purposes, we are going to use two sample images (see **Figure 1** be
 
 ## Process an Image
 
-> **Note:** We are going to use mlx-vlm version 0.1.27 because at the moment of writing this post there are some issues with the higher versions.
+!!! note
+    We are going to use mlx-vlm version 0.1.27 because at the moment of writing this post there are some issues with the higher versions.
 
 First, we need to load the necessary libraries:
 
@@ -172,7 +174,8 @@ for idx, image in tqdm(enumerate(images), total=len(images), desc="Processing pa
     print(f"Finished writing page {idx}")
 ```  
 
-> **Note:** We are manually adding page number headlines and lines to separate the pages in the markdown.
+!!! note
+    We are manually adding page number headlines and lines to separate the pages in the markdown.
 
 In theory, we can also directly pass all of the image pages to the prompt so they can be processed simultaneously, but in practice this is not very optimal if we are GPU poor (like me). An example notebook with the above code can be found [here](https://github.com/JoeJoe1313/LLMs-Journey/blob/main/VLMs/nanonets_handwritten_maths.ipynb).
 

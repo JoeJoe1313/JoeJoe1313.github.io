@@ -398,7 +398,8 @@ cd PaliGemma-Image-Segmentation
 docker-compose up -d
 ```
 
-> **Warning**: It’s generally good practice to avoid running Docker commands as a root user unless necessary. Docker Compose should typically be run by a `user` in the `docker group`.
+!!! warning
+    It’s generally good practice to avoid running Docker commands as a root user unless necessary. Docker Compose should typically be run by a `user` in the `docker group`.
 
 This command will pull the pre-built Docker image and start the FastAPI service on `http://localhost:8000`. The `-dflag` runs it in detached mode.
 
@@ -409,7 +410,8 @@ You have two ways to specify which PaliGemma model variant to use:
 - At **runtime via API**: Pass the `model_id` parameter in your POST request to the `/segment` endpoint.
 - Via **Docker Environment Variable**: Set the `MODEL_ID` environment variable when starting the container.
 
-> **Note**: If both are set, the `model_id` parameter in the API request takes precedence.
+!!! note
+    If both are set, the `model_id` parameter in the API request takes precedence.
 
 If a specified model isn’t found in the local cache (`/app/models/huggingface` inside the container, which maps to your `$HOME/.cache/huggingface/hub`), the application will attempt to download it from Hugging Face. **Figure 5** below shows a comprehensive overview of the possible steps.
 
