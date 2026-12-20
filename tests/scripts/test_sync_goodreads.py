@@ -145,13 +145,41 @@ class TestRefresh:
         shelves = json.loads(path.read_text(encoding="utf-8"))["shelves"]
         return [shelf["books"][0] for shelf in shelves]
 
-    def test_partial_failure_leaves_snapshot_untouched(self, snapshot, read):
+    def test_shelf_failure_leaves_snapshot_untouched(self, snapshot, read):
         before = snapshot.read_bytes()
+        last_shelf = json.loads(before)["shelves"][-1]["name"]
 
-        with pytest.raises(ValueError, match="Cannot confirm Goodreads quote list"):
-            refresh(snapshot, lambda url: SIGN_IN_PAGE if url == QUOTES else read(url))
+        def read_without_last_shelf(url):
+            shelf = parse_qs(urlsplit(url).query).get("shelf")
+            return SIGN_IN_PAGE if shelf == [last_shelf] else read(url)
+
+        with pytest.raises(ValueError, match="unrecognized widget"):
+            refresh(snapshot, read_without_last_shelf)
 
         assert snapshot.read_bytes() == before
+
+    @pytest.mark.parametrize(
+        "response",
+        [
+            pytest.param([""], id="empty bot challenge"),
+            pytest.param([OSError("offline")], id="network error"),
+            pytest.param([quote_page(1, 2), ""], id="second page missing"),
+        ],
+    )
+    def test_quotes_failure_updates_shelves_and_keeps_saved_quotes(
+        self, snapshot, read, response, capsys
+    ):
+        saved = json.loads(snapshot.read_text(encoding="utf-8"))["quotes"]
+        quotes = Mock(side_effect=response)
+
+        refresh(
+            snapshot, lambda url: quotes(url) if url.startswith(QUOTES) else read(url)
+        )
+
+        assert json.loads(snapshot.read_text(encoding="utf-8"))["quotes"] == saved
+        for book in self.first_books(snapshot):
+            assert book["id"] == "123456789"
+        assert "::warning::Could not refresh the quotes" in capsys.readouterr().out
 
     def test_missing_description_keeps_the_book_link(self, snapshot, read):
         before = snapshot.read_bytes()

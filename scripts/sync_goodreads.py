@@ -229,7 +229,14 @@ def refresh(path=SNAPSHOT, read=fetch):
     shelves = [
         {**shelf, "books": widget_books(shelf, read)} for shelf in previous["shelves"]
     ]
-    data = {**previous, "shelves": shelves, "quotes": public_quotes(read)}
+    try:
+        quotes = public_quotes(read)
+    except (OSError, HTTPException, ValueError) as error:
+        # Goodreads can block the quotes page alone. The shelves are still good.
+        # GitHub Actions shows lines that start with ::warning:: on the run's page.
+        print(f"::warning::Could not refresh the quotes, keeping the old ones: {error}")
+        quotes = previous["quotes"]
+    data = {**previous, "shelves": shelves, "quotes": quotes}
     add_book_previews(shelves, previous["shelves"], read)
     validate_reading_list(data)
     for shelf in shelves:
