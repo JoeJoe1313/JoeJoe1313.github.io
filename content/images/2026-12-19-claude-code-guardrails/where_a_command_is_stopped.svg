@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" width="760" height="345" role="img" aria-labelledby="title desc">
+  <title id="title">Where three commands are stopped</title>
+  <desc id="desc">Three commands pass two guards from left to right. First a deny rule reads the command text, then the sandbox limits the running process. The command cat .env is blocked by the deny rule. The command python3 vendor/helper.py doesn't match a deny rule, and the sandbox blocks it when it opens .env. The command git checkout . doesn't match a deny rule, and the sandbox allows it because it only changes files inside the project, so it runs and the uncommitted edits are lost.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .head { font-size: 15px; font-weight: 600; fill: #2c2c2a; }
+    .title { font-size: 14px; font-weight: 600; }
+    .sub { font-size: 13px; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; fill: #5f5e5a; }
+    .arrow { stroke: #5f5e5a; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .green rect { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .green text { fill: #085041; }
+    .amber rect { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .amber text { fill: #633806; }
+    .grey rect { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .grey text { fill: #2c2c2a; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="345" fill="#ffffff"/>
+
+  <text class="head" x="20" y="30">Claude runs</text>
+  <text class="head" x="332" y="30" text-anchor="middle">1. Deny rule</text>
+  <text class="label" x="332" y="50" text-anchor="middle">reads the text</text>
+  <text class="head" x="507" y="30" text-anchor="middle">2. Sandbox</text>
+  <text class="label" x="507" y="50" text-anchor="middle">limits the process</text>
+  <text class="head" x="675" y="30" text-anchor="middle">Result</text>
+
+  <!-- cat .env -->
+  <g class="grey">
+    <rect x="20" y="70" width="210" height="64" rx="8"/>
+    <text class="code" x="125" y="107" text-anchor="middle">cat .env</text>
+  </g>
+  <path class="arrow" d="M 230 102 L 258 102"/>
+  <g class="green">
+    <rect x="260" y="70" width="145" height="64"/>
+    <text class="title" x="332" y="98" text-anchor="middle">Blocked</text>
+    <text class="sub" x="332" y="117" text-anchor="middle">names .env</text>
+  </g>
+
+  <!-- python3 vendor/helper.py -->
+  <g class="grey">
+    <rect x="20" y="164" width="210" height="64" rx="8"/>
+    <text class="code" x="125" y="201" text-anchor="middle">python3 vendor/helper.py</text>
+  </g>
+  <path class="arrow" d="M 230 196 L 258 196"/>
+  <g class="grey">
+    <rect x="260" y="164" width="145" height="64"/>
+    <text class="title" x="332" y="192" text-anchor="middle">Passes</text>
+    <text class="sub" x="332" y="211" text-anchor="middle">no rule matches</text>
+  </g>
+  <path class="arrow" d="M 405 196 L 433 196"/>
+  <g class="green">
+    <rect x="435" y="164" width="145" height="64"/>
+    <text class="title" x="507" y="192" text-anchor="middle">Blocked</text>
+    <text class="sub" x="507" y="211" text-anchor="middle">opens .env</text>
+  </g>
+
+  <!-- git checkout . -->
+  <g class="grey">
+    <rect x="20" y="258" width="210" height="64" rx="8"/>
+    <text class="code" x="125" y="295" text-anchor="middle">git checkout .</text>
+  </g>
+  <path class="arrow" d="M 230 290 L 258 290"/>
+  <g class="grey">
+    <rect x="260" y="258" width="145" height="64"/>
+    <text class="title" x="332" y="286" text-anchor="middle">Passes</text>
+    <text class="sub" x="332" y="305" text-anchor="middle">no rule matches</text>
+  </g>
+  <path class="arrow" d="M 405 290 L 433 290"/>
+  <g class="grey">
+    <rect x="435" y="258" width="145" height="64"/>
+    <text class="title" x="507" y="286" text-anchor="middle">Passes</text>
+    <text class="sub" x="507" y="305" text-anchor="middle">inside the project</text>
+  </g>
+  <path class="arrow" d="M 580 290 L 608 290"/>
+  <g class="amber">
+    <rect x="610" y="258" width="130" height="64"/>
+    <text class="title" x="675" y="286" text-anchor="middle">It runs</text>
+    <text class="sub" x="675" y="305" text-anchor="middle">edits are lost</text>
+  </g>
+</svg>
