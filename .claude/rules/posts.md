@@ -3,13 +3,15 @@ paths:
   - "content/articles/**/*.md"
   - "content/tech-notes/**/*.md"
   - "content/study-notes/**/*.md"
+  - "content/math-notes/**/*.md"
 ---
 
 # Rules for all posts
 
-> Shared by articles, tech notes, and study notes. What differs is in `.claude/rules/articles.md` and
-> `.claude/rules/tech-notes.md`. Builds, deployment, plugins, and theme are in `CLAUDE.md`. Each rule
-> lives in one file only. Paths are from the repository root.
+> Shared by articles, tech notes, study notes, and math notes. What differs is in
+> `.claude/rules/articles.md`, `.claude/rules/tech-notes.md`, and `.claude/rules/math-notes.md`. Builds,
+> deployment, plugins, and theme are in `CLAUDE.md`. Each rule lives in one file only. Paths are from
+> the repository root.
 
 ## Front matter
 
@@ -26,7 +28,8 @@ Status: published
 
 - The filename is `YYYY-MM-DD-<slug>.md`. The slug may be shorter. `Title` is in Title Case.
 - **Never change `Slug` or `Date` on a published post.** The URL is `{slug}.html`, with no date.
-- `Category`: `Mathematics`, `Machine Learning`, `Computer Science`, or `Python`.
+- `Category`: `Mathematics`, `Statistics`, `Econometrics`, `Machine Learning`, `Computer Science`, or
+  `Python`.
 - `Tags`: lowercase. Reuse existing tags before adding one.
 - `Status`: `published`, or `draft` to keep it out of listings. Posts dated in the future aren't
   published until that date.
@@ -43,6 +46,8 @@ Status: published
 - **Math:** only `$...$` inline and `$$...$$` for display, with `$$` on its own lines. The one
   exception is a label, which goes on the opening line: `$$\label{eq:1}`. **Never write `\( \)` or
   `\[ \]`**, including in captions. References to equations are math too: `$\eqref{eq:1}$`.
+  Don't use `\mathcal`: MathJax picks the STIX fonts of macOS when they are there, and they show its
+  letters as empty boxes.
 - **Jinja2 runs in content,** so literal `{{ }}` and `{% %}` need escaping.
 - **Code blocks** name their language (`python`, `bash`, ...). Output may be in a plain block. No `$`
   prompts. Keep lines to at most 76 characters: the column is 687px wide at 1300px, and a longer

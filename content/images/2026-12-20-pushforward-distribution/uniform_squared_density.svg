@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">Squaring a uniform variable</title>
+<desc id="desc">Two density plots at the same scale. On the left, the uniform density is split into four equal blocks a, b, c, and d, each 1/4 wide and 1 high. On the right, after squaring, the blocks cover 0 to 1/16, 1/16 to 1/4, 1/4 to 9/16, and 9/16 to 1, with heights 4, 4/3, 4/5, and 4/7. The curve 1 over 2 times the square root of y runs through them.</desc>
+<rect width="760" height="390" fill="#ffffff"/>
+<defs><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#888780"/></marker></defs>
+<text x="200" y="32" font-size="16" fill="#2c2c2a" text-anchor="middle" font-weight="600">Input: U ~ Uniform(0, 1)</text>
+<text x="580" y="32" font-size="16" fill="#2c2c2a" text-anchor="middle" font-weight="600">Pushforward: Y = U²</text>
+<line x1="60" y1="330" x2="340" y2="330" stroke="#888780" stroke-width="1"/>
+<text x="50" y="335" font-size="13" fill="#5f5e5a" text-anchor="end" font-weight="400">0</text>
+<line x1="60" y1="270" x2="340" y2="270" stroke="#e5e4df" stroke-width="1"/>
+<text x="50" y="275" font-size="13" fill="#5f5e5a" text-anchor="end" font-weight="400">1</text>
+<line x1="60" y1="210" x2="340" y2="210" stroke="#e5e4df" stroke-width="1"/>
+<text x="50" y="215" font-size="13" fill="#5f5e5a" text-anchor="end" font-weight="400">2</text>
+<line x1="60" y1="150" x2="340" y2="150" stroke="#e5e4df" stroke-width="1"/>
+<text x="50" y="155" font-size="13" fill="#5f5e5a" text-anchor="end" font-weight="400">3</text>
+<line x1="60" y1="90" x2="340" y2="90" stroke="#e5e4df" stroke-width="1"/>
+<text x="50" y="95" font-size="13" fill="#5f5e5a" text-anchor="end" font-weight="400">4</text>
+<text x="200" y="376" font-size="15" fill="#2c2c2a" text-anchor="middle" font-weight="400">u</text>
+<line x1="440" y1="330" x2="720" y2="330" stroke="#888780" stroke-width="1"/>
+<text x="430" y="335" font-size="13" fill="#5f5e5a" text-anchor="end" font-weight="400">0</text>
+<line x1="440" y1="270" x2="720" y2="270" stroke="#e5e4df" stroke-width="1"/>
+<text x="430" y="275" font-size="13" fill="#5f5e5a" text-anchor="end" font-weight="400">1</text>
+<line x1="440" y1="210" x2="720" y2="210" stroke="#e5e4df" stroke-width="1"/>
+<text x="430" y="215" font-size="13" fill="#5f5e5a" text-anchor="end" font-weight="400">2</text>
+<line x1="440" y1="150" x2="720" y2="150" stroke="#e5e4df" stroke-width="1"/>
+<text x="430" y="155" font-size="13" fill="#5f5e5a" text-anchor="end" font-weight="400">3</text>
+<line x1="440" y1="90" x2="720" y2="90" stroke="#e5e4df" stroke-width="1"/>
+<text x="430" y="95" font-size="13" fill="#5f5e5a" text-anchor="end" font-weight="400">4</text>
+<text x="580" y="376" font-size="15" fill="#2c2c2a" text-anchor="middle" font-weight="400">y</text>
+<text x="54" y="72" font-size="13" fill="#5f5e5a" text-anchor="middle" font-weight="400">density</text>
+<text x="434" y="72" font-size="13" fill="#5f5e5a" text-anchor="middle" font-weight="400">density</text>
+<rect x="60" y="270" width="70" height="60" rx="0" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="95" y="305" font-size="16" fill="#085041" text-anchor="middle" font-weight="600">a</text>
+<rect x="440" y="90" width="17.5" height="240" rx="0" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="448.75" y="275" font-size="16" fill="#085041" text-anchor="middle" font-weight="600">a</text>
+<rect x="130" y="270" width="70" height="60" rx="0" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="165" y="305" font-size="16" fill="#3c3489" text-anchor="middle" font-weight="600">b</text>
+<rect x="457.5" y="250" width="52.5" height="80" rx="0" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="483.75" y="295" font-size="16" fill="#3c3489" text-anchor="middle" font-weight="600">b</text>
+<rect x="200" y="270" width="70" height="60" rx="0" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="235" y="305" font-size="16" fill="#085041" text-anchor="middle" font-weight="600">c</text>
+<rect x="510" y="282" width="87.5" height="48" rx="0" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="553.75" y="311" font-size="16" fill="#085041" text-anchor="middle" font-weight="600">c</text>
+<rect x="270" y="270" width="70" height="60" rx="0" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="305" y="305" font-size="16" fill="#3c3489" text-anchor="middle" font-weight="600">d</text>
+<rect x="597.5" y="295.714" width="122.5" height="34.2857" rx="0" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="658.75" y="317.857" font-size="16" fill="#3c3489" text-anchor="middle" font-weight="600">d</text>
+<path d="M444.2 84.0 L444.5 94.6 L444.9 104.3 L445.4 113.3 L445.8 121.5 L446.2 129.2 L446.7 136.3 L447.2 142.9 L447.7 149.1 L448.2 154.9 L448.8 160.3 L449.3 165.5 L449.9 170.3 L450.5 174.8 L451.1 179.1 L451.7 183.1 L452.3 187.0 L453.0 190.6 L453.6 194.1 L454.3 197.4 L455.0 200.5 L455.8 203.5 L456.5 206.4 L457.2 209.1 L458.0 211.7 L458.8 214.2 L459.6 216.6 L460.4 218.9 L461.3 221.2 L462.1 223.3 L463.0 225.3 L463.9 227.3 L464.8 229.2 L465.7 231.0 L466.7 232.8 L467.6 234.5 L468.6 236.1 L469.6 237.7 L470.6 239.2 L471.6 240.7 L472.6 242.1 L473.7 243.5 L474.8 244.9 L475.9 246.2 L477.0 247.4 L478.1 248.7 L479.2 249.9 L480.4 251.0 L481.6 252.2 L482.8 253.2 L484.0 254.3 L485.2 255.3 L486.5 256.3 L487.7 257.3 L489.0 258.3 L490.3 259.2 L491.6 260.1 L492.9 261.0 L494.3 261.9 L495.6 262.7 L497.0 263.5 L498.4 264.3 L499.8 265.1 L501.2 265.9 L502.7 266.6 L504.2 267.3 L505.6 268.0 L507.1 268.7 L508.6 269.4 L510.2 270.1 L511.7 270.7 L513.3 271.4 L514.9 272.0 L516.5 272.6 L518.1 273.2 L519.7 273.8 L521.4 274.3 L523.0 274.9 L524.7 275.5 L526.4 276.0 L528.1 276.5 L529.8 277.0 L531.6 277.5 L533.4 278.0 L535.1 278.5 L536.9 279.0 L538.8 279.5 L540.6 279.9 L542.4 280.4 L544.3 280.8 L546.2 281.3 L548.1 281.7 L550.0 282.1 L552.0 282.6 L553.9 283.0 L555.9 283.4 L557.9 283.8 L559.9 284.1 L561.9 284.5 L563.9 284.9 L566.0 285.3 L568.0 285.6 L570.1 286.0 L572.2 286.3 L574.3 286.7 L576.5 287.0 L578.6 287.4 L580.8 287.7 L583.0 288.0 L585.2 288.3 L587.4 288.7 L589.7 289.0 L591.9 289.3 L594.2 289.6 L596.5 289.9 L598.8 290.2 L601.1 290.5 L603.4 290.7 L605.8 291.0 L608.2 291.3 L610.6 291.6 L613.0 291.8 L615.4 292.1 L617.8 292.4 L620.3 292.6 L622.8 292.9 L625.3 293.1 L627.8 293.4 L630.3 293.6 L632.8 293.9 L635.4 294.1 L638.0 294.3 L640.6 294.6 L643.2 294.8 L645.8 295.0 L648.4 295.2 L651.1 295.4 L653.8 295.7 L656.5 295.9 L659.2 296.1 L661.9 296.3 L664.7 296.5 L667.4 296.7 L670.2 296.9 L673.0 297.1 L675.8 297.3 L678.6 297.5 L681.5 297.7 L684.3 297.9 L687.2 298.1 L690.1 298.3 L693.0 298.4 L696.0 298.6 L698.9 298.8 L701.9 299.0 L704.8 299.2 L707.8 299.3 L710.9 299.5 L713.9 299.7 L716.9 299.8 L720.0 300.0" fill="none" stroke="#854f0b" stroke-width="2.5"/>
+<text x="526" y="195" font-size="14" fill="#633806" text-anchor="start" font-weight="600">density 1 / (2√y)</text>
+<line x1="522" y1="191" x2="463.657" y2="207" stroke="#854f0b" stroke-width="1"/>
+<line x1="60" y1="330" x2="60" y2="335" stroke="#888780" stroke-width="1"/>
+<text x="60" y="352" font-size="13" fill="#5f5e5a" text-anchor="middle" font-weight="400">0</text>
+<line x1="130" y1="330" x2="130" y2="335" stroke="#888780" stroke-width="1"/>
+<text x="130" y="352" font-size="13" fill="#5f5e5a" text-anchor="middle" font-weight="400">1/4</text>
+<line x1="200" y1="330" x2="200" y2="335" stroke="#888780" stroke-width="1"/>
+<text x="200" y="352" font-size="13" fill="#5f5e5a" text-anchor="middle" font-weight="400">1/2</text>
+<line x1="270" y1="330" x2="270" y2="335" stroke="#888780" stroke-width="1"/>
+<text x="270" y="352" font-size="13" fill="#5f5e5a" text-anchor="middle" font-weight="400">3/4</text>
+<line x1="340" y1="330" x2="340" y2="335" stroke="#888780" stroke-width="1"/>
+<text x="340" y="352" font-size="13" fill="#5f5e5a" text-anchor="middle" font-weight="400">1</text>
+<line x1="440" y1="330" x2="440" y2="335" stroke="#888780" stroke-width="1"/>
+<text x="437" y="352" font-size="13" fill="#5f5e5a" text-anchor="middle" font-weight="400">0</text>
+<line x1="457.5" y1="330" x2="457.5" y2="335" stroke="#888780" stroke-width="1"/>
+<text x="461.5" y="352" font-size="13" fill="#5f5e5a" text-anchor="middle" font-weight="400">1/16</text>
+<line x1="510" y1="330" x2="510" y2="335" stroke="#888780" stroke-width="1"/>
+<text x="510" y="352" font-size="13" fill="#5f5e5a" text-anchor="middle" font-weight="400">1/4</text>
+<line x1="597.5" y1="330" x2="597.5" y2="335" stroke="#888780" stroke-width="1"/>
+<text x="597.5" y="352" font-size="13" fill="#5f5e5a" text-anchor="middle" font-weight="400">9/16</text>
+<line x1="720" y1="330" x2="720" y2="335" stroke="#888780" stroke-width="1"/>
+<text x="720" y="352" font-size="13" fill="#5f5e5a" text-anchor="middle" font-weight="400">1</text>
+<line x1="352" y1="150" x2="398" y2="150" stroke="#888780" stroke-width="2" marker-end="url(#n)"/>
+<text x="375" y="138" font-size="15" fill="#2c2c2a" text-anchor="middle" font-weight="600">u ↦ u²</text>
+<text x="200" y="165" font-size="14" fill="#2c2c2a" text-anchor="middle" font-weight="400">Every block holds</text>
+<text x="200" y="185" font-size="14" fill="#2c2c2a" text-anchor="middle" font-weight="400">1/4 of the probability</text>
+</svg>

@@ -36,7 +36,7 @@ Articles, tutorials, and longer reads from {{ SITENAME|striptags|e }}.
         {% set posts_view = 'articles' %}
         {% include '_includes/posts_navigation.html' %}
         <p class="posts-intro">Articles, tutorials, and longer reads.</p>
-        {% set archive_entries = dates|reject('in', posts.notes)|reject('in', posts.study) %}
+        {% set archive_entries = dates|reject('in', posts.notes)|reject('in', posts.study)|reject('in', posts.math) %}
         {% set archive_empty_message = 'No articles have been published yet.' %}
         {% include '_includes/posts_archive.html' %}
     </div>

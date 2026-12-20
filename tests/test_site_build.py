@@ -40,7 +40,7 @@ def build(content, output):
 def make_content(tmp_path):
     """An empty content folder that has the real pages and images."""
     content = tmp_path / "content"
-    for name in ("articles", "tech-notes", "study-notes"):
+    for name in ("articles", "tech-notes", "study-notes", "math-notes"):
         (content / name).mkdir(parents=True)
     for name in ("code", "data", "images", "pages", "theme"):
         (content / name).symlink_to(ROOT / "content" / name)
@@ -100,6 +100,7 @@ def test_each_kind_of_post_is_listed_only_on_its_own_tab(tmp_path):
     write_post(content / "articles", "in-articles")
     write_post(content / "tech-notes", "in-tech-notes", tags="python, tech-notes")
     write_post(content / "study-notes", "in-study-notes", tags="python, study-notes")
+    write_post(content / "math-notes", "in-math-notes", tags="python, math-notes")
 
     result = build(content, output)
 
@@ -107,6 +108,7 @@ def test_each_kind_of_post_is_listed_only_on_its_own_tab(tmp_path):
     assert listed_posts(output / "archives.html") == {"in-articles"}
     assert listed_posts(output / "tech-notes.html") == {"in-tech-notes"}
     assert listed_posts(output / "study-notes.html") == {"in-study-notes"}
+    assert listed_posts(output / "math-notes.html") == {"in-math-notes"}
     assert listed_posts(output / "index.html") == {"in-articles", "in-tech-notes"}
 
 

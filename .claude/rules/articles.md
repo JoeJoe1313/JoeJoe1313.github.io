@@ -19,7 +19,8 @@ paths:
 ## What an article is
 
 A long-form post that works through one subject from start to finish. A single concept that fits in
-five minutes is a tech note.
+a few minutes is a note: a math note for mathematics, statistics, or econometrics, and a tech note
+otherwise.
 
 | Kind | Goal |
 | --- | --- |

@@ -30,7 +30,7 @@
 
 {% block content %}
 {% from '_includes/_defaults.html' import LANDING_PAGE_TITLE, PROJECTS, PROJECTS_TITLE with context %}
-{% set regular_articles = articles|reject('in', posts.notes)|reject('in', posts.study)|list %}
+{% set regular_articles = articles|reject('in', posts.notes)|reject('in', posts.study)|reject('in', posts.math)|list %}
 
 {% set landing_page = namespace(page=false) %}
 {% for p in hidden_pages if p.slug == "landing-page-about-hidden" %}

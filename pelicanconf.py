@@ -5,7 +5,7 @@ SITENAME = "JoJo's Blog"
 SITEURL = ""
 
 PATH = "content"
-ARTICLE_PATHS = ["articles", "tech-notes", "study-notes"]
+ARTICLE_PATHS = ["articles", "tech-notes", "study-notes", "math-notes"]
 PAGE_PATHS = ["pages"]
 PAGE_SAVE_AS = "{slug}.html"
 PAGE_URL = "{slug}.html"
@@ -98,6 +98,7 @@ DIRECT_TEMPLATES = (
     "search",
     "tech_notes",
     "study_notes",
+    "math_notes",
 )
 SEARCH_SAVE_AS = "search.html"
 SEARCH_URL = "search.html"
@@ -105,6 +106,8 @@ TECH_NOTES_SAVE_AS = "tech-notes.html"
 TECH_NOTES_URL = "tech-notes.html"
 STUDY_NOTES_SAVE_AS = "study-notes.html"
 STUDY_NOTES_URL = "study-notes.html"
+MATH_NOTES_SAVE_AS = "math-notes.html"
+MATH_NOTES_URL = "math-notes.html"
 STORK_INPUT_OPTIONS = {
     "html_selector": ".article-content",
 }

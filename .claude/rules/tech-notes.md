@@ -13,7 +13,8 @@ paths:
 ## What a tech note is
 
 One concept, explained in about five minutes to a developer who hasn't used it. Long derivations,
-tutorials, and opinion pieces belong in `content/articles/`.
+tutorials, and opinion pieces belong in `content/articles/`. Concepts from mathematics, statistics, or
+econometrics belong in `content/math-notes/`, with their own rules.
 
 `Category` is `Computer Science`, and `Tags` must include `tech-notes`. The theme uses that tag to
 separate notes from articles.

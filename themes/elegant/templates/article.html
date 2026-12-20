@@ -32,13 +32,15 @@
 <article itemscope>
 <div class="row-fluid">
     <header class="page-header span10 offset2">
-        {% if is_tech_note or is_study_note %}
+        {% if is_tech_note or is_study_note or is_math_note %}
         {% from '_includes/_defaults.html' import ARCHIVES_URL with context %}
         <nav class="post-breadcrumb" aria-label="Breadcrumb">
             <a href="{{ SITEURL }}/{{ ARCHIVES_URL }}">Posts</a>
             <span aria-hidden="true">/</span>
             {% if is_study_note %}
             <a href="{{ SITEURL }}/{{ STUDY_NOTES_URL }}">Study Notes</a>
+            {% elif is_math_note %}
+            <a href="{{ SITEURL }}/{{ MATH_NOTES_URL }}">Math Notes</a>
             {% else %}
             <a href="{{ SITEURL }}/{{ TECH_NOTES_URL }}">Tech Notes</a>
             {% endif %}
