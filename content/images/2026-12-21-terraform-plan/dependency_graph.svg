@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-labelledby="title desc">
+<title id="title">Dependency graph of the example stack</title>
+<desc id="desc">Five resources. docker_network.app, docker_image.redis, and docker_image.nginx depend on nothing. docker_container.cache needs docker_network.app and docker_image.redis. docker_container.web needs docker_container.cache and docker_image.nginx. A dashed arrow from docker_network.app to docker_container.web marks a dependency that is implied through cache, which terraform graph leaves out.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5f5e5a"/>
+</marker>
+<style>
+.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+</style>
+</defs>
+<rect width="760" height="340" fill="#ffffff"/>
+
+<!-- Resources with no dependencies (shared or stored things) -->
+<rect x="20" y="40" width="215" height="60" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="127.5" y="66" text-anchor="middle" class="mono" font-size="14" fill="#3c3489">docker_network.app</text>
+<text x="127.5" y="87" text-anchor="middle" class="sans" font-size="13" fill="#3c3489">network app</text>
+
+<rect x="20" y="130" width="215" height="60" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="127.5" y="156" text-anchor="middle" class="mono" font-size="14" fill="#3c3489">docker_image.redis</text>
+<text x="127.5" y="177" text-anchor="middle" class="sans" font-size="13" fill="#3c3489">redis:8-alpine</text>
+
+<rect x="20" y="220" width="215" height="60" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="127.5" y="246" text-anchor="middle" class="mono" font-size="14" fill="#3c3489">docker_image.nginx</text>
+<text x="127.5" y="267" text-anchor="middle" class="sans" font-size="13" fill="#3c3489">nginx:1.29</text>
+
+<!-- Containers (the services) -->
+<rect x="272" y="85" width="215" height="60" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="379.5" y="111" text-anchor="middle" class="mono" font-size="14" fill="#085041">docker_container.cache</text>
+<text x="379.5" y="132" text-anchor="middle" class="sans" font-size="13" fill="#085041">container cache</text>
+
+<rect x="525" y="175" width="215" height="60" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="632.5" y="201" text-anchor="middle" class="mono" font-size="14" fill="#085041">docker_container.web</text>
+<text x="632.5" y="222" text-anchor="middle" class="sans" font-size="13" fill="#085041">container web, port 8080</text>
+
+<!-- Dependencies: arrow points from what must exist first -->
+<line x1="235" y1="78" x2="270" y2="103" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="235" y1="152" x2="270" y2="128" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="487" y1="125" x2="523" y2="192" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="235" y1="250" x2="523" y2="218" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- Implied dependency, left out by terraform graph -->
+<path d="M235,55 C400,0 600,10 632.5,172" fill="none" stroke="#5f5e5a" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+
+<!-- Legend -->
+<line x1="20" y1="316" x2="62" y2="316" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="72" y="321" class="sans" font-size="13" fill="#2c2c2a">must exist first</text>
+<line x1="230" y1="316" x2="272" y2="316" stroke="#5f5e5a" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="282" y="321" class="sans" font-size="13" fill="#2c2c2a">implied through cache, so terraform graph leaves it out</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img" aria-labelledby="title desc">
+<title id="title">What a Terraform plan compares</title>
+<desc id="desc">main.tf holds what you want: docker_container.web on external port 8080. terraform.tfstate holds what Terraform last saw: docker_container.web is container afd79f66ca4f. Docker holds what really exists. Step 1, refresh, reads Docker into the state. Step 2, terraform plan, compares main.tf with the refreshed state and lists creates, updates, destroys, and replacements. Step 3, apply, makes those changes in Docker.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5f5e5a"/>
+</marker>
+<style>
+.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+</style>
+</defs>
+<rect width="760" height="370" fill="#ffffff"/>
+
+<!-- main.tf: what you want -->
+<rect x="20" y="30" width="215" height="140" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="127.5" y="62" text-anchor="middle" class="mono" font-size="16" font-weight="bold" fill="#085041">main.tf</text>
+<text x="127.5" y="86" text-anchor="middle" class="sans" font-size="14" fill="#085041">What you want</text>
+<text x="127.5" y="120" text-anchor="middle" class="mono" font-size="13" fill="#085041">docker_container.web</text>
+<text x="127.5" y="142" text-anchor="middle" class="mono" font-size="13" fill="#085041">external = 8080</text>
+
+<!-- terraform plan -->
+<rect x="272" y="30" width="215" height="140" rx="8" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+<text x="379.5" y="62" text-anchor="middle" class="mono" font-size="16" font-weight="bold" fill="#2c2c2a">terraform plan</text>
+<text x="379.5" y="86" text-anchor="middle" class="sans" font-size="14" fill="#2c2c2a">2. Compares main.tf with</text>
+<text x="379.5" y="104" text-anchor="middle" class="sans" font-size="14" fill="#2c2c2a">the refreshed state</text>
+<text x="379.5" y="132" text-anchor="middle" class="mono" font-size="13" fill="#2c2c2a">+ create   ~ update</text>
+<text x="379.5" y="152" text-anchor="middle" class="mono" font-size="13" fill="#2c2c2a">- destroy  -/+ replace</text>
+
+<!-- terraform.tfstate: what Terraform last saw -->
+<rect x="525" y="30" width="215" height="140" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="632.5" y="62" text-anchor="middle" class="mono" font-size="16" font-weight="bold" fill="#3c3489">terraform.tfstate</text>
+<text x="632.5" y="86" text-anchor="middle" class="sans" font-size="14" fill="#3c3489">What Terraform last saw</text>
+<text x="632.5" y="120" text-anchor="middle" class="mono" font-size="13" fill="#3c3489">docker_container.web</text>
+<text x="632.5" y="142" text-anchor="middle" class="mono" font-size="13" fill="#3c3489">→ afd79f66ca4f</text>
+
+<!-- Docker: what really exists -->
+<rect x="272" y="250" width="468" height="95" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+<text x="506" y="280" text-anchor="middle" class="sans" font-size="16" font-weight="bold" fill="#633806">Docker</text>
+<text x="506" y="302" text-anchor="middle" class="sans" font-size="14" fill="#633806">What really exists</text>
+<text x="506" y="326" text-anchor="middle" class="mono" font-size="13" fill="#633806">container afd79f66ca4f, named web, port 8080</text>
+
+<!-- arrows into the plan -->
+<line x1="235" y1="100" x2="270" y2="100" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="525" y1="100" x2="489" y2="100" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- 1. refresh: Docker to state -->
+<line x1="632.5" y1="250" x2="632.5" y2="173" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="642" y="216" class="sans" font-size="14" fill="#2c2c2a">1. refresh</text>
+
+<!-- 3. apply: plan to Docker -->
+<line x1="379.5" y1="170" x2="379.5" y2="247" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="389" y="216" class="sans" font-size="14" fill="#2c2c2a">3. apply</text>
+
+<!-- which command runs which steps -->
+<text x="20" y="282" class="mono" font-size="13" fill="#2c2c2a">terraform plan</text>
+<text x="20" y="300" class="sans" font-size="14" fill="#2c2c2a">runs steps 1 and 2.</text>
+<text x="20" y="326" class="mono" font-size="13" fill="#2c2c2a">terraform apply</text>
+<text x="20" y="344" class="sans" font-size="14" fill="#2c2c2a">runs all three, updating the state.</text>
+</svg>

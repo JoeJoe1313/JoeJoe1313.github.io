@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" role="img" aria-labelledby="title desc">
+<title id="title">Two orders for replacing a container</title>
+<desc id="desc">Top: by default, Terraform destroys the old web container on port 8080 first and then creates the new one on port 8081, so for a moment no container exists. Bottom: with create_before_destroy, Terraform creates the new container web-8081 on port 8081 while the old one still runs, then destroys the old one, which it calls deposed. While both exist, their names and ports must differ.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#5f5e5a"/>
+</marker>
+<style>
+.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+</style>
+</defs>
+<rect width="760" height="350" fill="#ffffff"/>
+
+<!-- Default: destroy, then create -->
+<text x="20" y="30" class="sans" font-size="15" font-weight="bold" fill="#2c2c2a">Default: destroy, then create</text>
+<text x="740" y="30" text-anchor="end" class="mono" font-size="14" fill="#2c2c2a">-/+</text>
+
+<text x="20" y="67" class="sans" font-size="14" fill="#2c2c2a">old object</text>
+<rect x="150" y="50" width="250" height="26" rx="4" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+<text x="275" y="68" text-anchor="middle" class="mono" font-size="13" fill="#633806">web, port 8080</text>
+
+<text x="20" y="109" class="sans" font-size="14" fill="#2c2c2a">new object</text>
+<rect x="470" y="92" width="270" height="26" rx="4" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="605" y="110" text-anchor="middle" class="mono" font-size="13" fill="#085041">web, port 8081</text>
+
+<line x1="400" y1="128" x2="400" y2="138" stroke="#888780" stroke-width="1.5"/>
+<line x1="470" y1="128" x2="470" y2="138" stroke="#888780" stroke-width="1.5"/>
+<line x1="400" y1="138" x2="470" y2="138" stroke="#888780" stroke-width="1.5"/>
+<text x="435" y="157" text-anchor="middle" class="sans" font-size="13" fill="#2c2c2a">no container</text>
+
+<!-- create_before_destroy: create, then destroy -->
+<text x="20" y="200" class="sans" font-size="15" font-weight="bold" fill="#2c2c2a">create_before_destroy: create, then destroy</text>
+<text x="740" y="200" text-anchor="end" class="mono" font-size="14" fill="#2c2c2a">+/-</text>
+
+<text x="20" y="237" class="sans" font-size="14" fill="#2c2c2a">old object</text>
+<rect x="150" y="220" width="320" height="26" rx="4" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+<text x="250" y="238" text-anchor="middle" class="mono" font-size="13" fill="#633806">web, port 8080</text>
+<text x="478" y="238" class="sans" font-size="13" fill="#2c2c2a">deposed, then destroyed</text>
+
+<text x="20" y="279" class="sans" font-size="14" fill="#2c2c2a">new object</text>
+<rect x="330" y="262" width="410" height="26" rx="4" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="605" y="280" text-anchor="middle" class="mono" font-size="13" fill="#085041">web-8081, port 8081</text>
+
+<line x1="330" y1="298" x2="330" y2="308" stroke="#888780" stroke-width="1.5"/>
+<line x1="470" y1="298" x2="470" y2="308" stroke="#888780" stroke-width="1.5"/>
+<line x1="330" y1="308" x2="470" y2="308" stroke="#888780" stroke-width="1.5"/>
+<text x="400" y="327" text-anchor="middle" class="sans" font-size="13" fill="#2c2c2a">both exist: names and ports must differ</text>
+
+<!-- time axis -->
+<line x1="150" y1="342" x2="300" y2="342" stroke="#888780" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="20" y="346" class="sans" font-size="13" fill="#2c2c2a">time</text>
+</svg>
