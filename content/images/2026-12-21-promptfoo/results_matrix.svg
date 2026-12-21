@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" width="760" height="384" role="img" aria-labelledby="title desc">
+<title id="title">Results of the eval: two prompts on four test cases</title>
+<desc id="desc">A grid with one row per test case and one column per prompt. Prompt 1 fails all four tests: it answers "Classification: Billing", "Classification: bug", "Classification: feature_request", and "Classification: Billing" followed by an explanation. Prompt 2 passes all four, answering billing, bug, feature_request, and billing.</desc>
+<defs>
+<style>
+.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+</style>
+</defs>
+<rect width="760" height="384" fill="#ffffff"/>
+
+<!-- header -->
+<rect x="20" y="16" width="250" height="56" rx="6" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+<text x="34" y="40" class="sans" font-size="14" font-weight="bold" fill="#2c2c2a">Test case</text>
+<text x="34" y="60" class="sans" font-size="13" fill="#2c2c2a">message, expected category</text>
+
+<rect x="280" y="16" width="280" height="56" rx="6" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+<text x="294" y="40" class="sans" font-size="14" font-weight="bold" fill="#2c2c2a">Prompt 1</text>
+<text x="294" y="60" class="sans" font-size="13" fill="#2c2c2a">0 of 4 passed</text>
+
+<rect x="570" y="16" width="170" height="56" rx="6" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+<text x="584" y="40" class="sans" font-size="14" font-weight="bold" fill="#2c2c2a">Prompt 2</text>
+<text x="584" y="60" class="sans" font-size="13" fill="#2c2c2a">4 of 4 passed</text>
+
+<!-- row 1 -->
+<rect x="20" y="82" width="250" height="66" rx="6" fill="#ffffff" stroke="#888780" stroke-width="1"/>
+<text x="34" y="103" class="sans" font-size="13" fill="#2c2c2a">I was charged twice for my</text>
+<text x="34" y="120" class="sans" font-size="13" fill="#2c2c2a">subscription this month.</text>
+<text x="34" y="139" class="mono" font-size="13" fill="#5f5e5a">billing</text>
+<rect x="280" y="82" width="280" height="66" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+<text x="294" y="103" class="sans" font-size="13" font-weight="bold" fill="#633806">FAIL</text>
+<text x="294" y="124" class="mono" font-size="13" fill="#633806">Classification: Billing</text>
+<rect x="570" y="82" width="170" height="66" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="584" y="103" class="sans" font-size="13" font-weight="bold" fill="#085041">PASS</text>
+<text x="584" y="124" class="mono" font-size="13" fill="#085041">billing</text>
+
+<!-- row 2 -->
+<rect x="20" y="156" width="250" height="66" rx="6" fill="#ffffff" stroke="#888780" stroke-width="1"/>
+<text x="34" y="177" class="sans" font-size="13" fill="#2c2c2a">The export button does nothing</text>
+<text x="34" y="194" class="sans" font-size="13" fill="#2c2c2a">when I click it.</text>
+<text x="34" y="213" class="mono" font-size="13" fill="#5f5e5a">bug</text>
+<rect x="280" y="156" width="280" height="66" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+<text x="294" y="177" class="sans" font-size="13" font-weight="bold" fill="#633806">FAIL</text>
+<text x="294" y="198" class="mono" font-size="13" fill="#633806">Classification: bug</text>
+<rect x="570" y="156" width="170" height="66" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="584" y="177" class="sans" font-size="13" font-weight="bold" fill="#085041">PASS</text>
+<text x="584" y="198" class="mono" font-size="13" fill="#085041">bug</text>
+
+<!-- row 3 -->
+<rect x="20" y="230" width="250" height="66" rx="6" fill="#ffffff" stroke="#888780" stroke-width="1"/>
+<text x="34" y="251" class="sans" font-size="13" fill="#2c2c2a">Could you add a dark mode to</text>
+<text x="34" y="268" class="sans" font-size="13" fill="#2c2c2a">the dashboard?</text>
+<text x="34" y="287" class="mono" font-size="13" fill="#5f5e5a">feature_request</text>
+<rect x="280" y="230" width="280" height="66" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+<text x="294" y="251" class="sans" font-size="13" font-weight="bold" fill="#633806">FAIL</text>
+<text x="294" y="272" class="mono" font-size="13" fill="#633806">Classification: feature_request</text>
+<rect x="570" y="230" width="170" height="66" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="584" y="251" class="sans" font-size="13" font-weight="bold" fill="#085041">PASS</text>
+<text x="584" y="272" class="mono" font-size="13" fill="#085041">feature_request</text>
+
+<!-- row 4 -->
+<rect x="20" y="304" width="250" height="66" rx="6" fill="#ffffff" stroke="#888780" stroke-width="1"/>
+<text x="34" y="325" class="sans" font-size="13" fill="#2c2c2a">The app crashed while I was</text>
+<text x="34" y="342" class="sans" font-size="13" fill="#2c2c2a">paying, and now I see two charges.</text>
+<text x="34" y="361" class="mono" font-size="13" fill="#5f5e5a">billing</text>
+<rect x="280" y="304" width="280" height="66" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+<text x="294" y="325" class="sans" font-size="13" font-weight="bold" fill="#633806">FAIL</text>
+<text x="294" y="346" class="mono" font-size="13" fill="#633806">Classification: Billing</text>
+<text x="294" y="363" class="sans" font-size="13" fill="#633806">then a paragraph explaining why</text>
+<rect x="570" y="304" width="170" height="66" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="584" y="325" class="sans" font-size="13" font-weight="bold" fill="#085041">PASS</text>
+<text x="584" y="346" class="mono" font-size="13" fill="#085041">billing</text>
+</svg>

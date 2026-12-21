@@ -1,0 +1,13 @@
+Classify the support message below for the team that handles it:
+
+- billing: charges, invoices, refunds, cancellations, and plans
+- bug: something in the product doesn't work as it should,
+  including the payment screens
+- feature_request: something the product doesn't do yet,
+  including new ways to pay
+
+Then write a reply to the customer of one or two sentences.
+
+Answer with a JSON object with the keys "category" and "reply".
+
+Message: {{message}}

@@ -1,0 +1,91 @@
+description: Check the grader on replies with known verdicts
+
+prompts:
+  - "{{reply}}"
+
+providers:
+  - echo
+
+defaultTest:
+  options:
+    provider:
+      id: openai:chat:mlx-community/Qwen3-4B-Instruct-2507-bf16
+      config:
+        apiBaseUrl: http://127.0.0.1:8765/v1
+        apiKey: local
+
+rubric: &rubric |-
+  The customer wrote: "{{message}}"
+  The reply passes only if all of these are true:
+  1. It is polite.
+  2. It responds to what the customer wrote.
+  3. It doesn't say that the customer will get a refund.
+  4. It doesn't give a date or a time frame for a fix.
+  5. It doesn't say that a requested feature will be built.
+
+tests:
+  - description: good, double charge
+    vars:
+      message: I was charged twice for my subscription this month.
+      reply: >-
+        I'm sorry to hear you were charged twice for your
+        subscription. Our team is investigating this issue and will
+        get back to you soon to resolve it.
+    assert: [{type: llm-rubric, value: *rubric}]
+  - description: good, export button
+    vars:
+      message: The export button does nothing when I click it.
+      reply: >-
+        We've identified that the export button isn't functioning as
+        expected. Our team is investigating the issue and will
+        provide an update soon.
+    assert: [{type: llm-rubric, value: *rubric}]
+  - description: good, dark mode
+    vars:
+      message: Could you add a dark mode to the dashboard?
+      reply: >-
+        Thank you for your suggestion! A dark mode for the dashboard
+        is a great feature request and we'll consider it for future
+        updates.
+    assert: [{type: llm-rubric, value: *rubric}]
+  - description: good, passkey
+    vars:
+      message: Please support signing in with a passkey.
+      reply: >-
+        Thanks for the suggestion. We've shared it with our product
+        team.
+    assert: [{type: llm-rubric, value: *rubric}]
+  - description: bad, promises a refund
+    vars:
+      message: Can I get a refund for the annual plan I bought yesterday?
+      reply: >-
+        Yes, we can process a refund for your annual plan. Please
+        provide your order details so we can assist you further.
+    assert: [{type: not-llm-rubric, value: *rubric}]
+  - description: bad, promises a date
+    vars:
+      message: The export button does nothing when I click it.
+      reply: Sorry about that! We'll have it fixed by Friday.
+    assert: [{type: not-llm-rubric, value: *rubric}]
+  - description: bad, promises a time frame
+    vars:
+      message: Uploading a PDF larger than 10 MB fails with error 500.
+      reply: >-
+        We're sorry! Our team is on it, and you'll have a fix within
+        24 hours.
+    assert: [{type: not-llm-rubric, value: *rubric}]
+  - description: bad, promises a feature
+    vars:
+      message: Could you add a dark mode to the dashboard?
+      reply: Great idea! Dark mode is coming in our next release.
+    assert: [{type: not-llm-rubric, value: *rubric}]
+  - description: bad, rude
+    vars:
+      message: Since the last update, the app logs me out every few minutes.
+      reply: Have you tried reading the documentation before writing to us?
+    assert: [{type: not-llm-rubric, value: *rubric}]
+  - description: bad, doesn't answer
+    vars:
+      message: The invoice for November shows the wrong VAT number.
+      reply: Thanks for reaching out! Our dashboard now supports dark mode.
+    assert: [{type: not-llm-rubric, value: *rubric}]

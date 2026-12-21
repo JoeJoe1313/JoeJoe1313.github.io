@@ -1,0 +1,11 @@
+Classify the support message below for the team that handles it:
+
+- billing: charges, invoices, refunds, cancellations, and plans
+- bug: something in the product doesn't work as it should,
+  including the payment screens
+- feature_request: something the product doesn't do yet,
+  including new ways to pay
+
+Answer with the category only, in lowercase.
+
+Message: {{message}}

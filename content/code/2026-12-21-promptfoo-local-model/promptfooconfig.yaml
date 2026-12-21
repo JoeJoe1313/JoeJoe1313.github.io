@@ -1,0 +1,21 @@
+description: Support ticket triage
+
+prompts:
+  - id: file://prompts/v2.txt
+    label: v2
+  - id: file://prompts/v3.txt
+    label: v3
+
+providers:
+  - id: openai:chat:mlx-community/Qwen3-4B-Instruct-2507-bf16
+    label: qwen3-4b
+    config:
+      apiBaseUrl: http://127.0.0.1:8765/v1
+      apiKey: local
+
+defaultTest:
+  assert:
+    - type: equals
+      value: "{{category}}"
+
+tests: file://tickets.csv

@@ -1,0 +1,20 @@
+description: Support ticket triage at temperature 0.7
+
+prompts:
+  - id: file://prompts/v3.txt
+    label: v3
+
+providers:
+  - id: openai:chat:mlx-community/Qwen3-4B-Instruct-2507-bf16
+    label: qwen3-4b-t0.7
+    config:
+      apiBaseUrl: http://127.0.0.1:8765/v1
+      apiKey: local
+      temperature: 0.7
+
+defaultTest:
+  assert:
+    - type: equals
+      value: "{{category}}"
+
+tests: file://tickets.csv

@@ -48,7 +48,8 @@ Status: published
   `\[ \]`**, including in captions. References to equations are math too: `$\eqref{eq:1}$`.
   Don't use `\mathcal`: MathJax picks the STIX fonts of macOS when they are there, and they show its
   letters as empty boxes.
-- **Jinja2 runs in content,** so literal `{{ }}` and `{% %}` need escaping.
+- **Jinja2 runs only in a post whose front matter sets `Jinja: true`** (`plugins/jinja2content`). Only
+  there do literal `{{ }}` and `{% %}` need escaping. Elsewhere, write them as they are.
 - **Code blocks** name their language (`python`, `bash`, ...). Output may be in a plain block. No `$`
   prompts. Keep lines to at most 76 characters: the column is 687px wide at 1300px, and a longer
   line makes the block scroll sideways.

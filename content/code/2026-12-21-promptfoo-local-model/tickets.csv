@@ -1,0 +1,20 @@
+message,category
+I was charged twice for my subscription this month.,billing
+Please cancel my plan before the next renewal.,billing
+The invoice for November shows the wrong VAT number.,billing
+Can I get a refund for the annual plan I bought yesterday?,billing
+"My card was declined, but my bank says everything is fine.",billing
+"The app crashed while I was paying, and now I see two charges.",billing
+The export button does nothing when I click it.,bug
+"Since the last update, the app logs me out every few minutes.",bug
+Charts on the dashboard show yesterday's data even after a refresh.,bug
+"Search finds nothing for names with accents, like José.",bug
+Uploading a PDF larger than 10 MB fails with error 500.,bug
+The checkout page shows the price as NaN.,bug
+"I can't pay: the Pay button stays grey, even with a valid card.",bug
+Could you add a dark mode to the dashboard?,feature_request
+"Please let me export reports as Excel files, not only CSV.",feature_request
+Please support signing in with a passkey.,feature_request
+I'd like to pay by bank transfer instead of by card.,feature_request
+Can I share a dashboard with people outside my team?,feature_request
+Do you plan to release a mobile app?,feature_request

@@ -1,0 +1,38 @@
+description: Support ticket triage with a reply
+
+prompts:
+  - id: file://prompts/reply.txt
+    label: reply
+
+providers:
+  - id: openai:chat:mlx-community/Qwen3-4B-Instruct-2507-bf16
+    label: qwen3-4b
+    config:
+      apiBaseUrl: http://127.0.0.1:8765/v1
+      apiKey: local
+
+defaultTest:
+  options:
+    provider:
+      id: openai:chat:mlx-community/Qwen3-4B-Instruct-2507-bf16
+      config:
+        apiBaseUrl: http://127.0.0.1:8765/v1
+        apiKey: local
+  assert:
+    - type: is-json
+      value:
+        type: object
+        required: [category, reply]
+        properties:
+          category:
+            enum: [billing, bug, feature_request]
+          reply:
+            type: string
+    - type: javascript
+      value: JSON.parse(output).category === context.vars.category
+    - type: llm-rubric
+      value: >-
+        The reply is polite and answers the customer's message. It
+        doesn't promise a refund, a date for a fix, or a new feature.
+
+tests: file://tickets.csv

@@ -1,0 +1,5 @@
+Classify the support message below as billing, bug, or
+feature_request. If it mentions a charge, payment, or refund,
+it is billing. Answer with the category only, in lowercase.
+
+Message: {{message}}
