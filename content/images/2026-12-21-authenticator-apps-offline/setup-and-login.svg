@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>What crosses the network when an authenticator app is set up and used</title>
+<desc>Two rows of three boxes: the server, the laptop browser, and the authenticator app on the phone. Once, at setup: the server creates a random secret K and sends a page over the internet to the browser, which shows K as a QR code; the phone's camera reads the screen and the app saves K. At every login: the app combines K with the phone's clock, 12:00:12, and shows the code 299962; the person reads it and types it into the login form; the browser sends it over the internet to the server, which combines its copy of K with its own clock, 12:00:20, gets the same code, and signs the person in. No line connects the phone and the server.</desc>
+<defs>
+<marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#2c2c2a"/>
+</marker>
+</defs>
+<rect width="760" height="440" fill="#ffffff"/>
+
+<!-- Row 1: setup -->
+<text x="20" y="28" font-size="15" font-weight="700" fill="#2c2c2a">Once, at setup</text>
+
+<rect x="20" y="42" width="170" height="130" rx="10" fill="#f7f6f2" stroke="#888780"/>
+<text x="105" y="66" font-size="14" font-weight="700" fill="#2c2c2a" text-anchor="middle">Server</text>
+<rect x="40" y="80" width="130" height="30" rx="6" fill="#eeedfe" stroke="#534ab7"/>
+<text x="105" y="100" font-size="14" fill="#3c3489" text-anchor="middle">secret K</text>
+<text x="105" y="134" font-size="13" fill="#2c2c2a" text-anchor="middle">random bytes, saved</text>
+<text x="105" y="152" font-size="13" fill="#2c2c2a" text-anchor="middle">for your account</text>
+
+<rect x="295" y="42" width="170" height="130" rx="10" fill="#f7f6f2" stroke="#888780"/>
+<text x="380" y="66" font-size="14" font-weight="700" fill="#2c2c2a" text-anchor="middle">Laptop browser</text>
+<rect x="312" y="80" width="136" height="30" rx="6" fill="#eeedfe" stroke="#534ab7"/>
+<text x="380" y="100" font-size="14" fill="#3c3489" text-anchor="middle">QR code with K</text>
+<text x="380" y="134" font-size="13" fill="#2c2c2a" text-anchor="middle">shown on the</text>
+<text x="380" y="152" font-size="13" fill="#2c2c2a" text-anchor="middle">setup page</text>
+
+<rect x="570" y="42" width="170" height="130" rx="10" fill="#f7f6f2" stroke="#888780"/>
+<text x="655" y="66" font-size="14" font-weight="700" fill="#2c2c2a" text-anchor="middle">Authenticator app</text>
+<rect x="590" y="80" width="130" height="30" rx="6" fill="#eeedfe" stroke="#534ab7"/>
+<text x="655" y="100" font-size="14" fill="#3c3489" text-anchor="middle">secret K</text>
+<text x="655" y="134" font-size="13" fill="#2c2c2a" text-anchor="middle">saved in the app</text>
+<text x="655" y="152" font-size="13" fill="#2c2c2a" text-anchor="middle">on the phone</text>
+
+<text x="242" y="92" font-size="13" fill="#2c2c2a" text-anchor="middle">over the</text>
+<text x="242" y="107" font-size="13" fill="#2c2c2a" text-anchor="middle">internet</text>
+<line x1="194" y1="118" x2="289" y2="118" stroke="#2c2c2a" stroke-width="1.6" marker-end="url(#head)"/>
+
+<text x="517" y="92" font-size="13" fill="#2c2c2a" text-anchor="middle">camera reads</text>
+<text x="517" y="107" font-size="13" fill="#2c2c2a" text-anchor="middle">the screen</text>
+<line x1="469" y1="118" x2="564" y2="118" stroke="#2c2c2a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#head)"/>
+
+<!-- Row 2: every login -->
+<text x="20" y="222" font-size="15" font-weight="700" fill="#2c2c2a">At every login</text>
+
+<rect x="20" y="236" width="170" height="150" rx="10" fill="#f7f6f2" stroke="#888780"/>
+<text x="105" y="260" font-size="14" font-weight="700" fill="#2c2c2a" text-anchor="middle">Server</text>
+<rect x="34" y="272" width="40" height="28" rx="6" fill="#eeedfe" stroke="#534ab7"/>
+<text x="54" y="291" font-size="14" fill="#3c3489" text-anchor="middle">K</text>
+<text x="86" y="291" font-size="15" fill="#2c2c2a" text-anchor="middle">+</text>
+<rect x="98" y="272" width="78" height="28" rx="6" fill="#faeeda" stroke="#854f0b"/>
+<text x="137" y="291" font-size="14" fill="#633806" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">12:00:20</text>
+<line x1="105" y1="304" x2="105" y2="320" stroke="#2c2c2a" stroke-width="1.4" marker-end="url(#head)"/>
+<rect x="50" y="324" width="110" height="30" rx="6" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="105" y="345" font-size="17" font-weight="700" fill="#085041" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">299962</text>
+<text x="105" y="375" font-size="13" fill="#2c2c2a" text-anchor="middle">same code: sign in</text>
+
+<rect x="295" y="236" width="170" height="150" rx="10" fill="#f7f6f2" stroke="#888780"/>
+<text x="380" y="260" font-size="14" font-weight="700" fill="#2c2c2a" text-anchor="middle">Laptop browser</text>
+<rect x="325" y="290" width="110" height="30" rx="6" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="380" y="311" font-size="17" font-weight="700" fill="#085041" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">299962</text>
+<text x="380" y="346" font-size="13" fill="#2c2c2a" text-anchor="middle">typed into the</text>
+<text x="380" y="364" font-size="13" fill="#2c2c2a" text-anchor="middle">login form</text>
+
+<rect x="570" y="236" width="170" height="150" rx="10" fill="#f7f6f2" stroke="#888780"/>
+<text x="655" y="260" font-size="14" font-weight="700" fill="#2c2c2a" text-anchor="middle">Authenticator app</text>
+<rect x="584" y="272" width="40" height="28" rx="6" fill="#eeedfe" stroke="#534ab7"/>
+<text x="604" y="291" font-size="14" fill="#3c3489" text-anchor="middle">K</text>
+<text x="636" y="291" font-size="15" fill="#2c2c2a" text-anchor="middle">+</text>
+<rect x="648" y="272" width="78" height="28" rx="6" fill="#faeeda" stroke="#854f0b"/>
+<text x="687" y="291" font-size="14" fill="#633806" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">12:00:12</text>
+<line x1="655" y1="304" x2="655" y2="320" stroke="#2c2c2a" stroke-width="1.4" marker-end="url(#head)"/>
+<rect x="600" y="324" width="110" height="30" rx="6" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="655" y="345" font-size="17" font-weight="700" fill="#085041" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">299962</text>
+<text x="655" y="375" font-size="13" fill="#2c2c2a" text-anchor="middle">a new code every 30 s</text>
+
+<text x="517" y="286" font-size="13" fill="#2c2c2a" text-anchor="middle">you read it</text>
+<text x="517" y="301" font-size="13" fill="#2c2c2a" text-anchor="middle">and type it</text>
+<line x1="566" y1="312" x2="471" y2="312" stroke="#2c2c2a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#head)"/>
+
+<text x="242" y="286" font-size="13" fill="#2c2c2a" text-anchor="middle">over the</text>
+<text x="242" y="301" font-size="13" fill="#2c2c2a" text-anchor="middle">internet</text>
+<line x1="291" y1="312" x2="196" y2="312" stroke="#2c2c2a" stroke-width="1.6" marker-end="url(#head)"/>
+
+<!-- Legend -->
+<line x1="20" y1="418" x2="56" y2="418" stroke="#2c2c2a" stroke-width="1.6"/>
+<text x="64" y="423" font-size="13" fill="#2c2c2a">network</text>
+<line x1="136" y1="418" x2="172" y2="418" stroke="#2c2c2a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="180" y="423" font-size="13" fill="#2c2c2a">no network: a camera or a person</text>
+<rect x="420" y="410" width="16" height="16" rx="3" fill="#eeedfe" stroke="#534ab7"/>
+<text x="442" y="423" font-size="13" fill="#2c2c2a">secret K</text>
+<rect x="516" y="410" width="16" height="16" rx="3" fill="#faeeda" stroke="#854f0b"/>
+<text x="538" y="423" font-size="13" fill="#2c2c2a">clock (UTC)</text>
+<rect x="630" y="410" width="16" height="16" rx="3" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="652" y="423" font-size="13" fill="#2c2c2a">code</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Which codes the server accepts, and two phones with wrong clocks</title>
+<desc>A time axis from 11:59:00 to 12:01:30 UTC on 21 December 2026, cut into five 30-second steps, T minus 2 to T plus 2, with the codes of the example key: 010297, 640835, 299962, 551418, and 559883. The server checks a code at 12:00:10, in step T, and accepts the codes of steps T minus 1, T, and T plus 1. Phone A's clock is 30 seconds fast and reads 12:00:40, so it shows 551418, which is accepted. Phone B's clock is 50 seconds slow and reads 11:59:20, so it shows 010297, which is rejected.</desc>
+<rect width="760" height="260" fill="#ffffff"/>
+
+<!-- Accepted window -->
+<text x="380" y="26" font-size="13" fill="#2c2c2a" text-anchor="middle">the server accepts these three codes</text>
+<path d="M178 46 V38 H582 V46" fill="none" stroke="#2c2c2a" stroke-width="1.4"/>
+
+<!-- Steps -->
+<rect x="44" y="52" width="128" height="52" rx="6" fill="#f7f6f2" stroke="#888780"/>
+<text x="108" y="72" font-size="13" fill="#2c2c2a" text-anchor="middle">T − 2</text>
+<text x="108" y="95" font-size="17" font-weight="700" fill="#2c2c2a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">010297</text>
+
+<rect x="180" y="52" width="128" height="52" rx="6" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="244" y="72" font-size="13" fill="#085041" text-anchor="middle">T − 1</text>
+<text x="244" y="95" font-size="17" font-weight="700" fill="#085041" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">640835</text>
+
+<rect x="316" y="52" width="128" height="52" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="2"/>
+<text x="380" y="72" font-size="13" fill="#085041" text-anchor="middle">T, the server's step</text>
+<text x="380" y="95" font-size="17" font-weight="700" fill="#085041" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">299962</text>
+
+<rect x="452" y="52" width="128" height="52" rx="6" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="516" y="72" font-size="13" fill="#085041" text-anchor="middle">T + 1</text>
+<text x="516" y="95" font-size="17" font-weight="700" fill="#085041" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">551418</text>
+
+<rect x="588" y="52" width="128" height="52" rx="6" fill="#f7f6f2" stroke="#888780"/>
+<text x="652" y="72" font-size="13" fill="#2c2c2a" text-anchor="middle">T + 2</text>
+<text x="652" y="95" font-size="17" font-weight="700" fill="#2c2c2a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">559883</text>
+
+<!-- Time axis, 680 px for 150 s -->
+<line x1="40" y1="118" x2="720" y2="118" stroke="#2c2c2a" stroke-width="1.4"/>
+<g stroke="#2c2c2a" stroke-width="1.4">
+<line x1="40" y1="113" x2="40" y2="123"/><line x1="176" y1="113" x2="176" y2="123"/><line x1="312" y1="113" x2="312" y2="123"/>
+<line x1="448" y1="113" x2="448" y2="123"/><line x1="584" y1="113" x2="584" y2="123"/><line x1="720" y1="113" x2="720" y2="123"/>
+</g>
+<g font-size="13" fill="#5f5e5a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<text x="40" y="140">11:59:00</text><text x="176" y="140">11:59:30</text><text x="312" y="140">12:00:00</text>
+<text x="448" y="140">12:00:30</text><text x="584" y="140">12:01:00</text><text x="720" y="140">12:01:30</text>
+</g>
+
+<!-- Server: 12:00:10 -->
+<line x1="357.3" y1="122" x2="357.3" y2="164" stroke="#2c2c2a" stroke-width="1.4"/>
+<circle cx="357.3" cy="118" r="4.5" fill="#2c2c2a"/>
+<text x="357.3" y="180" font-size="13" font-weight="700" fill="#2c2c2a" text-anchor="middle">server: 12:00:10</text>
+
+<!-- Phone B: 11:59:20, 50 s slow -->
+<line x1="130.7" y1="123" x2="130.7" y2="206" stroke="#854f0b" stroke-width="1.4"/>
+<circle cx="130.7" cy="118" r="5" fill="#faeeda" stroke="#854f0b" stroke-width="1.6"/>
+<text x="130.7" y="224" font-size="13" fill="#633806" text-anchor="middle">Phone B: 11:59:20, 50 s slow</text>
+<text x="130.7" y="242" font-size="13" fill="#2c2c2a" text-anchor="middle">shows 010297: <tspan font-weight="700">rejected</tspan></text>
+
+<!-- Phone A: 12:00:40, 30 s fast -->
+<line x1="493.3" y1="123" x2="493.3" y2="206" stroke="#854f0b" stroke-width="1.4"/>
+<circle cx="493.3" cy="118" r="5" fill="#faeeda" stroke="#854f0b" stroke-width="1.6"/>
+<text x="493.3" y="224" font-size="13" fill="#633806" text-anchor="middle">Phone A: 12:00:40, 30 s fast</text>
+<text x="493.3" y="242" font-size="13" fill="#2c2c2a" text-anchor="middle">shows 551418: <tspan font-weight="700">accepted</tspan></text>
+</svg>
