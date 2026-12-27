@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" role="img" aria-labelledby="t d">
+  <title id="t">What runs once per release and what runs at every start</title>
+  <desc id="d">With az acr build, a release uploads the code, runs the Docker build, and pushes the image. Every start downloads changed layers and runs CMD, and a new machine downloads the whole image. With Oryx, a release uploads the ZIP, runs pip install, and packs an archive. Every start unpacks the archive, finds the app, and starts Gunicorn, also on a new machine.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #2c2c2a; }
+    .h { font-size: 16px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .c { text-anchor: middle; }
+    .mute { fill: #5f5e5a; }
+    .g { fill: #085041; }
+    .a { fill: #633806; }
+    .p { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .gb { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .ab { fill: #faeeda; stroke: #854f0b; stroke-width: 1.5; }
+    .ar { stroke: #5f5e5a; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="760" height="350" fill="#fff"/>
+  <rect x="12" y="12" width="362" height="326" rx="10" class="p"/>
+  <rect x="386" y="12" width="362" height="326" rx="10" class="p"/>
+  <text x="26" y="41" class="h g">Once per release</text>
+  <text x="400" y="41" class="h a">At every start</text>
+
+  <text x="26" y="76" class="b">az acr build</text>
+  <rect x="26" y="88" width="98" height="54" rx="6" class="gb"/>
+  <text x="75" y="111" class="g c">upload</text><text x="75" y="129" class="g c">code</text>
+  <rect x="144" y="88" width="98" height="54" rx="6" class="gb"/>
+  <text x="193" y="111" class="g c">Docker</text><text x="193" y="129" class="g c">build</text>
+  <rect x="262" y="88" width="98" height="54" rx="6" class="gb"/>
+  <text x="311" y="111" class="g c">push</text><text x="311" y="129" class="g c">image</text>
+  <rect x="400" y="88" width="216" height="54" rx="6" class="ab"/>
+  <text x="508" y="111" class="a c">download layers</text><text x="508" y="129" class="a c">that changed</text>
+  <rect x="636" y="88" width="98" height="54" rx="6" class="ab"/>
+  <text x="685" y="111" class="a c">run</text><text x="685" y="129" class="a c">CMD</text>
+  <text x="400" y="165" class="mute">New machine: downloads the whole image</text>
+
+  <text x="26" y="206" class="b">Oryx on App Service</text>
+  <rect x="26" y="218" width="98" height="54" rx="6" class="gb"/>
+  <text x="75" y="241" class="g c">upload</text><text x="75" y="259" class="g c">ZIP</text>
+  <rect x="144" y="218" width="98" height="54" rx="6" class="gb"/>
+  <text x="193" y="241" class="g c">pip</text><text x="193" y="259" class="g c">install</text>
+  <rect x="262" y="218" width="98" height="54" rx="6" class="gb"/>
+  <text x="311" y="241" class="g c">pack</text><text x="311" y="259" class="g c">archive</text>
+  <rect x="400" y="218" width="98" height="54" rx="6" class="ab"/>
+  <text x="449" y="241" class="a c">unpack</text><text x="449" y="259" class="a c">archive</text>
+  <rect x="518" y="218" width="98" height="54" rx="6" class="ab"/>
+  <text x="567" y="241" class="a c">find</text><text x="567" y="259" class="a c">app</text>
+  <rect x="636" y="218" width="98" height="54" rx="6" class="ab"/>
+  <text x="685" y="241" class="a c">start</text><text x="685" y="259" class="a c">Gunicorn</text>
+  <text x="400" y="295" class="mute">New machine: same steps</text>
+
+  <path d="M124 115 H140 M242 115 H258 M360 115 H396 M616 115 H632" class="ar"/>
+  <path d="M124 245 H140 M242 245 H258 M360 245 H396 M498 245 H514 M616 245 H632" class="ar"/>
+  <g class="ar">
+    <path d="M136 115 H140" marker-end="url(#a)"/><path d="M254 115 H258" marker-end="url(#a)"/><path d="M392 115 H396" marker-end="url(#a)"/><path d="M628 115 H632" marker-end="url(#a)"/>
+    <path d="M136 245 H140" marker-end="url(#a)"/><path d="M254 245 H258" marker-end="url(#a)"/><path d="M392 245 H396" marker-end="url(#a)"/><path d="M510 245 H514" marker-end="url(#a)"/><path d="M628 245 H632" marker-end="url(#a)"/>
+  </g>
+  <text x="26" y="323" class="mute">A restart repeats none of these steps.</text>
+  <text x="400" y="323" class="mute">A restart repeats all of these steps.</text>
+</svg>

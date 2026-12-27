@@ -74,6 +74,22 @@ Detected an app based on Flask
 Generating `gunicorn` command for 'app:app'
 ```
 
+## What happens when the app restarts?
+
+Neither build runs again. App Service starts a new container, and what it has to repeat depends on how you built the app:
+
+- **With an image**, App Service [checks the registry and downloads only the layers that changed](https://learn.microsoft.com/en-us/azure/app-service/configure-custom-container#learn-how-container-images-are-stored), then runs `CMD`. On a new machine, for example when you scale out, it downloads every layer.
+- **With Oryx**, the startup script unpacks the archive, finds the app, and starts it. The more packages you have, the longer unpacking takes, at every start.
+
+<figure style="margin: 1.5rem auto; max-width: 760px">
+<img src="{static}/images/2026-12-28-acr-build-vs-oryx-build/release_and_restart.svg" width="760" height="350" class="zoomable" style="display: block; margin: 0 auto" alt="Steps that run once per release and steps that run at every start. With az acr build, a release uploads the code, runs the Docker build, and pushes the image; every start downloads the layers that changed and runs CMD, and a new machine downloads the whole image. With Oryx, a release uploads the ZIP, runs pip install, and packs an archive; every start unpacks the archive, finds the app, and starts Gunicorn, also on a new machine.">
+<figcaption style="text-align: center; font-size: 0.9em; color: #5f5e5a"><strong>Figure 2.</strong> Slow steps on the left delay a release. Slow steps on the right delay every restart.</figcaption>
+</figure>
+
+A release restarts the app once: when you point it at the new image, or [after the ZIP file is deployed](https://learn.microsoft.com/en-us/azure/app-service/deploy-zip#deploy-a-zip-package). The app also restarts whenever you [change an app setting](https://learn.microsoft.com/en-us/azure/app-service/configure-common#configure-app-settings). If *Always On* is off, it is unloaded after 20 minutes without requests, and the next visitor waits for a start.
+
+App Service waits [230 seconds by default](https://learn.microsoft.com/en-us/azure/app-service/reference-app-settings) for the container to respond. After that, the start fails and is tried again, and visitors can get 503 errors. If your app needs longer, raise `WEBSITES_CONTAINER_START_TIME_LIMIT`, up to 1800 seconds.
+
 ## How do they compare?
 
 | | `az acr build` | Oryx on App Service |
