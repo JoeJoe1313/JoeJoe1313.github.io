@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="368" viewBox="0 0 760 368" role="img" aria-labelledby="t d">
+  <title id="t">The same request with two router orders</title>
+  <desc id="d">GET /orders/export is compared with each route in the order in which main.py includes the slices. On the left, get_order comes before export_orders: place_order and cancel_order don't match, get_order matches and returns a 422 error, and export_orders is not tried. On the right, export_orders comes before get_order: it matches and returns 200, and get_order is not tried.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #2c2c2a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .h { font-size: 16px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .c { text-anchor: middle; }
+    .s { font-size: 13px; }
+    .mute { fill: #5f5e5a; }
+    .g { fill: #085041; }
+    .a { fill: #633806; }
+    .p { fill: #fff; stroke: #888780; stroke-width: 1.5; }
+    .box { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .off { fill: #fff; stroke: #888780; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .gb { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 2; }
+    .ab { fill: #faeeda; stroke: #854f0b; stroke-width: 2; }
+    .ar { stroke: #5f5e5a; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="760" height="368" fill="#fff"/>
+
+  <!-- Left: get_order first -->
+  <rect x="8" y="8" width="366" height="352" rx="10" class="p"/>
+  <text x="20" y="34" class="h">get_order comes first</text>
+  <rect x="70" y="48" width="164" height="32" rx="16" class="p"/>
+  <text x="152" y="69" class="m c b">GET /orders/export</text>
+  <path d="M152 80 V100" class="ar" marker-end="url(#a)"/>
+
+  <rect x="20" y="104" width="264" height="48" rx="6" class="box"/>
+  <text x="30" y="124" class="s b">place_order</text><text x="30" y="142" class="m">POST /orders</text>
+  <text x="294" y="133" class="s mute">no match</text>
+  <path d="M152 152 V164" class="ar" marker-end="url(#a)"/>
+
+  <rect x="20" y="168" width="264" height="48" rx="6" class="box"/>
+  <text x="30" y="188" class="s b">cancel_order</text><text x="30" y="206" class="m">POST /orders/{order_id}/cancel</text>
+  <text x="294" y="197" class="s mute">no match</text>
+  <path d="M152 216 V228" class="ar" marker-end="url(#a)"/>
+
+  <rect x="20" y="232" width="264" height="48" rx="6" class="ab"/>
+  <text x="30" y="252" class="s b a">get_order</text><text x="30" y="270" class="m a">GET /orders/{order_id}</text>
+  <text x="294" y="252" class="s b a">match:</text><text x="294" y="270" class="s b a">422 error</text>
+
+  <rect x="20" y="296" width="264" height="48" rx="6" class="off"/>
+  <text x="30" y="316" class="s b mute">export_orders</text><text x="30" y="334" class="m mute">GET /orders/export</text>
+  <text x="294" y="325" class="s mute">not tried</text>
+
+  <!-- Right: export_orders first -->
+  <rect x="386" y="8" width="366" height="352" rx="10" class="p"/>
+  <text x="398" y="34" class="h">export_orders comes first</text>
+  <rect x="448" y="48" width="164" height="32" rx="16" class="p"/>
+  <text x="530" y="69" class="m c b">GET /orders/export</text>
+  <path d="M530 80 V100" class="ar" marker-end="url(#a)"/>
+
+  <rect x="398" y="104" width="264" height="48" rx="6" class="box"/>
+  <text x="408" y="124" class="s b">place_order</text><text x="408" y="142" class="m">POST /orders</text>
+  <text x="672" y="133" class="s mute">no match</text>
+  <path d="M530 152 V164" class="ar" marker-end="url(#a)"/>
+
+  <rect x="398" y="168" width="264" height="48" rx="6" class="box"/>
+  <text x="408" y="188" class="s b">cancel_order</text><text x="408" y="206" class="m">POST /orders/{order_id}/cancel</text>
+  <text x="672" y="197" class="s mute">no match</text>
+  <path d="M530 216 V228" class="ar" marker-end="url(#a)"/>
+
+  <rect x="398" y="232" width="264" height="48" rx="6" class="gb"/>
+  <text x="408" y="252" class="s b g">export_orders</text><text x="408" y="270" class="m g">GET /orders/export</text>
+  <text x="672" y="252" class="s b g">match:</text><text x="672" y="270" class="s b g">200 OK</text>
+
+  <rect x="398" y="296" width="264" height="48" rx="6" class="off"/>
+  <text x="408" y="316" class="s b mute">get_order</text><text x="408" y="334" class="m mute">GET /orders/{order_id}</text>
+  <text x="672" y="325" class="s mute">not tried</text>
+</svg>

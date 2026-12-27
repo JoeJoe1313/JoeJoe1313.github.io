@@ -176,8 +176,13 @@ The `*` matches one level. If you group the slices in subfolders, use `shop.feat
 - **Slices still share the database.** If you rename a column in `orders`, every slice that uses it breaks, and no import shows the connection. Test each slice through its endpoint, with a real database.
 - **Some use cases need each other.** If canceling an order also has to refund it, don't import `refund_order.py`. Move the refund step to a shared module that both slices call, such as `refunds.py` in **Figure 2**.
 - **A slice can turn into one long function.** Bogard warns that the approach assumes that your team notices such problems and knows how to refactor. Split the function inside its slice first, and share a part only when another slice needs it.
-- **The order of routes depends on `main.py`.** FastAPI [uses the first route that matches](https://fastapi.tiangolo.com/tutorial/path-params/#order-matters). If you add `/orders/export` in a new slice and include it after `get_order`, the request goes to `/orders/{order_id}` and fails with a 422 error, because `export` isn't a number. Include the slice with the fixed path first.
 - **Short model names collide in the API schema.** When two slices each had a different model called `Request`, FastAPI 0.169.1 listed them as `shop__features__cancel_order__Request` and `shop__features__place_order__Request`. Clients generated from the schema can get those names too. Use names like `CancelOrderRequest`.
+- **The order of routes depends on `main.py`.** FastAPI [uses the first route that matches](https://fastapi.tiangolo.com/tutorial/path-params/#order-matters). If you add `/orders/export` in a new slice and include it after `get_order`, the request goes to `/orders/{order_id}` and fails with a 422 error, because `export` isn't a number. Include the slice with the fixed path first, as on the right of **Figure 3**.
+
+<figure style="margin: 1.5rem auto; max-width: 760px">
+<img src="{static}/images/2026-12-28-vertical-slice-architecture/route_order.svg" width="760" height="368" class="zoomable" style="display: block; margin: 0 auto" alt="The request GET /orders/export with two router orders. On the left, get_order is included before export_orders. The request doesn't match place_order or cancel_order, matches GET /orders/{order_id} in get_order, and fails with a 422 error, so export_orders is not tried. On the right, export_orders is included before get_order, matches, and returns 200 OK.">
+<figcaption style="text-align: center; font-size: 0.9em; color: #5f5e5a"><strong>Figure 3.</strong> The same four slices, included in a different order in <code>main.py</code>. FastAPI stops at the first match, so it never tries the routes below it.</figcaption>
+</figure>
 
 ## When is it worth it?
 
