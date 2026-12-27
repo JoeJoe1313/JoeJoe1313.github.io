@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="title">The loop of a Kalman filter</title>
+<desc id="desc">Four boxes in a row. The estimate, a value and its variance, goes to the predict step, which moves the value with the model and adds Q to the variance. Then comes a question: is there a measurement? If yes, the update step moves the value by the gain times the innovation, and the variance falls. If no, the prediction is kept. Both paths return to the estimate for the next period.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5f5e5a"/></marker>
+</defs>
+<rect width="760" height="290" fill="#ffffff"/>
+<text x="286" y="44" font-size="14" fill="#633806" text-anchor="middle" font-weight="600">less certain</text>
+<text x="668" y="44" font-size="14" fill="#085041" text-anchor="middle" font-weight="600">more certain</text>
+<g stroke-width="1.5">
+<rect x="14" y="60" width="152" height="112" rx="8" fill="#f7f6f2" stroke="#888780"/>
+<rect x="206" y="60" width="160" height="112" rx="8" fill="#faeeda" stroke="#854f0b"/>
+<rect x="406" y="60" width="140" height="112" rx="8" fill="#eeedfe" stroke="#534ab7"/>
+<rect x="592" y="60" width="154" height="112" rx="8" fill="#e1f5ee" stroke="#0f6e56"/>
+</g>
+<g text-anchor="middle">
+<text x="90" y="92" font-size="16" fill="#2c2c2a" font-weight="600">Estimate</text>
+<text x="90" y="122" font-size="14" fill="#2c2c2a">a value</text>
+<text x="90" y="146" font-size="14" fill="#2c2c2a">and its variance P</text>
+<text x="286" y="92" font-size="16" fill="#633806" font-weight="600">Predict</text>
+<text x="286" y="122" font-size="14" fill="#633806">move with the model</text>
+<text x="286" y="146" font-size="14" fill="#633806">variance: P + Q</text>
+<text x="476" y="110" font-size="16" fill="#3c3489" font-weight="600">Is there a</text>
+<text x="476" y="132" font-size="16" fill="#3c3489" font-weight="600">measurement?</text>
+<text x="669" y="92" font-size="16" fill="#085041" font-weight="600">Update</text>
+<text x="669" y="122" font-size="14" fill="#085041">add K × innovation</text>
+<text x="669" y="146" font-size="14" fill="#085041">variance falls</text>
+<text x="568" y="106" font-size="14" fill="#2c2c2a" font-weight="600">yes</text>
+</g>
+<g fill="none" stroke="#5f5e5a" stroke-width="1.8">
+<path d="M166,116 H204" marker-end="url(#arrow)"/>
+<path d="M366,116 H404" marker-end="url(#arrow)"/>
+<path d="M546,116 H590" marker-end="url(#arrow)"/>
+<path d="M669,172 V240 H90 V175" marker-end="url(#arrow)"/>
+<path d="M476,172 V238" marker-end="url(#arrow)"/>
+</g>
+<text x="488" y="210" font-size="14" fill="#2c2c2a"><tspan font-weight="600">no:</tspan> keep the prediction</text>
+<text x="283" y="264" font-size="14" fill="#2c2c2a" text-anchor="middle">next period</text>
+</svg>
