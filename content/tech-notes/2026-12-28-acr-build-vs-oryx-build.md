@@ -16,7 +16,7 @@ You have a small Flask app in `my-app/`, with two files: `app.py` and `requireme
 The two builds differ in who supplies those parts. With `az acr build`, you describe all of them in a Dockerfile. With Oryx, you supply the code and the list of packages, and App Service supplies the rest.
 
 <figure style="margin: 1.5rem auto; max-width: 760px">
-<img src="{static}/images/2026-12-28-acr-build-vs-oryx-build/who_supplies_what.svg" width="760" height="470" class="zoomable" style="display: block; margin: 0 auto" alt="The same Flask app built two ways. With az acr build, app.py, requirements.txt, and a Dockerfile become one image that holds the start command, code, packages, Python, and operating system. With Oryx, app.py and requirements.txt become files in /home/site/wwwroot with the code and packages, and App Service supplies the start command, Python, and operating system.">
+<img src="{static}/images/2026-12-28-acr-build-vs-oryx-build/who_supplies_what.svg" width="760" height="470" class="zoomable" style="display: block; margin: 0 auto" alt="The same Flask app built two ways. With az acr build, app.py, requirements.txt, and a Dockerfile become one image that holds the start command, code, packages, Python, and operating system. With Oryx, app.py and requirements.txt become an archive with the code and packages, and App Service supplies the start command, Python, and operating system.">
 <figcaption style="text-align: center; font-size: 0.9em; color: #5f5e5a"><strong>Figure 1.</strong> The green parts are yours to change and to keep up to date. Oryx leaves you fewer of them.</figcaption>
 </figure>
 
@@ -67,7 +67,7 @@ Activating virtual environment...
 Running pip install...
 ```
 
-The result is a folder, not an image. When the container starts, a second script [looks for an app it recognizes](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python#container-startup-process), such as Django or Flask, and writes the start command:
+The result isn't an image. For Python, App Service stores it as a compressed archive in `/home/site/wwwroot`. Every time the container starts, a second script unpacks the archive, [looks for an app it recognizes](https://learn.microsoft.com/en-us/azure/app-service/configure-language-python#container-startup-process), such as Django or Flask, and writes the start command:
 
 ```text
 Detected an app based on Flask
@@ -79,7 +79,7 @@ Generating `gunicorn` command for 'app:app'
 | | `az acr build` | Oryx on App Service |
 | --- | --- | --- |
 | You write | A Dockerfile | Nothing extra, if your app follows the conventions |
-| You get | An image in your registry | Files in `/home/site/wwwroot` |
+| You get | An image in your registry | An archive in `/home/site/wwwroot` |
 | Runs on | Any service that can pull the image | App Service |
 | System packages | Any, with `RUN apt-get install` | Those in the built-in image |
 | Python updates | You rebuild the image | [App Service updates the patch version](https://learn.microsoft.com/en-us/azure/app-service/language-support-policy) |

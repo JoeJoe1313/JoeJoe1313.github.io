@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" role="img" aria-labelledby="t d">
   <title id="t">What az acr build and Oryx each supply for the same Flask app</title>
-  <desc id="d">With az acr build, the code, requirements.txt, and a Dockerfile go through a Docker build into one image, which holds the start command, code, packages, Python, and operating system. With Oryx, the code and requirements.txt become a folder with the code and packages, and App Service supplies the start command, Python, and the operating system.</desc>
+  <desc id="d">With az acr build, the code, requirements.txt, and a Dockerfile go through a Docker build into one image, which holds the start command, code, packages, Python, and operating system. With Oryx, the code and requirements.txt become an archive with the code and packages, and App Service supplies the start command, Python, and the operating system.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #2c2c2a; }
     .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
@@ -62,7 +62,7 @@
   <rect x="404" y="292" width="330" height="30" rx="4" class="ab"/>
   <text x="418" y="312" class="a b">start command</text><text x="720" y="312" class="a e">found at startup</text>
   <rect x="404" y="324" width="330" height="30" rx="4" class="gb"/>
-  <text x="418" y="344" class="g b">code</text><text x="720" y="344" class="m g e">/home/site/wwwroot</text>
+  <text x="418" y="344" class="g b">code</text><text x="720" y="344" class="g e">unpacked at startup</text>
   <rect x="404" y="356" width="330" height="30" rx="4" class="gb"/>
   <text x="418" y="376" class="g b">packages</text><text x="720" y="376" class="g e">virtual environment</text>
   <rect x="404" y="388" width="330" height="30" rx="4" class="ab"/>
