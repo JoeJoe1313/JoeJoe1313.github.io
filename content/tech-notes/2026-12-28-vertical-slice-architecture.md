@@ -140,7 +140,14 @@ For everything else, ask: **if this changes for one use case, must it change for
 
 ## How do I keep slices apart?
 
-Bogard's rule is to "minimize coupling between slices, and maximize coupling in a slice". In practice, one slice shouldn't import another. [Import Linter](https://import-linter.readthedocs.io/en/stable/contract_types/independence/) can check that. Add this to `pyproject.toml`:
+Bogard's rule is to "minimize coupling between slices, and maximize coupling in a slice". In practice, a slice imports shared modules but never another slice, as in **Figure 2**.
+
+<figure style="margin: 1.5rem auto; max-width: 760px">
+<img src="{static}/images/2026-12-28-vertical-slice-architecture/allowed_imports.svg" width="760" height="410" class="zoomable" style="display: block; margin: 0 auto" alt="Import arrows in the shop API. main.py imports the four slices place_order, get_order, cancel_order, and refund_order. All four import the shared db.py, and cancel_order and refund_order also import the shared refunds.py. An arrow from cancel_order to get_order is crossed out and marked as not allowed.">
+<figcaption style="text-align: center; font-size: 0.9em; color: #5f5e5a"><strong>Figure 2.</strong> The shop API after refunds are added. A step that two slices need moves down into a shared module, so the slices never import each other.</figcaption>
+</figure>
+
+[Import Linter](https://import-linter.readthedocs.io/en/stable/contract_types/independence/) can check this. Add the rule to `pyproject.toml`:
 
 ```toml
 [tool.importlinter]
@@ -167,7 +174,7 @@ The `*` matches one level. If you group the slices in subfolders, use `shop.feat
 ## What should I watch out for?
 
 - **Slices still share the database.** If you rename a column in `orders`, every slice that uses it breaks, and no import shows the connection. Test each slice through its endpoint, with a real database.
-- **Some use cases need each other.** If canceling an order also has to refund it, don't import `refund_order.py`. Move the refund step to a shared module that both slices call.
+- **Some use cases need each other.** If canceling an order also has to refund it, don't import `refund_order.py`. Move the refund step to a shared module that both slices call, such as `refunds.py` in **Figure 2**.
 - **A slice can turn into one long function.** Bogard warns that the approach assumes that your team notices such problems and knows how to refactor. Split the function inside its slice first, and share a part only when another slice needs it.
 - **The order of routes depends on `main.py`.** FastAPI [uses the first route that matches](https://fastapi.tiangolo.com/tutorial/path-params/#order-matters). If you add `/orders/export` in a new slice and include it after `get_order`, the request goes to `/orders/{order_id}` and fails with a 422 error, because `export` isn't a number. Include the slice with the fixed path first.
 - **Short model names collide in the API schema.** When two slices each had a different model called `Request`, FastAPI 0.169.1 listed them as `shop__features__cancel_order__Request` and `shop__features__place_order__Request`. Clients generated from the schema can get those names too. Use names like `CancelOrderRequest`.

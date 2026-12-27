@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" role="img" aria-labelledby="t d">
+  <title id="t">Which files may import which</title>
+  <desc id="d">main.py imports four slices in the features folder: place_order, get_order, cancel_order, and refund_order. All four import the shared db.py. cancel_order and refund_order also import the shared refunds.py. An import from cancel_order to get_order is crossed out and marked as not allowed.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #2c2c2a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .b { font-weight: 600; }
+    .c { text-anchor: middle; }
+    .mute { fill: #5f5e5a; }
+    .g { fill: #085041; font-weight: 600; }
+    .u { fill: #3c3489; font-weight: 600; }
+    .a { fill: #633806; font-weight: 600; font-size: 13px; }
+    .band { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .box { fill: #fff; stroke: #888780; stroke-width: 1.5; }
+    .gb { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 1.5; }
+    .ub { fill: #eeedfe; stroke: #534ab7; stroke-width: 1.5; }
+    .ar { stroke: #5f5e5a; stroke-width: 1.5; fill: none; }
+    .no { stroke: #854f0b; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+    </marker>
+    <marker id="n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#854f0b" stroke-width="1.8"/>
+    </marker>
+  </defs>
+  <rect width="760" height="410" fill="#fff"/>
+
+  <rect x="20" y="96" width="720" height="114" rx="8" class="band"/>
+  <text x="34" y="120" class="m">features/</text>
+
+  <rect x="318" y="14" width="124" height="40" rx="6" class="box"/>
+  <text x="380" y="39" class="m c b">main.py</text>
+  <text x="456" y="39" class="mute">includes every router</text>
+
+  <path d="M330 54 L104 148" class="ar" marker-end="url(#a)"/>
+  <path d="M362 54 L290 148" class="ar" marker-end="url(#a)"/>
+  <path d="M398 54 L470 148" class="ar" marker-end="url(#a)"/>
+  <path d="M430 54 L656 148" class="ar" marker-end="url(#a)"/>
+
+  <rect x="36" y="152" width="124" height="42" rx="6" class="gb"/>
+  <rect x="224" y="152" width="124" height="42" rx="6" class="gb"/>
+  <rect x="412" y="152" width="124" height="42" rx="6" class="gb"/>
+  <rect x="600" y="152" width="124" height="42" rx="6" class="gb"/>
+  <text x="98" y="178" class="m c g">place_order</text>
+  <text x="286" y="178" class="m c g">get_order</text>
+  <text x="474" y="178" class="m c g">cancel_order</text>
+  <text x="662" y="178" class="m c g">refund_order</text>
+
+  <path d="M410 173 H353" class="no" stroke-dasharray="5 4" marker-end="url(#n)"/>
+  <path d="M375 165 L391 181 M391 165 L375 181" class="no"/>
+  <text x="380" y="144" class="c a">not allowed</text>
+
+  <path d="M98 194 V324" class="ar" marker-end="url(#a)"/>
+  <path d="M286 194 V324" class="ar" marker-end="url(#a)"/>
+  <path d="M440 194 V324" class="ar" marker-end="url(#a)"/>
+  <path d="M696 194 V324" class="ar" marker-end="url(#a)"/>
+  <path d="M502 194 L540 246" class="ar" marker-end="url(#a)"/>
+  <path d="M634 194 L596 246" class="ar" marker-end="url(#a)"/>
+
+  <rect x="506" y="250" width="124" height="40" rx="6" class="ub"/>
+  <text x="568" y="275" class="m c u">refunds.py</text>
+  <rect x="20" y="328" width="720" height="40" rx="6" class="ub"/>
+  <text x="34" y="353" class="m u">db.py</text>
+  <text x="380" y="353" class="c u">connection and tables</text>
+
+  <path d="M22 390 H50" class="ar" marker-end="url(#a)"/>
+  <text x="60" y="395" class="mute">imports</text>
+  <rect x="136" y="382" width="16" height="16" rx="3" class="gb"/>
+  <text x="160" y="395" class="mute">slice</text>
+  <rect x="216" y="382" width="16" height="16" rx="3" class="ub"/>
+  <text x="240" y="395" class="mute">shared module</text>
+</svg>
