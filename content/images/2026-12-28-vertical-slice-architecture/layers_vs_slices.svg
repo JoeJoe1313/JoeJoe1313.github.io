@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="414" viewBox="0 0 760 414" role="img" aria-labelledby="t d">
+  <title id="t">The files one change touches, with layers and with slices</title>
+  <desc id="d">Both panels show the route, model, logic, and SQL of three use cases: place, cancel, and get an order. On the left, each layer is a horizontal band, and adding a cancellation reason edits one cell in each of the four bands. On the right, each use case is a vertical band, and the same four edits are all in cancel_order. The shared db.py is edited in both. The total is five files on the left and two on the right.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; fill: #2c2c2a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .h { font-size: 16px; font-weight: 600; }
+    .b { font-weight: 600; }
+    .c { text-anchor: middle; }
+    .mute { fill: #5f5e5a; }
+    .g { fill: #085041; font-weight: 600; }
+    .u { fill: #3c3489; font-weight: 600; }
+    .p { fill: #fff; stroke: #888780; stroke-width: 1.5; }
+    .band { fill: #f7f6f2; stroke: #888780; stroke-width: 1.5; }
+    .cell { fill: #fff; stroke: #c9c7bd; stroke-width: 1; }
+    .gb { fill: #e1f5ee; stroke: #0f6e56; stroke-width: 2; }
+    .ub { fill: #eeedfe; stroke: #534ab7; stroke-width: 2; }
+  </style>
+  <rect width="760" height="414" fill="#fff"/>
+
+  <!-- Left: layers -->
+  <rect x="8" y="8" width="366" height="398" rx="10" class="p"/>
+  <text x="22" y="36" class="h">Layers: one folder per layer</text>
+  <text x="172" y="76" class="c mute">place</text>
+  <text x="247" y="76" class="c g">cancel</text>
+  <text x="322" y="76" class="c mute">get</text>
+
+  <rect x="18" y="88" width="346" height="48" rx="6" class="band"/>
+  <rect x="18" y="144" width="346" height="48" rx="6" class="band"/>
+  <rect x="18" y="200" width="346" height="48" rx="6" class="band"/>
+  <rect x="18" y="256" width="346" height="48" rx="6" class="band"/>
+  <text x="27" y="117" class="m">routers/</text>
+  <text x="27" y="173" class="m">schemas/</text>
+  <text x="27" y="229" class="m">services/</text>
+  <text x="27" y="285" class="m">repositories/</text>
+
+  <rect x="139" y="96" width="66" height="32" rx="4" class="cell"/><text x="172" y="117" class="c mute">route</text>
+  <rect x="214" y="96" width="66" height="32" rx="4" class="gb"/><text x="247" y="117" class="c g">route</text>
+  <rect x="289" y="96" width="66" height="32" rx="4" class="cell"/><text x="322" y="117" class="c mute">route</text>
+  <rect x="139" y="152" width="66" height="32" rx="4" class="cell"/><text x="172" y="173" class="c mute">model</text>
+  <rect x="214" y="152" width="66" height="32" rx="4" class="gb"/><text x="247" y="173" class="c g">model</text>
+  <rect x="289" y="152" width="66" height="32" rx="4" class="cell"/><text x="322" y="173" class="c mute">model</text>
+  <rect x="139" y="208" width="66" height="32" rx="4" class="cell"/><text x="172" y="229" class="c mute">logic</text>
+  <rect x="214" y="208" width="66" height="32" rx="4" class="gb"/><text x="247" y="229" class="c g">logic</text>
+  <rect x="289" y="208" width="66" height="32" rx="4" class="cell"/><text x="322" y="229" class="c mute">logic</text>
+  <rect x="139" y="264" width="66" height="32" rx="4" class="cell"/><text x="172" y="285" class="c mute">SQL</text>
+  <rect x="214" y="264" width="66" height="32" rx="4" class="gb"/><text x="247" y="285" class="c g">SQL</text>
+  <rect x="289" y="264" width="66" height="32" rx="4" class="cell"/><text x="322" y="285" class="c mute">SQL</text>
+
+  <rect x="18" y="318" width="346" height="38" rx="6" class="ub"/>
+  <text x="27" y="342" class="m u">db.py</text>
+  <text x="247" y="342" class="c u">new column</text>
+  <text x="22" y="386" class="b">5 files edited</text>
+
+  <!-- Right: slices -->
+  <rect x="386" y="8" width="366" height="398" rx="10" class="p"/>
+  <text x="400" y="36" class="h">Slices: one file per use case</text>
+
+  <rect x="396" y="56" width="110" height="248" rx="6" class="band"/>
+  <rect x="514" y="56" width="110" height="248" rx="6" class="band"/>
+  <rect x="632" y="56" width="110" height="248" rx="6" class="band"/>
+  <text x="451" y="78" class="m c">place_order</text>
+  <text x="569" y="78" class="m c g">cancel_order</text>
+  <text x="687" y="78" class="m c">get_order</text>
+
+  <rect x="418" y="96" width="66" height="32" rx="4" class="cell"/><text x="451" y="117" class="c mute">route</text>
+  <rect x="536" y="96" width="66" height="32" rx="4" class="gb"/><text x="569" y="117" class="c g">route</text>
+  <rect x="654" y="96" width="66" height="32" rx="4" class="cell"/><text x="687" y="117" class="c mute">route</text>
+  <rect x="418" y="152" width="66" height="32" rx="4" class="cell"/><text x="451" y="173" class="c mute">model</text>
+  <rect x="536" y="152" width="66" height="32" rx="4" class="gb"/><text x="569" y="173" class="c g">model</text>
+  <rect x="654" y="152" width="66" height="32" rx="4" class="cell"/><text x="687" y="173" class="c mute">model</text>
+  <rect x="418" y="208" width="66" height="32" rx="4" class="cell"/><text x="451" y="229" class="c mute">logic</text>
+  <rect x="536" y="208" width="66" height="32" rx="4" class="gb"/><text x="569" y="229" class="c g">logic</text>
+  <rect x="654" y="208" width="66" height="32" rx="4" class="cell"/><text x="687" y="229" class="c mute">logic</text>
+  <rect x="418" y="264" width="66" height="32" rx="4" class="cell"/><text x="451" y="285" class="c mute">SQL</text>
+  <rect x="536" y="264" width="66" height="32" rx="4" class="gb"/><text x="569" y="285" class="c g">SQL</text>
+  <rect x="654" y="264" width="66" height="32" rx="4" class="cell"/><text x="687" y="285" class="c mute">SQL</text>
+
+  <rect x="396" y="318" width="346" height="38" rx="6" class="ub"/>
+  <text x="405" y="342" class="m u">db.py</text>
+  <text x="569" y="342" class="c u">new column</text>
+  <text x="400" y="386" class="b">2 files edited</text>
+</svg>
