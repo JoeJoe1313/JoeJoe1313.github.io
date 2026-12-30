@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Masking a message before it reaches the LLM, and unmasking the answer</title>
+<desc id="d">Inside your app, the message "Hi, I'm Maria Petrova." is masked to "Hi, I'm [PERSON_1]." before it is sent to a hosted LLM. The placeholder and its value are kept in a mapping in the app. The LLM's answer "Hello [PERSON_1]!" comes back to the app, which looks the placeholder up in the mapping and shows "Hello Maria Petrova!" to the user.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5f5e5a"/></marker>
+</defs>
+<rect width="760" height="410" fill="#ffffff"/>
+<rect x="12" y="12" width="548" height="346" rx="10" fill="#f7f6f2" stroke="#888780"/>
+<text x="28" y="36" font-size="15" font-weight="600" fill="#2c2c2a">Your app</text>
+<rect x="612" y="12" width="136" height="346" rx="10" fill="#f7f6f2" stroke="#888780"/>
+<text x="680" y="36" font-size="15" font-weight="600" fill="#2c2c2a" text-anchor="middle">Hosted LLM</text>
+<g font-size="13" fill="#5f5e5a" text-anchor="middle">
+<text x="116" y="72">The user types</text>
+<text x="456" y="72">The LLM receives</text>
+<text x="116" y="332">The user sees</text>
+<text x="456" y="332">The LLM answers</text>
+</g>
+<g stroke="#5f5e5a" stroke-width="1.5" fill="none">
+<path d="M204 105 H242" marker-end="url(#a)"/>
+<path d="M326 105 H364" marker-end="url(#a)"/>
+<path d="M544 105 H626" marker-end="url(#a)"/>
+<path d="M626 287 H546" marker-end="url(#a)"/>
+<path d="M368 287 H330" marker-end="url(#a)"/>
+<path d="M246 287 H208" marker-end="url(#a)"/>
+<path d="M286 128 V164" marker-end="url(#a)"/>
+<path d="M286 226 V262" marker-end="url(#a)"/>
+</g>
+<g font-size="14" text-anchor="middle">
+<rect x="28" y="82" width="176" height="46" rx="6" fill="#faeeda" stroke="#854f0b"/>
+<text x="116" y="110" fill="#633806">Hi, I'm Maria Petrova.</text>
+<rect x="246" y="82" width="80" height="46" rx="6" fill="#ffffff" stroke="#888780"/>
+<text x="286" y="110" font-weight="600" fill="#2c2c2a">Mask</text>
+<rect x="368" y="82" width="176" height="46" rx="6" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="456" y="110" fill="#085041">Hi, I'm [PERSON_1].</text>
+<rect x="156" y="168" width="260" height="58" rx="6" fill="#eeedfe" stroke="#534ab7"/>
+<text x="286" y="191" font-size="13" fill="#3c3489">Mapping of this conversation</text>
+<text x="286" y="213" font-weight="600" fill="#3c3489">[PERSON_1] = Maria Petrova</text>
+<rect x="28" y="264" width="176" height="46" rx="6" fill="#faeeda" stroke="#854f0b"/>
+<text x="116" y="292" fill="#633806">Hello Maria Petrova!</text>
+<rect x="246" y="264" width="80" height="46" rx="6" fill="#ffffff" stroke="#888780"/>
+<text x="286" y="292" font-weight="600" fill="#2c2c2a">Unmask</text>
+<rect x="368" y="264" width="176" height="46" rx="6" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="456" y="292" fill="#085041">Hello [PERSON_1]!</text>
+<rect x="630" y="82" width="100" height="228" rx="6" fill="#e1f5ee" stroke="#0f6e56"/>
+<text x="680" y="201" font-weight="600" fill="#085041">LLM</text>
+</g>
+<g font-size="13" fill="#2c2c2a">
+<rect x="150" y="376" width="16" height="16" rx="3" fill="#faeeda" stroke="#854f0b"/><text x="173" y="389">Personal data</text>
+<rect x="290" y="376" width="16" height="16" rx="3" fill="#e1f5ee" stroke="#0f6e56"/><text x="313" y="389">Placeholders only</text>
+<rect x="454" y="376" width="16" height="16" rx="3" fill="#eeedfe" stroke="#534ab7"/><text x="477" y="389">Stored in the app</text>
+</g>
+</svg>

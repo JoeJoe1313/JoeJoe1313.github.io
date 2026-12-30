@@ -1,0 +1,36 @@
+Hi, I'm [[PERSON|Maria Petrova]]. I was charged twice for order 48213907. My email is [[EMAIL|maria.petrova@example.com]].
+You can call me on [[PHONE|+44 20 7946 0123]] after 5 pm.
+Please update the card on my account to [[CARD|4111 1111 1111 1111]], it expires 09/28.
+Refund it to [[IBAN|DE89 3704 0044 0532 0130 00]], account holder [[PERSON|Jonas Weber]].
+My customer number is [[CUSTOMER|CUST-204817]], can you check my plan?
+Ship it to [[ADDRESS|12 Baker Lane, Bristol BS1 4ND]] instead.
+For verification, my date of birth is [[BIRTH_DATE|14 March 1988]].
+My colleague [[PERSON|John Smith]] ([[EMAIL|john.smith@example.com]]) placed the order, but I pay for it.
+hi its [[PERSON|maria petrova]] again any news
+this is [[PERSON|dimitar]] from yesterday, still no refund
+[[PERSON|PRIYA RAGHUNATHAN]] HERE, STILL WAITING FOR MY REFUND
+card [[CARD|5555555555554444]] was declined why
+my number's [[PHONE|020 7946 0456]] text me
+mail me at [[EMAIL|maria dot petrova at example dot com]]
+I typed my card wrong, it's [[CARD|4111 1111 1111 1112]]
+[[IBAN|GB29NWBK60161331926819]] thats where the money should go
+dob [[BIRTH_DATE|02/11/1975]], customer [[CUSTOMER|204817]]
+The refund still hasn't arrived. Regards, [[PERSON|Siobhán]]
+[[PERSON|Grace]] from your team promised me a discount.
+Can [[PERSON|Will]] or [[PERSON|May]] call me back?
+My name is [[PERSON|Nguyễn Thị Lan]] and my parcel went to the wrong door.
+The account is under my wife's name, [[PERSON|Oluwaseun Adeyemi]].
+I moved to [[ADDRESS|Flat 3, 48 Rose Street, Edinburgh]] last week.
+Hallo, ich heiße [[PERSON|Jonas Weber]] und wohne in der [[ADDRESS|Lindenstraße 5, 10969 Berlin]].
+Здравейте, казвам се [[PERSON|Мария Петрова]] и имам въпрос за поръчката си.
+Bonjour, je suis [[PERSON|Camille Laurent]], mon numéro est le [[PHONE|01 99 00 12 34]].
+I was charged twice for order 48213907.
+Please cancel my plan before next Monday.
+The app crashes when I open Settings on iOS 26.2.
+Does the Paris plan include data in Germany and Austria?
+Can I export my invoices as a CSV file?
+Error 504 at 10:32:15, request ID 7f3a9c1e-22b4.
+The Georgia font looks blurry in the invoice PDF.
+Do you support Apple Pay and PayPal?
+My last invoice was 1,249.00 EUR, the one before was 1,199.00 EUR.
+Is version 10.0.2.15 compatible with Windows 11?
