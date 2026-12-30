@@ -269,7 +269,7 @@ Shown  We will contact John Smith, as they are the one who placed the
 
 The order number was a false alarm again, but it does little harm here, because it is put back in the answer. Some things to keep in mind:
 
-- **The mapping is personal data.** Keep one per conversation, store it as carefully as the messages, and delete it with them.
+- **The mapping is personal data.** Here it is only kept in memory, which is enough for one conversation in one process. If conversations have to survive a restart or run on several servers, save it in a database, one mapping per conversation. Protect it as carefully as the messages, and delete it with them.
 - **The LLM can invent placeholders.** Asked for a letter that starts with "Dear Ms" and the last name, it wrote "Dear Ms. [LAST_NAME],". Check for leftover brackets before you show or send an answer.
 - **Streaming cuts placeholders into pieces.** Hold the text back from an opening bracket until the closing one arrives.
 - **Short answers need their question.** As the context test showed, run the filter on the bot's question and the user's answer together, and let the question name what it asks for.
