@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-labelledby="t d">
+<title id="t">Two JSON-RPC requests and a notification on one connection</title>
+<desc id="d">A sequence diagram of a shop page, the client, and an order service, the server. The client sends request 1, get_order for order 123, then request 2, get_order for order 999, then the notification order_viewed, which has no id. The server finishes request 2 first and replies with id 2 and the error Order not found. Then it replies with id 1 and the result shipped. Nothing comes back for the notification.</desc>
+<defs>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f6e56"/></marker>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#854f0b"/></marker>
+<marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f5e5a"/></marker>
+</defs>
+<style>
+text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; }
+.m { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; white-space: pre; }
+.b { font-weight: 600; }
+.s { font-size: 13px; }
+</style>
+<rect width="760" height="420" fill="#ffffff"/>
+<path d="M210 64 V404" stroke="#888780" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M650 64 V404" stroke="#888780" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="130" y="14" width="160" height="50" rx="6" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+<text x="210" y="35" text-anchor="middle" fill="#2c2c2a" class="b">Client</text>
+<text x="210" y="53" text-anchor="middle" fill="#2c2c2a" class="s">shop page</text>
+<rect x="570" y="14" width="160" height="50" rx="6" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+<text x="650" y="35" text-anchor="middle" fill="#2c2c2a" class="b">Server</text>
+<text x="650" y="53" text-anchor="middle" fill="#2c2c2a" class="s">order service</text>
+
+<rect x="643" y="112" width="14" height="260" rx="3" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<rect x="663" y="172" width="14" height="140" rx="3" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+<text x="686" y="142" fill="#085041" class="s">works</text>
+<text x="686" y="159" fill="#085041" class="s">on 1</text>
+<text x="686" y="230" fill="#633806" class="s">works</text>
+<text x="686" y="247" fill="#633806" class="s">on 2</text>
+
+<text x="14" y="110" fill="#085041" class="b">Request 1</text>
+<text x="226" y="110" fill="#085041" class="m">id 1     get_order, order 123</text>
+<path d="M210 120 H640" stroke="#0f6e56" stroke-width="2" marker-end="url(#g)"/>
+
+<text x="14" y="170" fill="#633806" class="b">Request 2</text>
+<text x="226" y="170" fill="#633806" class="m">id 2     get_order, order 999</text>
+<path d="M210 180 H660" stroke="#854f0b" stroke-width="2" marker-end="url(#a)"/>
+
+<text x="14" y="230" fill="#2c2c2a" class="b">Notification</text>
+<text x="14" y="248" fill="#2c2c2a" class="s">gets no response</text>
+<text x="226" y="230" fill="#2c2c2a" class="m">no id    order_viewed, order 123</text>
+<path d="M210 240 H640" stroke="#5f5e5a" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#n)"/>
+
+<text x="14" y="294" fill="#633806" class="b">Response to 2</text>
+<text x="14" y="312" fill="#633806" class="s">arrives first</text>
+<text x="226" y="294" fill="#633806" class="m">id 2     error: Order not found</text>
+<path d="M660 304 H213" stroke="#854f0b" stroke-width="2" marker-end="url(#a)"/>
+
+<text x="14" y="354" fill="#085041" class="b">Response to 1</text>
+<text x="226" y="354" fill="#085041" class="m">id 1     result: shipped</text>
+<path d="M640 364 H213" stroke="#0f6e56" stroke-width="2" marker-end="url(#g)"/>
+</svg>
