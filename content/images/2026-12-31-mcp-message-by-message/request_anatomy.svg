@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 432" width="760" height="432" role="img" aria-labelledby="t d">
+<title id="t">The third request of the conversation, as it is sent over HTTP</title>
+<desc id="d">An HTTP POST request in four parts. Headers: MCP-Protocol-Version 2026-07-28, Mcp-Method tools/call, and Mcp-Name get_order, copied from the body so that a balancer can read them without parsing JSON. Envelope: jsonrpc 2.0 and id 3, which the response repeats. The call: method tools/call with the name get_order and the arguments order_id ORD-8817. The context, in _meta: protocol version, client info, and client capabilities, which the old protocol sent once, in a handshake.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5f5e5a"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f6e56"/></marker>
+</defs>
+<style>
+text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+.m { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; white-space: pre; }
+.b { font-weight: 600; }
+</style>
+<rect width="760" height="432" fill="#ffffff"/>
+<rect x="14" y="14" width="440" height="94" rx="6" fill="#ffffff" stroke="#888780" stroke-width="1.5"/>
+<text x="26" y="35" fill="#2c2c2a" class="m">POST /mcp HTTP/1.1</text>
+<text x="26" y="55" fill="#2c2c2a" class="m">MCP-Protocol-Version: 2026-07-28</text>
+<text x="26" y="75" fill="#2c2c2a" class="m">Mcp-Method: tools/call</text>
+<text x="26" y="95" fill="#2c2c2a" class="m">Mcp-Name: get_order</text>
+<path d="M456 61.0 H484" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+<text x="494" y="38.0" fill="#2c2c2a" class="b" style="font-size: 14px">Headers</text>
+<text x="494" y="57.0" fill="#2c2c2a">Copied from the body, so that a</text>
+<text x="494" y="75.0" fill="#2c2c2a">balancer can read them without</text>
+<text x="494" y="93.0" fill="#2c2c2a">parsing any JSON.</text>
+<rect x="14" y="134" width="440" height="34" rx="6" fill="#ffffff" stroke="#888780" stroke-width="1.5"/>
+<text x="26" y="155" fill="#2c2c2a" class="m">{ "jsonrpc": "2.0", "id": 3,</text>
+<path d="M456 151.0 H484" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+<text x="494" y="146.0" fill="#2c2c2a" class="b" style="font-size: 14px">Envelope</text>
+<text x="494" y="165.0" fill="#2c2c2a">The response repeats the id.</text>
+<rect x="14" y="190" width="440" height="94" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="26" y="211" fill="#085041" class="m">  "method": "tools/call",</text>
+<text x="26" y="231" fill="#085041" class="m">  "params": {</text>
+<text x="26" y="251" fill="#085041" class="m">    "name": "get_order",</text>
+<text x="26" y="271" fill="#085041" class="m">    "arguments": { "order_id": "ORD-8817" },</text>
+<path d="M456 237.0 H484" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+<text x="494" y="223.0" fill="#085041" class="b" style="font-size: 14px">The call</text>
+<text x="494" y="242.0" fill="#2c2c2a">What the client wants: run this tool</text>
+<text x="494" y="260.0" fill="#2c2c2a">with these arguments.</text>
+<rect x="14" y="294" width="440" height="134" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="26" y="315" fill="#3c3489" class="m">    "_meta": {</text>
+<text x="26" y="335" fill="#3c3489" class="m">      "…/protocolVersion": "2026-07-28",</text>
+<text x="26" y="355" fill="#3c3489" class="m">      "…/clientInfo": { "name": "shop-assistant",</text>
+<text x="26" y="375" fill="#3c3489" class="m">                        "version": "1.0" },</text>
+<text x="26" y="395" fill="#3c3489" class="m">      "…/clientCapabilities": { "elicitation": {} }</text>
+<text x="26" y="415" fill="#3c3489" class="m">} } }</text>
+<path d="M456 361.0 H484" fill="none" stroke="#5f5e5a" stroke-width="1.5"/>
+<text x="494" y="329.0" fill="#3c3489" class="b" style="font-size: 14px">The context</text>
+<text x="494" y="348.0" fill="#2c2c2a">Everything the server has to know</text>
+<text x="494" y="366.0" fill="#2c2c2a">about the client. The old protocol</text>
+<text x="494" y="384.0" fill="#2c2c2a">sent it once, and the server had to</text>
+<text x="494" y="402.0" fill="#2c2c2a">remember it.</text>
+</svg>

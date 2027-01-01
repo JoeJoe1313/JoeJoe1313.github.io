@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One MCP conversation in five setups</title>
+<style>
+  :root { --green: #0f6e56; --purple: #534ab7; --amber: #854f0b; --grey: #888780; --ink: #2c2c2a; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; gap: 10px; padding: 12px; background: #fff; color: var(--ink);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+  .setups { display: flex; flex-wrap: wrap; gap: 5px; font-size: 13px; }
+  .setups button { padding: 4px 8px; border: 1px solid var(--grey); border-radius: 6px; background: #fff; }
+  .setups button[aria-pressed="true"] { background: #e1f5ee; border-color: var(--green); color: #085041; font-weight: 600; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 310px 1fr; gap: 10px; }
+  .steps, .message { min-height: 0; overflow: auto; border: 1px solid #d8d6cf; border-radius: 8px; }
+  .lanes, .step { display: grid; grid-template-columns: 1fr 120px; align-items: center; width: 100%; padding: 0 4px 0 8px; }
+  .lanes { position: sticky; top: -1px; z-index: 1; background: #f7f6f2; font-size: 13px; font-weight: 600; height: 28px; }
+  .step { height: 27px; border: 0; background: #fff; text-align: left; font-size: 13px; }
+  .step:hover { background: #f7f6f2; }
+  .step[aria-current="step"] { background: #e1f5ee; }
+  .step.failed .what { font-weight: 600; }
+  .what { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 4px; }
+  .reply .what { padding-left: 14px; color: #3c3489; }
+  svg { display: block; }
+  .message { padding: 10px 12px; }
+  .message h2 { margin: 0 0 4px; font-size: 14px; }
+  .message p { margin: 0 0 8px; }
+  .held { color: #3c3489; }
+  pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.5 SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  .context { color: var(--purple); }
+  .question { color: var(--amber); }
+  .controls { display: flex; align-items: center; gap: 10px; }
+  .controls button { padding: 4px 14px; border: 1px solid var(--grey); border-radius: 6px; background: #f7f6f2; }
+  .controls button:disabled { opacity: 0.45; cursor: default; }
+  .legend { margin-left: auto; font-size: 13px; }
+  .legend span + span { margin-left: 10px; }
+  @media (max-width: 620px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 45% 1fr; }
+    .legend { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="setups" role="group" aria-label="Setup"></div>
+<main>
+  <div class="steps"></div>
+  <div class="message" aria-live="polite"></div>
+</main>
+<div class="controls">
+  <button id="back">Back</button><button id="next">Next</button><span id="position"></span>
+  <span class="legend"><span class="context">&#9632; Context and state</span> <span class="question">&#9632; Question and answer</span></span>
+</div>
+<script type="application/json" id="recording">{"old, round robin":{"outcome":{"tools/list":"Session not found","get_order":"ok","cancel_order":"Session not found"},"order":"processing","exchanges":[{"n":1,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"elicitation\":{}},\"clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"}}}","status":200,"response_headers":{"content-type":"text/event-stream","mcp-session-id":"7427e264a0604a76adb0953fc16f209b"},"response_body":"event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{\"prompts\":{\"listChanged\":false},\"resources\":{\"listChanged\":false,\"subscribe\":false},\"tools\":{\"listChanged\":false}},\"instructions\":\"Look up and cancel the shop's orders.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}\r\n\r\n"},{"n":2,"copy":"B","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"7427e264a0604a76adb0953fc16f209b","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}","status":404,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Session not found\"}}"},{"n":3,"copy":"A","method":"GET","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"7427e264a0604a76adb0953fc16f209b","mcp-protocol-version":"2025-11-25"},"request_body":"","status":200,"response_headers":{"content-type":"text/event-stream","mcp-session-id":"7427e264a0604a76adb0953fc16f209b"},"response_body":""},{"n":4,"copy":"B","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"7427e264a0604a76adb0953fc16f209b","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}","status":404,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Session not found\"}}"},{"n":5,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"7427e264a0604a76adb0953fc16f209b","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_order\",\"arguments\":{\"order_id\":\"ORD-8817\"}}}","status":200,"response_headers":{"content-type":"text/event-stream","mcp-session-id":"7427e264a0604a76adb0953fc16f209b"},"response_body":"event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"order_id\\\":\\\"ORD-8817\\\",\\\"item\\\":\\\"Desk lamp\\\",\\\"total_eur\\\":49.0,\\\"status\\\":\\\"processing\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"order_id\":\"ORD-8817\",\"item\":\"Desk lamp\",\"total_eur\":49.0,\"status\":\"processing\"}}}\r\n\r\n"},{"n":6,"copy":"B","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"7427e264a0604a76adb0953fc16f209b","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"}}}","status":404,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Session not found\"}}"},{"n":7,"copy":"A","method":"DELETE","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"7427e264a0604a76adb0953fc16f209b","mcp-protocol-version":"2025-11-25"},"request_body":"","status":200,"response_headers":{"content-type":"application/json","mcp-session-id":"7427e264a0604a76adb0953fc16f209b"},"response_body":""}]},"old, sticky sessions":{"outcome":{"tools/list":"ok","get_order":"ok","cancel_order":"ok"},"order":"cancelled","exchanges":[{"n":1,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"elicitation\":{}},\"clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"}}}","status":200,"response_headers":{"content-type":"text/event-stream","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138"},"response_body":"event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{\"prompts\":{\"listChanged\":false},\"resources\":{\"listChanged\":false,\"subscribe\":false},\"tools\":{\"listChanged\":false}},\"instructions\":\"Look up and cancel the shop's orders.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}\r\n\r\n"},{"n":2,"copy":"A","method":"GET","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138","mcp-protocol-version":"2025-11-25"},"request_body":"","status":200,"response_headers":{"content-type":"text/event-stream","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138"},"response_body":""},{"n":3,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}","status":202,"response_headers":{"content-type":"application/json","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138"},"response_body":""},{"n":4,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}","status":200,"response_headers":{"content-type":"text/event-stream","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138"},"response_body":"event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[{\"annotations\":{\"readOnlyHint\":true},\"description\":\"Get an order's item, total, and status by its ID.\",\"inputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":\"get_order\",\"outputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"},\"item\":{\"type\":\"string\"},\"total_eur\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"item\",\"total_eur\",\"status\"],\"type\":\"object\",\"title\":\"Order\"}},{\"annotations\":{\"destructiveHint\":true},\"description\":\"Cancel an order that hasn't shipped yet, and refund it.\",\"inputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":\"cancel_order\",\"outputSchema\":{\"properties\":{\"result\":{\"type\":\"string\"}},\"required\":[\"result\"],\"type\":\"object\"}}]}}\r\n\r\n"},{"n":5,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_order\",\"arguments\":{\"order_id\":\"ORD-8817\"}}}","status":200,"response_headers":{"content-type":"text/event-stream","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138"},"response_body":"event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"order_id\\\":\\\"ORD-8817\\\",\\\"item\\\":\\\"Desk lamp\\\",\\\"total_eur\\\":49.0,\\\"status\\\":\\\"processing\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"order_id\":\"ORD-8817\",\"item\":\"Desk lamp\",\"total_eur\":49.0,\"status\":\"processing\"}}}\r\n\r\n"},{"n":6,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"}}}","status":200,"response_headers":{"content-type":"text/event-stream","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138"},"response_body":"event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"elicitation/create\",\"params\":{\"mode\":\"form\",\"message\":\"Refund 49.00 EUR to:\",\"requestedSchema\":{\"properties\":{\"refund_to\":{\"enum\":[\"card\",\"store_credit\"],\"title\":\"Refund To\",\"type\":\"string\"}},\"required\":[\"refund_to\"],\"title\":\"Refund\",\"type\":\"object\"}}}\r\n\r\nevent: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"content\":[{\"text\":\"ORD-8817 is cancelled. Refund to: card.\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":\"ORD-8817 is cancelled. Refund to: card.\"}}}\r\n\r\n"},{"n":7,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"action\":\"accept\",\"content\":{\"refund_to\":\"card\"}}}","status":202,"response_headers":{"content-type":"application/json","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138"},"response_body":""},{"n":8,"copy":"A","method":"DELETE","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138","mcp-protocol-version":"2025-11-25"},"request_body":"","status":200,"response_headers":{"content-type":"application/json","mcp-session-id":"1dae0bce17364c7b85b1e4cabbe02138"},"response_body":""}]},"old, no sessions":{"outcome":{"tools/list":"ok","get_order":"ok","cancel_order":"Cannot send 'elicitation/create': this transport context has no back-channel for server-initiated requests."},"order":"processing","exchanges":[{"n":1,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"elicitation\":{}},\"clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"}}}","status":200,"response_headers":{"content-type":"text/event-stream"},"response_body":"event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{\"prompts\":{\"listChanged\":false},\"resources\":{\"listChanged\":false,\"subscribe\":false},\"tools\":{\"listChanged\":false}},\"instructions\":\"Look up and cancel the shop's orders.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}\r\n\r\n"},{"n":2,"copy":"B","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}","status":202,"response_headers":{"content-type":"application/json"},"response_body":""},{"n":3,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}","status":200,"response_headers":{"content-type":"text/event-stream"},"response_body":"event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[{\"annotations\":{\"readOnlyHint\":true},\"description\":\"Get an order's item, total, and status by its ID.\",\"inputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":\"get_order\",\"outputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"},\"item\":{\"type\":\"string\"},\"total_eur\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"item\",\"total_eur\",\"status\"],\"type\":\"object\",\"title\":\"Order\"}},{\"annotations\":{\"destructiveHint\":true},\"description\":\"Cancel an order that hasn't shipped yet, and refund it.\",\"inputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":\"cancel_order\",\"outputSchema\":{\"properties\":{\"result\":{\"type\":\"string\"}},\"required\":[\"result\"],\"type\":\"object\"}}]}}\r\n\r\n"},{"n":4,"copy":"B","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_order\",\"arguments\":{\"order_id\":\"ORD-8817\"}}}","status":200,"response_headers":{"content-type":"text/event-stream"},"response_body":"event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"order_id\\\":\\\"ORD-8817\\\",\\\"item\\\":\\\"Desk lamp\\\",\\\"total_eur\\\":49.0,\\\"status\\\":\\\"processing\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"order_id\":\"ORD-8817\",\"item\":\"Desk lamp\",\"total_eur\":49.0,\"status\":\"processing\"}}}\r\n\r\n"},{"n":5,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2025-11-25"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"}}}","status":200,"response_headers":{"content-type":"text/event-stream"},"response_body":"event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":4,\"error\":{\"code\":-32600,\"message\":\"Cannot send 'elicitation/create': this transport context has no back-channel for server-initiated requests.\"}}\r\n\r\n"}]},"new, no shared key":{"outcome":{"tools/list":"ok","get_order":"ok","cancel_order":"Invalid or expired requestState"},"order":"processing","exchanges":[{"n":1,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2026-07-28","mcp-method":"server/discover"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}","status":200,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"cacheScope\":\"private\",\"capabilities\":{\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true,\"subscribe\":true},\"tools\":{\"listChanged\":true}},\"instructions\":\"Look up and cancel the shop's orders.\",\"resultType\":\"complete\",\"supportedVersions\":[\"2026-07-28\"],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"},{"n":2,"copy":"B","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2026-07-28","mcp-method":"tools/list"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}","status":200,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"cacheScope\":\"private\",\"resultType\":\"complete\",\"tools\":[{\"annotations\":{\"readOnlyHint\":true},\"description\":\"Get an order's item, total, and status by its ID.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"]},\"name\":\"get_order\",\"outputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"},\"item\":{\"type\":\"string\"},\"total_eur\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"item\",\"total_eur\",\"status\"],\"title\":\"Order\",\"type\":\"object\"}},{\"annotations\":{\"destructiveHint\":true},\"description\":\"Cancel an order that hasn't shipped yet, and refund it.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"]},\"name\":\"cancel_order\",\"outputSchema\":{\"properties\":{\"result\":{\"type\":\"string\"}},\"required\":[\"result\"],\"type\":\"object\"}}],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"},{"n":3,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2026-07-28","mcp-method":"tools/call","mcp-name":"get_order"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_order\",\"arguments\":{\"order_id\":\"ORD-8817\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}","status":200,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"order_id\\\":\\\"ORD-8817\\\",\\\"item\\\":\\\"Desk lamp\\\",\\\"total_eur\\\":49.0,\\\"status\\\":\\\"processing\\\"}\",\"type\":\"text\"}],\"isError\":false,\"resultType\":\"complete\",\"structuredContent\":{\"order_id\":\"ORD-8817\",\"item\":\"Desk lamp\",\"total_eur\":49.0,\"status\":\"processing\"},\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"},{"n":4,"copy":"B","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2026-07-28","mcp-method":"tools/call","mcp-name":"cancel_order"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}","status":200,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"inputRequests\":{\"__main__:ask_refund\":{\"method\":\"elicitation/create\",\"params\":{\"message\":\"Refund 49.00 EUR to:\",\"mode\":\"form\",\"requestedSchema\":{\"properties\":{\"refund_to\":{\"enum\":[\"card\",\"store_credit\"],\"title\":\"Refund To\",\"type\":\"string\"}},\"required\":[\"refund_to\"],\"type\":\"object\"}}}},\"requestState\":\"v1.Q7VxJNGmOWcV9ZQxkO0cuNa4K_5aCbAtGOV9PLme0NqiYCY6rsjSPdOo-_-7WhH6trfW7aG_9TaNSi9MLHTmw9ITZ7ltC7cTa9GT9j8csW52Lu2WdpYvMRrJIKlARXAyP2qsWbnX8GtYASdTKiLHWtW7EsEb92-iSTxxX9hPBuNWDpqRPkBFUh5F_IbrgXvLG3wnEDfCcBf7k_qyAbj4fgmkKs9791NYxs1b9x-OWQ20-AHj36NTNrnaAY9KVMRfyOLASUe7f-es9o2wC-wUkgUvLmCtUnSjDo8cFJ1Q_0yaUdhd-3PB3mtcqINbFlWkAlbiQV_1EYq877n4nkiis5fkBmf2ZQ\",\"resultType\":\"input_required\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"},{"n":5,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2026-07-28","mcp-method":"tools/call","mcp-name":"cancel_order"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{\"inputResponses\":{\"__main__:ask_refund\":{\"action\":\"accept\",\"content\":{\"refund_to\":\"card\"}}},\"requestState\":\"v1.Q7VxJNGmOWcV9ZQxkO0cuNa4K_5aCbAtGOV9PLme0NqiYCY6rsjSPdOo-_-7WhH6trfW7aG_9TaNSi9MLHTmw9ITZ7ltC7cTa9GT9j8csW52Lu2WdpYvMRrJIKlARXAyP2qsWbnX8GtYASdTKiLHWtW7EsEb92-iSTxxX9hPBuNWDpqRPkBFUh5F_IbrgXvLG3wnEDfCcBf7k_qyAbj4fgmkKs9791NYxs1b9x-OWQ20-AHj36NTNrnaAY9KVMRfyOLASUe7f-es9o2wC-wUkgUvLmCtUnSjDo8cFJ1Q_0yaUdhd-3PB3mtcqINbFlWkAlbiQV_1EYq877n4nkiis5fkBmf2ZQ\",\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}","status":200,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":5,\"error\":{\"code\":-32602,\"message\":\"Invalid or expired requestState\",\"data\":{\"reason\":\"invalid_request_state\"}}}"}]},"new, shared key":{"outcome":{"tools/list":"ok","get_order":"ok","cancel_order":"ok"},"order":"cancelled","exchanges":[{"n":1,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2026-07-28","mcp-method":"server/discover"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}","status":200,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"cacheScope\":\"private\",\"capabilities\":{\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true,\"subscribe\":true},\"tools\":{\"listChanged\":true}},\"instructions\":\"Look up and cancel the shop's orders.\",\"resultType\":\"complete\",\"supportedVersions\":[\"2026-07-28\"],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"},{"n":2,"copy":"B","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2026-07-28","mcp-method":"tools/list"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}","status":200,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"cacheScope\":\"private\",\"resultType\":\"complete\",\"tools\":[{\"annotations\":{\"readOnlyHint\":true},\"description\":\"Get an order's item, total, and status by its ID.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"]},\"name\":\"get_order\",\"outputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"},\"item\":{\"type\":\"string\"},\"total_eur\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"item\",\"total_eur\",\"status\"],\"title\":\"Order\",\"type\":\"object\"}},{\"annotations\":{\"destructiveHint\":true},\"description\":\"Cancel an order that hasn't shipped yet, and refund it.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"]},\"name\":\"cancel_order\",\"outputSchema\":{\"properties\":{\"result\":{\"type\":\"string\"}},\"required\":[\"result\"],\"type\":\"object\"}}],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"},{"n":3,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2026-07-28","mcp-method":"tools/call","mcp-name":"get_order"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_order\",\"arguments\":{\"order_id\":\"ORD-8817\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}","status":200,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"order_id\\\":\\\"ORD-8817\\\",\\\"item\\\":\\\"Desk lamp\\\",\\\"total_eur\\\":49.0,\\\"status\\\":\\\"processing\\\"}\",\"type\":\"text\"}],\"isError\":false,\"resultType\":\"complete\",\"structuredContent\":{\"order_id\":\"ORD-8817\",\"item\":\"Desk lamp\",\"total_eur\":49.0,\"status\":\"processing\"},\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"},{"n":4,"copy":"B","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2026-07-28","mcp-method":"tools/call","mcp-name":"cancel_order"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}","status":200,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"inputRequests\":{\"__main__:ask_refund\":{\"method\":\"elicitation/create\",\"params\":{\"message\":\"Refund 49.00 EUR to:\",\"mode\":\"form\",\"requestedSchema\":{\"properties\":{\"refund_to\":{\"enum\":[\"card\",\"store_credit\"],\"title\":\"Refund To\",\"type\":\"string\"}},\"required\":[\"refund_to\"],\"type\":\"object\"}}}},\"requestState\":\"v1.hHAYr6fKkHjFFcN1lb41s5SaRQ7psgGtwVwRZZRLJAm8mpDneIdmi1BZcXcsJIRQjAgKw_XiXUChtiUgpB0xZ1-Xb6kpFzupUGLa-YJOyZ7HFcXiLuRROTzq2X8yKNcF5VEbOBQ-_Dbr4jP21IFVe6GcSdasQcXQbzofCFBFBr_LvGaA1biVjXCIkCTZIsbns2YNH6rH0TKHY5vD25F1YAFJEcS-LZ0jgdmSA9GvKGS9X8GaTZX94JNMjlZ7N-aS2e3pjnxBdfwHEwug9I1KUXqXoLbPMi2SG10KtHQiWmhOUcjaQKlki1zpGDrYN_pjEGvlqQRwYQEhv5H2B3tnQHdRIAfGpg\",\"resultType\":\"input_required\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"},{"n":5,"copy":"A","method":"POST","request_headers":{"accept":"application/json, text/event-stream","content-type":"application/json","mcp-protocol-version":"2026-07-28","mcp-method":"tools/call","mcp-name":"cancel_order"},"request_body":"{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{\"inputResponses\":{\"__main__:ask_refund\":{\"action\":\"accept\",\"content\":{\"refund_to\":\"card\"}}},\"requestState\":\"v1.hHAYr6fKkHjFFcN1lb41s5SaRQ7psgGtwVwRZZRLJAm8mpDneIdmi1BZcXcsJIRQjAgKw_XiXUChtiUgpB0xZ1-Xb6kpFzupUGLa-YJOyZ7HFcXiLuRROTzq2X8yKNcF5VEbOBQ-_Dbr4jP21IFVe6GcSdasQcXQbzofCFBFBr_LvGaA1biVjXCIkCTZIsbns2YNH6rH0TKHY5vD25F1YAFJEcS-LZ0jgdmSA9GvKGS9X8GaTZX94JNMjlZ7N-aS2e3pjnxBdfwHEwug9I1KUXqXoLbPMi2SG10KtHQiWmhOUcjaQKlki1zpGDrYN_pjEGvlqQRwYQEhv5H2B3tnQHdRIAfGpg\",\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}","status":200,"response_headers":{"content-type":"application/json"},"response_body":"{\"jsonrpc\":\"2.0\",\"id\":5,\"result\":{\"content\":[{\"text\":\"ORD-8817 is cancelled. Refund to: card.\",\"type\":\"text\"}],\"isError\":false,\"resultType\":\"complete\",\"structuredContent\":{\"result\":\"ORD-8817 is cancelled. Refund to: card.\"},\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"}]}}</script>
+<script>
+"use strict";
+// The messages are those of recording.json, which experiments.py writes.
+const recording = JSON.parse(document.getElementById("recording").textContent);
+const $ = (selector) => document.querySelector(selector);
+const LANES = { client: 18, A: 70, B: 106 };
+let setup = "new, shared key", steps = [], current = 0;
+
+/* The JSON-RPC messages in a response body, which is JSON or an event stream. */
+function messagesIn(exchange) {
+  const body = exchange.response_body;
+  if (!body.trim()) return [];
+  if (!exchange.response_headers["content-type"].startsWith("text/event-stream")) return [JSON.parse(body)];
+  return body.split("\n").filter((line) => line.startsWith("data: {")).map((line) => JSON.parse(line.slice(6)));
+}
+
+function requestLabel(exchange, body) {
+  if (exchange.method === "GET") return "GET: open a stream";
+  if (exchange.method === "DELETE") return "DELETE: end the session";
+  if (!body.method) return "answer: " + body.result.content.refund_to;
+  if (body.method !== "tools/call") return body.method.replace("notifications/", "");
+  return body.params.name + (body.params.inputResponses ? " + answer" : "");
+}
+
+function replyLabel(exchange, message) {
+  if (!message) return exchange.status === 202 ? "202 Accepted" : exchange.method === "GET" ? "stream is open" : "200 OK";
+  if (message.error) return (exchange.status === 200 ? "" : exchange.status + " ") + message.error.message;
+  if (message.method === "elicitation/create") return "a question for the user";
+  const result = message.result;
+  if (result.inputRequests) return "a question for the user";
+  if (result.tools) return result.tools.map((tool) => tool.name).join(", ");
+  if (result.content) {
+    return result.structuredContent && result.structuredContent.status || result.content[0].text.split(".")[0];
+  }
+  return "versions, capabilities";
+}
+
+/* One step per message. A second message on a stream comes after the next
+   exchange, because the server sends it only when the answer has arrived. */
+function stepsOf(exchanges) {
+  const list = [], held = { A: [], B: [] };
+  const snapshot = () => ({ A: [...held.A], B: [...held.B] });
+  let late = [];
+  for (const exchange of exchanges) {
+    const { copy, n } = exchange;
+    const body = exchange.request_body ? JSON.parse(exchange.request_body) : null;
+    list.push({ n, copy, up: true, label: requestLabel(exchange, body), exchange, body, held: snapshot() });
+    const reply = (message) => {
+      const failed = Boolean(message && (message.error || message.result && message.result.isError));
+      const session = exchange.response_headers["mcp-session-id"];
+      if (message && message.method === "elicitation/create") held[copy].push("a paused cancel_order");
+      else held[copy] = held[copy].filter((item) => !(message && item.startsWith("a paused")));
+      if (exchange.status === 200 && session && body && body.method === "initialize") held[copy].push(`session ${session.slice(0, 4)}\u2026`);
+      if (exchange.method === "GET" && exchange.status === 200) held[copy].push("an open stream");
+      if (exchange.method === "DELETE") held[copy] = [];
+      list.push({ n, copy, up: false, label: replyLabel(exchange, message), exchange, body: message, failed, held: snapshot() });
+    };
+    const messages = messagesIn(exchange);
+    reply(messages[0]);
+    late.forEach((send) => send());
+    late = messages.slice(1).map((message) => () => reply(message));
+  }
+  late.forEach((send) => send());
+  return list;
+}
+
+function track(step) {
+  const from = step.up ? LANES.client : LANES[step.copy], to = step.up ? LANES[step.copy] : LANES.client;
+  const tip = step.up ? -7 : 7, color = step.up ? "#0f6e56" : "#534ab7";
+  const lines = Object.values(LANES).map((x) => `<path d="M${x} 0V27" stroke="#c9c7bf" stroke-width="1.5"/>`).join("");
+  const cross = step.failed ? '<path d="M38 7l12 13M50 7l-12 13" stroke="#2c2c2a" stroke-width="2.5"/>' : "";
+  return `<svg width="120" height="27" aria-hidden="true">${lines}<path d="M${from} 13.5H${to + tip}" stroke="${color}" stroke-width="2"${step.up ? "" : ' stroke-dasharray="5 3"'}/><path d="M${to} 13.5l${tip * 1.3} -5v10z" fill="${color}"/>${cross}</svg>`;
+}
+
+const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const CLASSES = { _meta: "context", requestState: "context", inputRequests: "question", inputResponses: "question" };
+
+/* Pretty-print JSON, with the context and the question in their colors. */
+function render(value, indent, used = 0) {
+  if (typeof value === "string") {
+    const shown = value.startsWith("v1.") ? `${value.slice(0, 20)}... (${value.length} characters)` : value;
+    return escape(JSON.stringify(shown));
+  }
+  if (value === null || typeof value !== "object") return String(value);
+  const array = Array.isArray(value), entries = Object.entries(value);
+  if (!entries.length) return array ? "[]" : "{}";
+  const flat = JSON.stringify(value);
+  if (used + flat.length < 34 && !entries.some(([key]) => CLASSES[key])) {
+    return escape(array ? `[${value.map((item) => JSON.stringify(item)).join(", ")}]`
+      : `{ ${entries.map(([key, item]) => `"${key}": ${JSON.stringify(item)}`).join(", ")} }`);
+  }
+  const pad = "  ".repeat(indent + 1);
+  const items = entries.map(([key, item]) => {
+    const name = array ? "" : `"${key.replace("io.modelcontextprotocol/", "\u2026/")}": `;
+    const text = pad + escape(name) + render(item, indent + 1, pad.length + name.length);
+    return !array && CLASSES[key] ? `<span class="${CLASSES[key]}">${text}</span>` : text;
+  });
+  return `${array ? "[" : "{"}\n${items.join(",\n")}\n${"  ".repeat(indent)}${array ? "]" : "}"}`;
+}
+
+function showMessage(step) {
+  const { exchange, copy } = step;
+  const headers = step.up ? exchange.request_headers : exchange.response_headers;
+  const first = step.up ? `${exchange.method} /mcp` : `HTTP ${exchange.status}`;
+  const lines = Object.entries(headers).filter(([name]) => step.up ? name.startsWith("mcp-") : true).map(([name, value]) => `${name}: ${value}`);
+  const isQuestion = step.body && (step.body.method === "elicitation/create" || step.up && !step.body.method);
+  const json = step.body ? render(step.body, 0) : "(no body)";
+  const holds = ["A", "B"].map((name) => `Copy ${name} remembers: ${step.held[name].join(", ") || "nothing"}`).join("<br>");
+  $(".message").innerHTML = `<h2>${step.up ? `Request ${step.n}, to copy ${copy}` : `Reply to request ${step.n}, from copy ${copy}`}</h2>` +
+    `<p class="held">${holds}</p>` +
+    `<pre>${escape([first, ...lines].join("\n"))}\n\n${isQuestion ? `<span class="question">${json}</span>` : json}</pre>`;
+  $(".message").scrollTop = 0;
+}
+
+function select(index, focus) {
+  current = Math.max(0, Math.min(steps.length - 1, index));
+  document.querySelectorAll(".step").forEach((row, i) => {
+    if (i === current) row.setAttribute("aria-current", "step"); else row.removeAttribute("aria-current");
+  });
+  const row = document.querySelectorAll(".step")[current], box = $(".steps");
+  if (row.offsetTop < box.scrollTop + 28) box.scrollTop = row.offsetTop - 28;
+  if (row.offsetTop + 27 > box.scrollTop + box.clientHeight) box.scrollTop = row.offsetTop + 27 - box.clientHeight;
+  if (focus) row.focus({ preventScroll: true });
+  $("#back").disabled = current === 0;
+  $("#next").disabled = current === steps.length - 1;
+  $("#position").textContent = `${current + 1} of ${steps.length}`;
+  showMessage(steps[current]);
+}
+
+function load(name) {
+  setup = name;
+  steps = stepsOf(recording[name].exchanges);
+  document.querySelectorAll(".setups button").forEach((button) => button.setAttribute("aria-pressed", button.dataset.name === name));
+  $(".steps").innerHTML = `<div class="lanes"><span>Order: ${recording[name].order}</span>` +
+    `<svg width="120" height="27"><text x="0" y="18" font-size="13" fill="#085041">Client</text><text x="65" y="18" font-size="13" fill="#3c3489">A</text><text x="101" y="18" font-size="13" fill="#3c3489">B</text></svg></div>` +
+    steps.map((step, i) => `<button class="step${step.up ? "" : " reply"}${step.failed ? " failed" : ""}" data-i="${i}"><span class="what" title="${escape(step.label).replace(/"/g, "&quot;")}">${step.up ? step.n + ". " : ""}${escape(step.label)}</span>${track(step)}</button>`).join("");
+  select(0);
+}
+
+$(".setups").innerHTML = Object.keys(recording).reverse().map((name) => `<button data-name="${name}">${name[0].toUpperCase() + name.slice(1)}</button>`).join("");
+$(".setups").addEventListener("click", (event) => event.target.dataset.name && load(event.target.dataset.name));
+$(".steps").addEventListener("click", (event) => { const row = event.target.closest(".step"); if (row) select(Number(row.dataset.i)); });
+$("#back").addEventListener("click", () => select(current - 1));
+$("#next").addEventListener("click", () => select(current + 1));
+document.addEventListener("keydown", (event) => {
+  const move = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+  if (move) { event.preventDefault(); select(current + move, true); }
+});
+load(setup);
+</script>
+</body>
+</html>

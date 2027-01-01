@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="t d">
+<title id="t">The two parameters of cancel_order come from different places</title>
+<desc id="d">cancel_order has two parameters, order_id and refund. The model fills order_id: tools/list shows it an input schema with order_id only, and its value ORD-8817 arrives in request 4. The user fills refund: the server asks where to refund 49.00 EUR, with the choices card and store_credit, and the answer card arrives in request 5. The model never sees the refund parameter.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5f5e5a"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f6e56"/></marker>
+</defs>
+<style>
+text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+.m { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; white-space: pre; }
+.b { font-weight: 600; }
+</style>
+<rect width="760" height="330" fill="#ffffff"/>
+<rect x="190" y="14" width="380" height="58" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="380" y="36" fill="#3c3489" text-anchor="middle" class="b" style="font-size: 14px">The function on the server</text>
+<text x="380" y="59" fill="#3c3489" text-anchor="middle" class="m" style="font-size: 14px">cancel_order(order_id, refund)</text>
+<path d="M200 134 V104 H377 V75" fill="none" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M560 134 V104 H466 V75" fill="none" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="14" y="136" width="356" height="182" rx="8" fill="#ffffff" stroke="#888780" stroke-width="1.5"/>
+<text x="32" y="160" fill="#2c2c2a" class="b" style="font-size: 14px">The model fills order_id</text>
+<text x="32" y="184" fill="#2c2c2a">It sees the input schema, in response 2:</text>
+<text x="32" y="206" fill="#2c2c2a" class="m">"properties": {</text>
+<text x="32" y="225" fill="#2c2c2a" class="m">  "order_id": { "type": "string" }</text>
+<text x="32" y="244" fill="#2c2c2a" class="m">}</text>
+<text x="32" y="274" fill="#2c2c2a">Its value arrives in request 4:</text>
+<text x="32" y="297" fill="#2c2c2a" class="m">"arguments": { "order_id": "ORD-8817" }</text>
+<rect x="390" y="136" width="356" height="182" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+<text x="408" y="160" fill="#633806" class="b" style="font-size: 14px">The user fills refund</text>
+<text x="408" y="184" fill="#633806">They see the question, in response 4:</text>
+<text x="408" y="206" fill="#633806" class="m">Refund 49.00 EUR to:</text>
+<text x="408" y="225" fill="#633806" class="m">( ) card</text>
+<text x="408" y="244" fill="#633806" class="m">( ) store_credit</text>
+<text x="408" y="274" fill="#633806">Their answer arrives in request 5:</text>
+<text x="408" y="297" fill="#633806" class="m">"content": { "refund_to": "card" }</text>
+</svg>

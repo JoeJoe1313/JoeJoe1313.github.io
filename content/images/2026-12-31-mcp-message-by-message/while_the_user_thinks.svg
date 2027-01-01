@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" width="760" height="452" role="img" aria-labelledby="t d">
+<title id="t">What the server holds while the user thinks, in the old and the new protocol</title>
+<desc id="d">Left, the old protocol: the client calls cancel_order, and the server sends its question over the response stream, which stays open. While the user thinks, copy A of the server holds a paused function and an open stream. The answer is a separate POST that has to reach copy A, and then the result arrives on the open stream. Right, the new protocol: the call returns a complete response with the question and a requestState. While the user thinks, no server holds anything. The client then sends the call again with the answer and the requestState, and any copy, here B, can finish it.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5f5e5a"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f6e56"/></marker>
+</defs>
+<style>
+text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+.m { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; white-space: pre; }
+.b { font-weight: 600; }
+</style>
+<rect width="760" height="452" fill="#ffffff"/>
+<rect x="12" y="12" width="360" height="428" rx="10" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+<text x="30" y="36" fill="#2c2c2a" class="b" style="font-size: 15px">Old protocol</text>
+<text x="354" y="36" fill="#2c2c2a" text-anchor="end">2025-11-25</text>
+<rect x="388" y="12" width="360" height="428" rx="10" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+<text x="406" y="36" fill="#2c2c2a" class="b" style="font-size: 15px">New protocol</text>
+<text x="730" y="36" fill="#2c2c2a" text-anchor="end">2026-07-28</text>
+<rect x="30" y="50" width="88" height="30" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="74" y="70" fill="#085041" text-anchor="middle" class="b">Client</text>
+<rect x="252" y="50" width="104" height="30" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="304" y="70" fill="#3c3489" text-anchor="middle" class="b">Copy A</text>
+<path d="M74 80 V424 M304 80 V424" stroke="#888780" stroke-width="1.5" stroke-dasharray="2 4" fill="none"/><rect x="22" y="196" width="340" height="88" rx="6" fill="#faeeda"/>
+<rect x="295" y="112" width="18" height="270" rx="4" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<path d="M74 118 H292" fill="none" stroke="#0f6e56" stroke-width="2" marker-end="url(#g)"/>
+<text x="189.0" y="110" fill="#085041" text-anchor="middle" class="m">cancel_order</text>
+<path d="M293 172 H77" fill="none" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="189.0" y="164" fill="#3c3489" text-anchor="middle">question, on an open stream</text>
+<text x="42" y="216" fill="#633806" class="b">The user thinks.</text>
+<text x="42" y="238" fill="#3c3489">Copy A holds the paused</text>
+<text x="42" y="256" fill="#3c3489">function and the stream.</text>
+<path d="M74 318 H292" fill="none" stroke="#0f6e56" stroke-width="2" marker-end="url(#g)"/>
+<text x="189.0" y="310" fill="#085041" text-anchor="middle">answer, must reach A</text>
+<path d="M293 376 H77" fill="none" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="189.0" y="368" fill="#3c3489" text-anchor="middle">result, on the same stream</text>
+<rect x="406" y="50" width="88" height="30" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="450" y="70" fill="#085041" text-anchor="middle" class="b">Client</text>
+<rect x="628" y="50" width="104" height="30" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="680" y="70" fill="#3c3489" text-anchor="middle" class="b">Copy A</text>
+<path d="M450 80 V424 M680 80 V196" stroke="#888780" stroke-width="1.5" stroke-dasharray="2 4" fill="none"/><rect x="398" y="196" width="340" height="88" rx="6" fill="#faeeda"/>
+<rect x="671" y="112" width="18" height="66" rx="4" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<path d="M450 118 H668" fill="none" stroke="#0f6e56" stroke-width="2" marker-end="url(#g)"/>
+<text x="565.0" y="110" fill="#085041" text-anchor="middle" class="m">cancel_order</text>
+<path d="M669 172 H453" fill="none" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="565.0" y="146" fill="#3c3489" text-anchor="middle">question + requestState,</text>
+<text x="565.0" y="164" fill="#3c3489" text-anchor="middle">response complete</text>
+<text x="418" y="216" fill="#633806" class="b">The user thinks.</text>
+<text x="418" y="238" fill="#3c3489">No server holds anything. The</text>
+<text x="418" y="256" fill="#3c3489">client keeps the requestState.</text>
+<rect x="628" y="292" width="104" height="30" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="680" y="312" fill="#3c3489" text-anchor="middle" class="b">Copy B</text>
+<path d="M680 322 V424" stroke="#888780" stroke-width="1.5" stroke-dasharray="2 4" fill="none"/>
+<rect x="671" y="348" width="18" height="66" rx="4" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<path d="M450 354 H668" fill="none" stroke="#0f6e56" stroke-width="2" marker-end="url(#g)"/>
+<text x="539.0" y="328" fill="#085041" text-anchor="middle">cancel_order + answer</text>
+<text x="539.0" y="346" fill="#085041" text-anchor="middle">+ requestState, to any copy</text>
+<path d="M669 408 H453" fill="none" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="565.0" y="400" fill="#3c3489" text-anchor="middle">result</text>
+</svg>

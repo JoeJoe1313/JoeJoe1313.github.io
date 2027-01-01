@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 740" width="760" height="740" role="img" aria-labelledby="t d">
+<title id="t">The whole conversation: five MCP requests between the client and the server</title>
+<desc id="d">A sequence diagram with four lanes: user, model, MCP client, and MCP server. The model and the client are inside the host. 1: the client sends server/discover, and the server returns its versions, capabilities, and instructions. 2: tools/list returns get_order and cancel_order. The user asks: has ORD-8817 shipped? If not, cancel it. The model proposes get_order. 3: tools/call get_order returns the status processing. The model proposes cancel_order, and the user approves the call. 4: tools/call cancel_order returns input_required with the question where to refund 49.00 EUR. The user picks card. 5: the client sends tools/call cancel_order again, with the answer, and the server returns that the order is cancelled. The model writes the final answer.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5f5e5a"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f6e56"/></marker>
+</defs>
+<style>
+text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+.m { font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; white-space: pre; }
+.b { font-weight: 600; }
+</style>
+<rect width="760" height="740" fill="#ffffff"/>
+<rect x="170" y="10" width="316" height="720" rx="10" fill="#f7f6f2" stroke="#888780" stroke-width="1.5"/>
+<text x="328" y="30" fill="#2c2c2a" text-anchor="middle" class="b" style="font-size: 15px">Host</text>
+<rect x="14.0" y="40" width="116" height="32" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="1.5"/>
+<text x="72" y="61" fill="#633806" text-anchor="middle" class="b" style="font-size: 14px">User</text>
+<path d="M72 72 V722" stroke="#854f0b" stroke-width="1.5" stroke-dasharray="2 4" fill="none"/>
+<rect x="180.0" y="40" width="116" height="32" rx="8" fill="#ffffff" stroke="#888780" stroke-width="1.5"/>
+<text x="238" y="61" fill="#2c2c2a" text-anchor="middle" class="b" style="font-size: 14px">Model</text>
+<path d="M238 72 V722" stroke="#888780" stroke-width="1.5" stroke-dasharray="2 4" fill="none"/>
+<rect x="362.0" y="40" width="116" height="32" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1.5"/>
+<text x="420" y="61" fill="#085041" text-anchor="middle" class="b" style="font-size: 14px">MCP client</text>
+<path d="M420 72 V722" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="2 4" fill="none"/>
+<rect x="622.0" y="40" width="136" height="32" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1.5"/>
+<text x="690" y="61" fill="#3c3489" text-anchor="middle" class="b" style="font-size: 14px">MCP server</text>
+<path d="M690 72 V722" stroke="#534ab7" stroke-width="1.5" stroke-dasharray="2 4" fill="none"/>
+<circle cx="420" cy="100" r="11" fill="#0f6e56"/>
+<text x="420" y="104.5" fill="#ffffff" text-anchor="middle" class="b">1</text>
+<path d="M433 100 H687" fill="none" stroke="#0f6e56" stroke-width="2" marker-end="url(#g)"/>
+<text x="585" y="93" fill="#085041" text-anchor="middle" class="m">server/discover</text>
+<path d="M690 127 H423" fill="none" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="585" y="121" fill="#3c3489" text-anchor="middle">versions, capabilities</text>
+<circle cx="420" cy="158" r="11" fill="#0f6e56"/>
+<text x="420" y="162.5" fill="#ffffff" text-anchor="middle" class="b">2</text>
+<path d="M433 158 H687" fill="none" stroke="#0f6e56" stroke-width="2" marker-end="url(#g)"/>
+<text x="585" y="151" fill="#085041" text-anchor="middle" class="m">tools/list</text>
+<path d="M690 185 H423" fill="none" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="585" y="179" fill="#3c3489" text-anchor="middle">get_order, cancel_order</text>
+<path d="M72 216 H417" fill="none" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="185.39999999999998" y="196" width="219.20000000000002" height="19" rx="4" fill="#f7f6f2"/>
+<text x="295" y="210" fill="#633806" text-anchor="middle">Shipped? If not, cancel ORD-8817.</text>
+<path d="M420 247 H241" fill="none" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="329.0" y="241" fill="#2c2c2a" text-anchor="middle">question, 2 tools</text>
+<path d="M238 271 H417" fill="none" stroke="#5f5e5a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="329.0" y="265" fill="#2c2c2a" text-anchor="middle">get_order</text>
+<circle cx="420" cy="302" r="11" fill="#0f6e56"/>
+<text x="420" y="306.5" fill="#ffffff" text-anchor="middle" class="b">3</text>
+<path d="M433 302 H687" fill="none" stroke="#0f6e56" stroke-width="2" marker-end="url(#g)"/>
+<text x="585" y="295" fill="#085041" text-anchor="middle" class="m">tools/call get_order</text>
+<path d="M690 329 H423" fill="none" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="585" y="323" fill="#3c3489" text-anchor="middle">status: processing</text>
+<path d="M420 360 H241" fill="none" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="329.0" y="354" fill="#2c2c2a" text-anchor="middle">processing</text>
+<path d="M238 384 H417" fill="none" stroke="#5f5e5a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="329.0" y="378" fill="#2c2c2a" text-anchor="middle">cancel_order</text>
+<path d="M420 415 H75" fill="none" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="236.6" y="395" width="116.80000000000001" height="19" rx="4" fill="#f7f6f2"/>
+<text x="295" y="409" fill="#633806" text-anchor="middle">Run cancel_order?</text>
+<path d="M72 440 H417" fill="none" stroke="#5f5e5a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="281.4" y="420" width="27.200000000000003" height="19" rx="4" fill="#f7f6f2"/>
+<text x="295" y="434" fill="#633806" text-anchor="middle">yes</text>
+<circle cx="420" cy="471" r="11" fill="#0f6e56"/>
+<text x="420" y="475.5" fill="#ffffff" text-anchor="middle" class="b">4</text>
+<path d="M433 471 H687" fill="none" stroke="#0f6e56" stroke-width="2" marker-end="url(#g)"/>
+<text x="585" y="464" fill="#085041" text-anchor="middle" class="m">tools/call cancel_order</text>
+<path d="M690 498 H423" fill="none" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="585" y="492" fill="#3c3489" text-anchor="middle">input required: refund to?</text>
+<path d="M420 529 H75" fill="none" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="227.0" y="509" width="136.0" height="19" rx="4" fill="#f7f6f2"/>
+<text x="295" y="523" fill="#633806" text-anchor="middle">Refund 49.00 EUR to:</text>
+<path d="M72 554 H417" fill="none" stroke="#5f5e5a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="278.2" y="534" width="33.6" height="19" rx="4" fill="#f7f6f2"/>
+<text x="295" y="548" fill="#633806" text-anchor="middle">card</text>
+<circle cx="420" cy="585" r="11" fill="#0f6e56"/>
+<text x="420" y="589.5" fill="#ffffff" text-anchor="middle" class="b">5</text>
+<path d="M433 585 H687" fill="none" stroke="#0f6e56" stroke-width="2" marker-end="url(#g)"/>
+<text x="585" y="578" fill="#085041" text-anchor="middle" class="m">tools/call cancel_order</text>
+<path d="M690 612 H423" fill="none" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="585" y="606" fill="#3c3489" text-anchor="middle">cancelled</text>
+<path d="M420 643 H241" fill="none" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="329.0" y="637" fill="#2c2c2a" text-anchor="middle">cancelled</text>
+<path d="M238 667 H417" fill="none" stroke="#5f5e5a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="329.0" y="661" fill="#2c2c2a" text-anchor="middle">the answer</text>
+<path d="M420 698 H75" fill="none" stroke="#5f5e5a" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="195.0" y="678" width="200.0" height="19" rx="4" fill="#f7f6f2"/>
+<text x="295" y="692" fill="#633806" text-anchor="middle">Your order has been cancelled.</text>
+</svg>

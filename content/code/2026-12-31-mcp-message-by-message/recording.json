@@ -1,0 +1,570 @@
+{
+ "old, round robin": {
+  "outcome": {
+   "tools/list": "Session not found",
+   "get_order": "ok",
+   "cancel_order": "Session not found"
+  },
+  "order": "processing",
+  "exchanges": [
+   {
+    "n": 1,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"elicitation\":{}},\"clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "text/event-stream",
+     "mcp-session-id": "7427e264a0604a76adb0953fc16f209b"
+    },
+    "response_body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{\"prompts\":{\"listChanged\":false},\"resources\":{\"listChanged\":false,\"subscribe\":false},\"tools\":{\"listChanged\":false}},\"instructions\":\"Look up and cancel the shop's orders.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}\r\n\r\n"
+   },
+   {
+    "n": 2,
+    "copy": "B",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "7427e264a0604a76adb0953fc16f209b",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}",
+    "status": 404,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Session not found\"}}"
+   },
+   {
+    "n": 3,
+    "copy": "A",
+    "method": "GET",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "7427e264a0604a76adb0953fc16f209b",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "",
+    "status": 200,
+    "response_headers": {
+     "content-type": "text/event-stream",
+     "mcp-session-id": "7427e264a0604a76adb0953fc16f209b"
+    },
+    "response_body": ""
+   },
+   {
+    "n": 4,
+    "copy": "B",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "7427e264a0604a76adb0953fc16f209b",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}",
+    "status": 404,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Session not found\"}}"
+   },
+   {
+    "n": 5,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "7427e264a0604a76adb0953fc16f209b",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_order\",\"arguments\":{\"order_id\":\"ORD-8817\"}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "text/event-stream",
+     "mcp-session-id": "7427e264a0604a76adb0953fc16f209b"
+    },
+    "response_body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"order_id\\\":\\\"ORD-8817\\\",\\\"item\\\":\\\"Desk lamp\\\",\\\"total_eur\\\":49.0,\\\"status\\\":\\\"processing\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"order_id\":\"ORD-8817\",\"item\":\"Desk lamp\",\"total_eur\":49.0,\"status\":\"processing\"}}}\r\n\r\n"
+   },
+   {
+    "n": 6,
+    "copy": "B",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "7427e264a0604a76adb0953fc16f209b",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"}}}",
+    "status": 404,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Session not found\"}}"
+   },
+   {
+    "n": 7,
+    "copy": "A",
+    "method": "DELETE",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "7427e264a0604a76adb0953fc16f209b",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "",
+    "status": 200,
+    "response_headers": {
+     "content-type": "application/json",
+     "mcp-session-id": "7427e264a0604a76adb0953fc16f209b"
+    },
+    "response_body": ""
+   }
+  ]
+ },
+ "old, sticky sessions": {
+  "outcome": {
+   "tools/list": "ok",
+   "get_order": "ok",
+   "cancel_order": "ok"
+  },
+  "order": "cancelled",
+  "exchanges": [
+   {
+    "n": 1,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"elicitation\":{}},\"clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "text/event-stream",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138"
+    },
+    "response_body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{\"prompts\":{\"listChanged\":false},\"resources\":{\"listChanged\":false,\"subscribe\":false},\"tools\":{\"listChanged\":false}},\"instructions\":\"Look up and cancel the shop's orders.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}\r\n\r\n"
+   },
+   {
+    "n": 2,
+    "copy": "A",
+    "method": "GET",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "",
+    "status": 200,
+    "response_headers": {
+     "content-type": "text/event-stream",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138"
+    },
+    "response_body": ""
+   },
+   {
+    "n": 3,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}",
+    "status": 202,
+    "response_headers": {
+     "content-type": "application/json",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138"
+    },
+    "response_body": ""
+   },
+   {
+    "n": 4,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "text/event-stream",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138"
+    },
+    "response_body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[{\"annotations\":{\"readOnlyHint\":true},\"description\":\"Get an order's item, total, and status by its ID.\",\"inputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":\"get_order\",\"outputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"},\"item\":{\"type\":\"string\"},\"total_eur\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"item\",\"total_eur\",\"status\"],\"type\":\"object\",\"title\":\"Order\"}},{\"annotations\":{\"destructiveHint\":true},\"description\":\"Cancel an order that hasn't shipped yet, and refund it.\",\"inputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":\"cancel_order\",\"outputSchema\":{\"properties\":{\"result\":{\"type\":\"string\"}},\"required\":[\"result\"],\"type\":\"object\"}}]}}\r\n\r\n"
+   },
+   {
+    "n": 5,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_order\",\"arguments\":{\"order_id\":\"ORD-8817\"}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "text/event-stream",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138"
+    },
+    "response_body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"order_id\\\":\\\"ORD-8817\\\",\\\"item\\\":\\\"Desk lamp\\\",\\\"total_eur\\\":49.0,\\\"status\\\":\\\"processing\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"order_id\":\"ORD-8817\",\"item\":\"Desk lamp\",\"total_eur\":49.0,\"status\":\"processing\"}}}\r\n\r\n"
+   },
+   {
+    "n": 6,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "text/event-stream",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138"
+    },
+    "response_body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"elicitation/create\",\"params\":{\"mode\":\"form\",\"message\":\"Refund 49.00 EUR to:\",\"requestedSchema\":{\"properties\":{\"refund_to\":{\"enum\":[\"card\",\"store_credit\"],\"title\":\"Refund To\",\"type\":\"string\"}},\"required\":[\"refund_to\"],\"title\":\"Refund\",\"type\":\"object\"}}}\r\n\r\nevent: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"content\":[{\"text\":\"ORD-8817 is cancelled. Refund to: card.\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":\"ORD-8817 is cancelled. Refund to: card.\"}}}\r\n\r\n"
+   },
+   {
+    "n": 7,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"action\":\"accept\",\"content\":{\"refund_to\":\"card\"}}}",
+    "status": 202,
+    "response_headers": {
+     "content-type": "application/json",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138"
+    },
+    "response_body": ""
+   },
+   {
+    "n": 8,
+    "copy": "A",
+    "method": "DELETE",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "",
+    "status": 200,
+    "response_headers": {
+     "content-type": "application/json",
+     "mcp-session-id": "1dae0bce17364c7b85b1e4cabbe02138"
+    },
+    "response_body": ""
+   }
+  ]
+ },
+ "old, no sessions": {
+  "outcome": {
+   "tools/list": "ok",
+   "get_order": "ok",
+   "cancel_order": "Cannot send 'elicitation/create': this transport context has no back-channel for server-initiated requests."
+  },
+  "order": "processing",
+  "exchanges": [
+   {
+    "n": 1,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"elicitation\":{}},\"clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "text/event-stream"
+    },
+    "response_body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{\"prompts\":{\"listChanged\":false},\"resources\":{\"listChanged\":false,\"subscribe\":false},\"tools\":{\"listChanged\":false}},\"instructions\":\"Look up and cancel the shop's orders.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}\r\n\r\n"
+   },
+   {
+    "n": 2,
+    "copy": "B",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}",
+    "status": 202,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": ""
+   },
+   {
+    "n": 3,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "text/event-stream"
+    },
+    "response_body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[{\"annotations\":{\"readOnlyHint\":true},\"description\":\"Get an order's item, total, and status by its ID.\",\"inputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":\"get_order\",\"outputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"},\"item\":{\"type\":\"string\"},\"total_eur\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"item\",\"total_eur\",\"status\"],\"type\":\"object\",\"title\":\"Order\"}},{\"annotations\":{\"destructiveHint\":true},\"description\":\"Cancel an order that hasn't shipped yet, and refund it.\",\"inputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"],\"type\":\"object\"},\"name\":\"cancel_order\",\"outputSchema\":{\"properties\":{\"result\":{\"type\":\"string\"}},\"required\":[\"result\"],\"type\":\"object\"}}]}}\r\n\r\n"
+   },
+   {
+    "n": 4,
+    "copy": "B",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_order\",\"arguments\":{\"order_id\":\"ORD-8817\"}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "text/event-stream"
+    },
+    "response_body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"order_id\\\":\\\"ORD-8817\\\",\\\"item\\\":\\\"Desk lamp\\\",\\\"total_eur\\\":49.0,\\\"status\\\":\\\"processing\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"order_id\":\"ORD-8817\",\"item\":\"Desk lamp\",\"total_eur\":49.0,\"status\":\"processing\"}}}\r\n\r\n"
+   },
+   {
+    "n": 5,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2025-11-25"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "text/event-stream"
+    },
+    "response_body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":4,\"error\":{\"code\":-32600,\"message\":\"Cannot send 'elicitation/create': this transport context has no back-channel for server-initiated requests.\"}}\r\n\r\n"
+   }
+  ]
+ },
+ "new, no shared key": {
+  "outcome": {
+   "tools/list": "ok",
+   "get_order": "ok",
+   "cancel_order": "Invalid or expired requestState"
+  },
+  "order": "processing",
+  "exchanges": [
+   {
+    "n": 1,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2026-07-28",
+     "mcp-method": "server/discover"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"cacheScope\":\"private\",\"capabilities\":{\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true,\"subscribe\":true},\"tools\":{\"listChanged\":true}},\"instructions\":\"Look up and cancel the shop's orders.\",\"resultType\":\"complete\",\"supportedVersions\":[\"2026-07-28\"],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"
+   },
+   {
+    "n": 2,
+    "copy": "B",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2026-07-28",
+     "mcp-method": "tools/list"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"cacheScope\":\"private\",\"resultType\":\"complete\",\"tools\":[{\"annotations\":{\"readOnlyHint\":true},\"description\":\"Get an order's item, total, and status by its ID.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"]},\"name\":\"get_order\",\"outputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"},\"item\":{\"type\":\"string\"},\"total_eur\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"item\",\"total_eur\",\"status\"],\"title\":\"Order\",\"type\":\"object\"}},{\"annotations\":{\"destructiveHint\":true},\"description\":\"Cancel an order that hasn't shipped yet, and refund it.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"]},\"name\":\"cancel_order\",\"outputSchema\":{\"properties\":{\"result\":{\"type\":\"string\"}},\"required\":[\"result\"],\"type\":\"object\"}}],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"
+   },
+   {
+    "n": 3,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2026-07-28",
+     "mcp-method": "tools/call",
+     "mcp-name": "get_order"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_order\",\"arguments\":{\"order_id\":\"ORD-8817\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"order_id\\\":\\\"ORD-8817\\\",\\\"item\\\":\\\"Desk lamp\\\",\\\"total_eur\\\":49.0,\\\"status\\\":\\\"processing\\\"}\",\"type\":\"text\"}],\"isError\":false,\"resultType\":\"complete\",\"structuredContent\":{\"order_id\":\"ORD-8817\",\"item\":\"Desk lamp\",\"total_eur\":49.0,\"status\":\"processing\"},\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"
+   },
+   {
+    "n": 4,
+    "copy": "B",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2026-07-28",
+     "mcp-method": "tools/call",
+     "mcp-name": "cancel_order"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"inputRequests\":{\"__main__:ask_refund\":{\"method\":\"elicitation/create\",\"params\":{\"message\":\"Refund 49.00 EUR to:\",\"mode\":\"form\",\"requestedSchema\":{\"properties\":{\"refund_to\":{\"enum\":[\"card\",\"store_credit\"],\"title\":\"Refund To\",\"type\":\"string\"}},\"required\":[\"refund_to\"],\"type\":\"object\"}}}},\"requestState\":\"v1.Q7VxJNGmOWcV9ZQxkO0cuNa4K_5aCbAtGOV9PLme0NqiYCY6rsjSPdOo-_-7WhH6trfW7aG_9TaNSi9MLHTmw9ITZ7ltC7cTa9GT9j8csW52Lu2WdpYvMRrJIKlARXAyP2qsWbnX8GtYASdTKiLHWtW7EsEb92-iSTxxX9hPBuNWDpqRPkBFUh5F_IbrgXvLG3wnEDfCcBf7k_qyAbj4fgmkKs9791NYxs1b9x-OWQ20-AHj36NTNrnaAY9KVMRfyOLASUe7f-es9o2wC-wUkgUvLmCtUnSjDo8cFJ1Q_0yaUdhd-3PB3mtcqINbFlWkAlbiQV_1EYq877n4nkiis5fkBmf2ZQ\",\"resultType\":\"input_required\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"
+   },
+   {
+    "n": 5,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2026-07-28",
+     "mcp-method": "tools/call",
+     "mcp-name": "cancel_order"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{\"inputResponses\":{\"__main__:ask_refund\":{\"action\":\"accept\",\"content\":{\"refund_to\":\"card\"}}},\"requestState\":\"v1.Q7VxJNGmOWcV9ZQxkO0cuNa4K_5aCbAtGOV9PLme0NqiYCY6rsjSPdOo-_-7WhH6trfW7aG_9TaNSi9MLHTmw9ITZ7ltC7cTa9GT9j8csW52Lu2WdpYvMRrJIKlARXAyP2qsWbnX8GtYASdTKiLHWtW7EsEb92-iSTxxX9hPBuNWDpqRPkBFUh5F_IbrgXvLG3wnEDfCcBf7k_qyAbj4fgmkKs9791NYxs1b9x-OWQ20-AHj36NTNrnaAY9KVMRfyOLASUe7f-es9o2wC-wUkgUvLmCtUnSjDo8cFJ1Q_0yaUdhd-3PB3mtcqINbFlWkAlbiQV_1EYq877n4nkiis5fkBmf2ZQ\",\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":5,\"error\":{\"code\":-32602,\"message\":\"Invalid or expired requestState\",\"data\":{\"reason\":\"invalid_request_state\"}}}"
+   }
+  ]
+ },
+ "new, shared key": {
+  "outcome": {
+   "tools/list": "ok",
+   "get_order": "ok",
+   "cancel_order": "ok"
+  },
+  "order": "cancelled",
+  "exchanges": [
+   {
+    "n": 1,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2026-07-28",
+     "mcp-method": "server/discover"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"cacheScope\":\"private\",\"capabilities\":{\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true,\"subscribe\":true},\"tools\":{\"listChanged\":true}},\"instructions\":\"Look up and cancel the shop's orders.\",\"resultType\":\"complete\",\"supportedVersions\":[\"2026-07-28\"],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"
+   },
+   {
+    "n": 2,
+    "copy": "B",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2026-07-28",
+     "mcp-method": "tools/list"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"cacheScope\":\"private\",\"resultType\":\"complete\",\"tools\":[{\"annotations\":{\"readOnlyHint\":true},\"description\":\"Get an order's item, total, and status by its ID.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"]},\"name\":\"get_order\",\"outputSchema\":{\"properties\":{\"order_id\":{\"type\":\"string\"},\"item\":{\"type\":\"string\"},\"total_eur\":{\"type\":\"number\"},\"status\":{\"type\":\"string\"}},\"required\":[\"order_id\",\"item\",\"total_eur\",\"status\"],\"title\":\"Order\",\"type\":\"object\"}},{\"annotations\":{\"destructiveHint\":true},\"description\":\"Cancel an order that hasn't shipped yet, and refund it.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"order_id\":{\"type\":\"string\"}},\"required\":[\"order_id\"]},\"name\":\"cancel_order\",\"outputSchema\":{\"properties\":{\"result\":{\"type\":\"string\"}},\"required\":[\"result\"],\"type\":\"object\"}}],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"
+   },
+   {
+    "n": 3,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2026-07-28",
+     "mcp-method": "tools/call",
+     "mcp-name": "get_order"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_order\",\"arguments\":{\"order_id\":\"ORD-8817\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"order_id\\\":\\\"ORD-8817\\\",\\\"item\\\":\\\"Desk lamp\\\",\\\"total_eur\\\":49.0,\\\"status\\\":\\\"processing\\\"}\",\"type\":\"text\"}],\"isError\":false,\"resultType\":\"complete\",\"structuredContent\":{\"order_id\":\"ORD-8817\",\"item\":\"Desk lamp\",\"total_eur\":49.0,\"status\":\"processing\"},\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"
+   },
+   {
+    "n": 4,
+    "copy": "B",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2026-07-28",
+     "mcp-method": "tools/call",
+     "mcp-name": "cancel_order"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"inputRequests\":{\"__main__:ask_refund\":{\"method\":\"elicitation/create\",\"params\":{\"message\":\"Refund 49.00 EUR to:\",\"mode\":\"form\",\"requestedSchema\":{\"properties\":{\"refund_to\":{\"enum\":[\"card\",\"store_credit\"],\"title\":\"Refund To\",\"type\":\"string\"}},\"required\":[\"refund_to\"],\"type\":\"object\"}}}},\"requestState\":\"v1.hHAYr6fKkHjFFcN1lb41s5SaRQ7psgGtwVwRZZRLJAm8mpDneIdmi1BZcXcsJIRQjAgKw_XiXUChtiUgpB0xZ1-Xb6kpFzupUGLa-YJOyZ7HFcXiLuRROTzq2X8yKNcF5VEbOBQ-_Dbr4jP21IFVe6GcSdasQcXQbzofCFBFBr_LvGaA1biVjXCIkCTZIsbns2YNH6rH0TKHY5vD25F1YAFJEcS-LZ0jgdmSA9GvKGS9X8GaTZX94JNMjlZ7N-aS2e3pjnxBdfwHEwug9I1KUXqXoLbPMi2SG10KtHQiWmhOUcjaQKlki1zpGDrYN_pjEGvlqQRwYQEhv5H2B3tnQHdRIAfGpg\",\"resultType\":\"input_required\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"
+   },
+   {
+    "n": 5,
+    "copy": "A",
+    "method": "POST",
+    "request_headers": {
+     "accept": "application/json, text/event-stream",
+     "content-type": "application/json",
+     "mcp-protocol-version": "2026-07-28",
+     "mcp-method": "tools/call",
+     "mcp-name": "cancel_order"
+    },
+    "request_body": "{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{\"inputResponses\":{\"__main__:ask_refund\":{\"action\":\"accept\",\"content\":{\"refund_to\":\"card\"}}},\"requestState\":\"v1.hHAYr6fKkHjFFcN1lb41s5SaRQ7psgGtwVwRZZRLJAm8mpDneIdmi1BZcXcsJIRQjAgKw_XiXUChtiUgpB0xZ1-Xb6kpFzupUGLa-YJOyZ7HFcXiLuRROTzq2X8yKNcF5VEbOBQ-_Dbr4jP21IFVe6GcSdasQcXQbzofCFBFBr_LvGaA1biVjXCIkCTZIsbns2YNH6rH0TKHY5vD25F1YAFJEcS-LZ0jgdmSA9GvKGS9X8GaTZX94JNMjlZ7N-aS2e3pjnxBdfwHEwug9I1KUXqXoLbPMi2SG10KtHQiWmhOUcjaQKlki1zpGDrYN_pjEGvlqQRwYQEhv5H2B3tnQHdRIAfGpg\",\"name\":\"cancel_order\",\"arguments\":{\"order_id\":\"ORD-8817\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"shop-assistant\",\"version\":\"1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{\"elicitation\":{}}}}}",
+    "status": 200,
+    "response_headers": {
+     "content-type": "application/json"
+    },
+    "response_body": "{\"jsonrpc\":\"2.0\",\"id\":5,\"result\":{\"content\":[{\"text\":\"ORD-8817 is cancelled. Refund to: card.\",\"type\":\"text\"}],\"isError\":false,\"resultType\":\"complete\",\"structuredContent\":{\"result\":\"ORD-8817 is cancelled. Refund to: card.\"},\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"orders\",\"version\":\"1.0\"}}}}"
+   }
+  ]
+ }
+}
